@@ -1,0 +1,190 @@
+# RECON: bc-calc Stage 1
+
+Status labels follow CLAUDE.md A3. Nothing here is `verified-in-game`; that needs a human (S4). Every game fact below comes from a file read at a pinned commit (S1 or S2). Nothing comes from memory. Where two sources agree, the entry says `cross-checked` and names both. Where independence between the two sources is not proven, the entry says so.
+
+Dates are UTC. Work ran on 2026-10-19 and, after a usage-limit pause and a sandbox restart, on 2026-10-21.
+
+## 1. Environment and reachability
+
+Polite client used by hand (tools/polite_http.py does not exist yet): User-Agent `bc-calc-recon/0.1 (+https://github.com/ASM-21/bc-calc)`, one request per resource, no retry on 403.
+
+| Host or URL | Method | When (UTC) | Result | Used instead |
+|---|---|---|---|---|
+| raw.githubusercontent.com | curl | 2026-10-19 17:58 and 2026-10-21 00:38 | ok (200) | |
+| github.com (git smart HTTP) | git ls-remote, git clone --filter=blob:none | 2026-10-19 17:58 onward | ok for public repos | |
+| github.com/battlecatsultimate (HTML page) | curl | 2026-10-19 17:58 | HTTP 403 | git ls-remote and partial clone |
+| api.github.com (org repo list, search) | curl, gh | 2026-10-19 17:58; 2026-10-21 00:39 | 403; search answers "sessions are bound to their configured repositories" | name checks by git ls-remote and web search (section 6) |
+| github.com/search (web page) | curl | 2026-10-21 00:39 | HTTP 403 | as above |
+| battlecats.miraheze.org | curl | 2026-10-19 17:58 (one diagnostic repeat at 17:58:47 to read the error text); 2026-10-21 00:38 (api.php) | blocked: CONNECT 403 | none; wiki claims unverified |
+| battlecats.miraheze.org/wiki/Level-up, /Treasure, /Special_Abilities | WebFetch | 2026-10-21 00:38 | not reachable ("error while fetching") | none |
+| battlecats.fandom.com, battle-cats.fandom.com | curl | 2026-10-19 17:58; 2026-10-21 00:38 | blocked: CONNECT 403 | none; "Fandom stale after 13.6" unverified |
+| codeberg.org | curl | 2026-10-19 17:58 (one diagnostic repeat 17:58:47) | blocked: CONNECT 403 | GitHub copy of BCData (section 3) |
+| git.battlecatsmodding.org (current BCData, per the GitHub BCData README) | curl | 2026-10-21 00:42 | blocked: CONNECT 403 | GitHub copy of BCData (stale) |
+| gitlab.com | curl | 2026-10-19 17:58 | blocked: CONNECT 403 | none (godfat lead belongs to bc-events) |
+| bc.godfat.org | curl | 2026-10-19 17:58 | blocked: CONNECT 403 | none |
+| git.batminecraft.com | curl | 2026-10-19 17:58 | blocked: CONNECT 403. This host was a guess of mine, not from any source; it is listed only for honesty | none |
+| battlecatsstats.com | curl, homepage status only | 2026-10-19 17:58 | blocked: CONNECT 403. No content read. CLAUDE.md section 3 forbids scraping this closed site; the request was a reachability probe only and should not be repeated | none |
+| thanksfeanor.pythonanywhere.com | curl | 2026-10-21 00:38 | blocked: CONNECT 403 | WebFetch (lead only, see section 5) |
+| thanksfeanor.pythonanywhere.com/guides/documents/attack-timings.html and .../levelling-and-stat-mechanics.html | WebFetch | 2026-10-21 00:38 | ok, through a summarizing tool | leads only, never S1 or S3 |
+| pypi.org/pypi/bcpulseKOR/json | curl | 2026-10-21 00:40 | ok | |
+
+Blocked hosts that matter for this tool: battlecats.miraheze.org (the planned second source for every formula), codeberg.org and git.battlecatsmodding.org (current BCData).
+
+## 2. Battle Cats Ultimate (BCU), S2
+
+Repos (all public, read by partial clone, no code run):
+
+| Repo | Default branch | Pinned commit | Commit date | Licence file |
+|---|---|---|---|---|
+| github.com/battlecatsultimate/BCU_java_util_common | slow_kotlin | 8920447e73bea56289a2da5a2a9294e24ff08c67 | 2026-06-10 | none found (README.md is one heading line) |
+| github.com/battlecatsultimate/BCU-java-PC | slow_kotlin | 3e77c4bcea0e2a3b236705f4baa853989107108b | 2026-08-21 | none found; README describes "A fan-made program featuring data and animations in The Battle Cats by PONOS"; the common library is a git submodule |
+| github.com/battlecatsultimate/BCU-assets | master | a121427937b32b7cf3bfa05da1452c5db088d28d | 2026-09-08 ("15.5 lang") | none found; holds packed game assets (.bcuzip) and a jar; not usable here (CLAUDE.md section 3) |
+
+BCU-Android and BCU_java_util_jogl: `git ls-remote` asked for credentials (2026-10-19), so they are private or absent. Not needed.
+
+Licence status: unverified (no licence file in any of the three public repos). Rule applied: read to learn the math, copy no code (CLAUDE.md section 3).
+
+All paths below are in BCU_java_util_common at 8920447e. Line numbers are at that commit.
+
+### 2.1 Data files BCU reads
+
+- `pack/PackData.java` lines 224-257: `./org/data/unitbuy.csv` gives rarity (column 13), max base level (column 50), max plus level (column 51); `./org/data/unitlevel.csv` gives 20 growth values per unit, one row per unit.
+- `pack/PackData.java` lines 155-159: enemies from `./org/data/t_unit.csv`, skipping two header rows.
+- `util/unit/Form.java` lines 97-108: one unit form per line of the unit's stat CSV, text after `//` dropped.
+- `battle/data/DataUnit.java` lines 27-40: column 0 hp, 3 atk, 4 tba, 5 range, 7 respawn (times 2), 13 foreswing (`pre`); lines 121-125 extra hits atk1/atk2 (59, 60) and their foreswings (61, 62).
+- `battle/data/DataEnemy.java` lines 29-33: column 0 hp, 3 atk, 4 tba.
+
+### 2.2 Level and plus-level scaling
+
+- `util/unit/EForm.java` line 41: the multiplier uses level plus plus-level as one number.
+- `util/unit/UnitLevel.java` lines 66-80 (`getMult`): start at `1 - g[0]/100`; for each block of 10 levels add `g[k]*10/100`; for the last partial block add `g[k]*remaining/100`. `g` is the unit's row from unitlevel.csv. Computed in 32-bit float.
+- Reading: multiplier(L) = 1 - g0/100 + sum over levels 1..L of g[block]/100. At level 1 with g0 = 20 the multiplier is 1.0.
+
+### 2.3 Cat HP and attack, with treasures
+
+- `battle/entity/Entity.java` lines 1508-1513: HP = trunc((1 + combo/100) * trunc(round(baseHP * levelMult) * treasureHP)). With talents, one more trunc step multiplies by the talent HP factor before the combo step.
+- `battle/attack/AtkModelEntity.java` line 75: per hit, atk = trunc(round(baseAtk * levelMult) * treasureAtk); line 81: then Math.round(atk * (1 + combo/100)); line 79 adds a talent trunc step.
+- `battle/Treasure.java` lines 147-149 and 263-265: treasureAtk = 1 + 0.005 * T_ATK, treasureHP = 1 + 0.005 * T_DEF. `util/Data.java` line 1183: default (maximum) treasure value 300 for both, so 2.5 at full.
+- Rounding: `Math.round` on a float is round-half-up to an integer; `(int)` truncates toward zero.
+
+### 2.4 Enemy stats and stage magnification
+
+- `util/stage/EStage.java` line 34: crown factor = stars[star] * 0.01. Lines 79-80: hpMag = (multiple or 100) * crown * 0.01; atkMag = (mult_atk, or 100 when `multiple` is 0) * crown * 0.01.
+- `util/unit/Enemy.java` lines 115-117: both magnifications are then multiplied by the enemy's treasure factor `multi`.
+- `battle/data/DataEnemy.java` lines 244-250 with `battle/Treasure.java` lines 140-142 and 457-461: `multi` is 7 - alien/100 for Alien enemies, 16 - star/100 for starred aliens (star 1), 11 - 0.1 * gods[k] for star 2 to 4, else 1.
+- `battle/entity/Entity.java` line 1491: enemy HP = trunc(baseHP * hpMag) in one step.
+- `battle/attack/AtkModelEntity.java` line 51: enemy atk per hit = round(baseAtk * atkMag).
+
+### 2.5 Attack timing
+
+- `battle/data/DefaultData.java` lines 61-62: TBA in frames = CSV value * 2.
+- Lines 41-48 and 121-127: attack interval = longPre + max(TBA - 1, post), where longPre is the last hit's foreswing and post = attack animation length - longPre.
+- `util/anim/AnimU.java` lines 80-83 and `util/anim/MaAnim.java` lines 85-103: attack animation length = (longest part length in the attack animation) + 1. This comes from animation files (maanim), not from the stat CSV.
+- `battle/data/DefaultData.java` lines 95-115: per-hit delays are pre, pre1 - pre, pre2 - pre1.
+- `battle/entity/Entity.java` lines 715-799 (AtkManager) and 2433-2434: the wait timer is set to TBA when the last hit fires, and counts down one per frame.
+- Frame rate: no explicit constant. `util/stage/EStage.java` line 49 converts a time limit as `timeLimit * 60 * 30`, and `CommonStatic.java` lines 195-203 describe an optional "60 fps mode". Reading: 30 frames per second. Indirect.
+
+### 2.6 Damage against an enemy (cat attacking)
+
+`battle/entity/EEnemy.java` lines 86-157 (`getDamage`), applied in this order, each step truncated with `(int)`:
+1. Mini-wave and mini-surge scaling (not v1).
+2. If attacker and target share a trait and the attacker is not cursed: Strong Against (`getGOODATK`, Treasure.java 410-414): (1.5 + 0.1 * fruit) where fruit is 0 to 3 (treasure 0 to 300 divided by 100, max over shared traits, lines 336-357); Massive Damage (`getMASSIVEATK`, 401-405): 3 + fruit/3; Insane Damage (`getMASSIVESATK`, 394-396): 5 + fruit/3.
+3. Base attack: times (1 + 300/100) for the "attacks base" ability (`DataUnit.java` line 76 sets 300).
+4. Witch, Eva, Baron, Behemoth, Sage, Villain killers (constants in `util/Data.java` lines 1911-1919). Not v1.
+5. `critCalc` (`Entity.java` lines 2495-2517): savage blow times (100 + mult)/100; critical times 200/100 (`AtkModelEntity.java` lines 282-283 set 200). Against Metal, a non-critical hit does 1 damage.
+6. Orb flat attack (not v1).
+
+### 2.7 Damage taken by a cat (defense)
+
+`battle/entity/EUnit.java` lines 298-365, each step truncated:
+- Strong Against defense (`getGOODDEF`, Treasure.java 359-392): 0.5 - (0.1/3) * fruit.
+- Resistant (`getRESISTDEF`, 419-448): 0.25 - (0.05/3) * fruit.
+- Insanely Tough (`getRESISTSDEF`, 450-452): 1/6 - fruit/126.
+- Witch Killer defense (`getWKDef`, 291-293): 20/(100 + combo); Eva Killer defense (`getEKDef`, 277-279): 10/(100 + combo).
+
+### 2.8 Probabilistic abilities
+
+`DataUnit.java` lines 61-64, 70 and 142-143: knockback, freeze, slow, critical and savage blow are stored as a percent probability. `Entity.java` line 785 uses the battle random generator. Treated as probabilistic.
+
+### 2.9 Things BCU itself marks as uncertain or that look odd
+
+- `util/Data.java` line 1908 comment "unsure"; `EEnemy.java` line 167 comment "guessed value compared to BC". Neither is a v1 mechanic.
+- `battle/Treasure.java` lines 270-272: Eva Killer attack = 5 * combo/100, and `EEnemy.java` line 133 passes 0 when combos are banned. Read literally that is a times-0 multiplier. I could not resolve this without running BCU. Not v1.
+- `battle/data/DataEnemy.java` line 151 builds the mini-surge range from the normal surge's start. Possibly a typo. Not v1.
+
+## 3. BCData (stat data), S1
+
+- GitHub copy: github.com/fieryhenry/BCData, branch main, pinned commit ce139aac2d644ecca895e90fc1151f8f1729ae74 (2026-06-18, "Mention how this is no longer used"). 275 commits. README says it is no longer updated and points to git.battlecatsmodding.org (blocked here).
+- Data folders at that commit: `14.7.0en`, `14.7.0kr`, `14.7.0tw`, `15.0.0jp`. Last data commits: "updated game data" 2025-10-21, "jp 15.0.0" 2025-11-06. So the copy is about a year and several versions stale.
+- Licence: no licence file found in the tree (2026-10-19).
+- `14.7.0en/DataLocal/` contains unitbuy.csv, unitlevel.csv, t_unit.csv, SkillAcquisition.csv, SkillLevel.csv, Stage_option.csv, MapStageDataA_*.csv and 830 `unitNNN.csv` files. It contains no `.maanim` files anywhere in the repo (searched the full tree, 45,970 paths). So attack animation length, needed for attack timing (2.5), is not in BCData's GitHub copy.
+- Fetched four files from raw.githubusercontent.com at ce139aa on 2026-10-21 00:38 into the scratchpad (not committed; raw dumps are not allowed in the repo): unitlevel.csv (830 rows of 20 values), unitbuy.csv (830 rows, 63 columns), unit001.csv (3 form rows), t_unit.csv (752 lines). Their shape matches what BCU reads (2.1). Basic Cat form 1 row (unit001.csv): hp 100, atk 8, tba 15, foreswing 8.
+
+Illustration only, computed by hand from BCU's rule (status single-source, basis derived, never shipped as a claim): Basic Cat at level 10 with unitlevel row starting 20,20 has level multiplier 0.8 + 10*0.2 = 2.8; with treasure 300 HP = trunc(round(100 * 2.8) * 2.5) = 700.
+
+## 4. battlecatsinfo (independent implementation), S2
+
+Not named in the spec, found during the overlap search. CLAUDE.md section 6 already names battlecatsinfo as a community project to link.
+
+- Repo: github.com/battlecatsinfo/battlecatsinfo.github.io, pinned commit 4baf8c1b468230a14f9350d646f60d888e3fe75d (2026-10-16). 1,051 commits, first 2024-08-06. Several commits a week in October 2026: maintained.
+- Licence: `LICENSE` is MIT, "Copyright (c) 2026 battlecatsinfo" (read 2026-10-21). The README says linked resources are reproduced with their authors' permission. Game data inside it remains PONOS's.
+- What it is: a Chinese-language (Taiwan) static site with cat and enemy stat pages, a DPS graph, stage pages and gacha pages. JavaScript, built by Node. Tests in `tests/test_unit.mjs` (480 `it(` cases).
+- It does not mention BCU, fieryhenry or BCData anywhere in `template/js/unit.mjs`, `template/js/common.mjs` or `js/unit.js`. So it is a separate codebase. Whether its formulas were derived independently of BCU is not proven.
+
+Formulas, at 4baf8c1:
+- `template/js/unit.mjs` lines 2504-2512 (`getLevelMulti`): start 0.8, add min(level - n, 10) * g/100 per block of 10. Same as BCU 2.2 when g0 = 20. Note: BCU starts at 1 - g0/100, battlecatsinfo starts at a fixed 0.8. They differ only if a unit's first growth value is not 20.
+- `template/js/unit.mjs` lines 1376-1386 (cat HP) and 1468-1490 (cat attack): round(base * levelMult), then trunc(times treasure), then trunc(times (1 + combo)). `template/js/common.mjs` lines 472-475: round is Math.round(x + Number.EPSILON).
+- `template/js/unit.mjs` lines 350-355: treasure attack and HP factors 1 + 0.005 * treasure.
+- Lines 368-382: fruit treasure terms: Strong attack +t/1000, Strong defense -t/3000, Massive +t/300, Resistant +t/300 (as effective-HP factor 4 + t/300).
+- Lines 1500-1545 (`getthp`, effective HP) and 1564-1700 (`gettatks`): Massive times (3 + massive_t), Insane Damage times (5 + massive_t), Strong times (1.5 + good_atk_t); Resistant effective HP times (4 + resist_t), Insanely Tough times (6 + resist_t), Strong defense divides by (0.5 - good_hp_t); critical times 2; base attack times 4; Behemoth 2.5 and 0.6, Baron 1.6 and 0.7, Sage 1.2 and 0.5. These are float effective values for display, not per-hit integer steps.
+- Witch Killer: attack times 5, effective HP times 10. Eva Killer: attack times 5, effective HP times 5.
+- Lines 484-486 (enemy HP): trunc(round(baseHP * alienMag * hpM) * stageM). Line 782 (enemy attack) the same shape.
+- Lines 538-544: DPS = 30 * total attack / attackF. So 30 frames per second.
+- `js/unit.js` lines 74-76 and 272-274: `time_between_attacks`, `backswing` and `attack_frequency` are read from precomputed columns in `data/catstat.tsv` and `data/enemy.tsv`, so the site does not compute timing from animations at runtime.
+
+Data check (scratchpad script, 2026-10-21): in `data/catstat.tsv` (last changed in commit 7a8e52e, 2026-10-13; 2,177 form rows) every row satisfies attack_frequency = longPre + max(time_between_attacks - 1, backswing), BCU's rule from 2.5. The alternative without the "- 1" fits only 539 rows. In 539 rows the backswing term decides the interval, so attack animation length matters for about a quarter of forms. This shows the two implementations agree; it does not show the game agrees.
+
+Note: catstat.tsv also holds in-game description text. bc-calc must never copy that column (CLAUDE.md section 3).
+
+## 5. Wiki and guides
+
+- Miraheze pages found by web search on 2026-10-21 (titles and URLs only; no content read): Level-up (https://battlecats.miraheze.org/wiki/Level-up), Treasure (https://battlecats.miraheze.org/wiki/Treasure), Special Abilities (https://battlecats.miraheze.org/wiki/Special_Abilities), Cat Stats Tool (https://battlecats.miraheze.org/wiki/Cat_Stats_Tool), Template:Calcstatstable (https://battlecats.miraheze.org/wiki/Template:Calcstatstable), Talent Orbs, Upgrade Menu. No revision IDs could be recorded because no page could be fetched.
+- Community guides on thanksfeanor.pythonanywhere.com, read only through WebFetch's summarizing model (lead, not evidence; no exact values taken):
+  - "Attack Timings" (credited to dkaf, web version by Waran-Ess): attack rate = foreswing + cooldown; backswing only matters in some cases; implies 30 frames per second; cites no data files or code.
+  - "Mechanics of Stats and Levelling" (credited to ThanksFëanor, edits by Waran-Ess, based on game version 9.9): +20% of base per level early on, treasures multiply on top, says nothing about rounding.
+  - Both point the same way as BCU. Neither is S1 to S4, so neither changes any status.
+
+## 6. Name collisions and overlapping tools
+
+GitHub repository search (API and web page) is unavailable in this sandbox (section 1), so the required search by name and by description could not be run. Partial checks run instead, on 2026-10-21:
+
+- `git ls-remote` on github.com/ASM-21/bc-calc, ASM-21/bc-math, ASM-21/bc-mechanics: all asked for credentials, so none exists as a public repo.
+- Web search `"bc-calc" github battle cats`: no repo named bc-calc for Battle Cats. Results were a gacha explorer (github.com/xirba13/battle-cats-gacha-explorer), several unrelated sites hosting "Battle Cats stat calculator" spam pages on hijacked domains (not opened), and the PyPI package bcpulseKOR.
+- Web searches for open Battle Cats damage, DPS or stat calculator libraries on GitHub: none found.
+
+Overlap table:
+
+| Tool | What it does | Maintained | Licence | Overlap with bc-calc |
+|---|---|---|---|---|
+| battlecatsinfo/battlecatsinfo.github.io | Stat site with level, treasure and trait-adjusted stats, DPS graph, data tables | yes, commits through 2026-10-16 | MIT | High for stats and DPS. But it is a website in JavaScript and Chinese, with no step-by-step explanation, no per-formula sources or status, and no golden test corpus. It is the best independent cross-check source found. |
+| Battle Cats Ultimate (BCU) | Java battle simulator with custom content | yes (common 2026-06-10, PC 2026-08-21) | none found | High for mechanics, but formulas are buried in a simulator. bc-calc's spec already treats it as the main S2 source. |
+| Miraheze Cat Stats Tool | Wiki stat calculator | not checked (blocked) | not checked | Unknown |
+| battlecatsstats.com | Closed calculator site | not checked (blocked, closed, not to be scraped) | closed | Not reusable |
+| nicholas-c-git/battle-cats-ml (seed) | Predicts gacha banners from event TSVs; commit fa2e64f, 2026-09-22 | active in 2026 | no licence file | None for bc-calc |
+| Battle-Cats/Battle-Cats.github.io (seed) | 2018 Angular gacha-roll site; commit 121467f, 2018-06-20 | no | 3rdpartylicenses.txt only | None |
+| bcpulseKOR (PyPI 3.2.1b2) | Save file editor fork of BCSFE-Python, GPL-3.0-or-later | n/a | GPL-3.0-or-later | None; save editors are out of bounds (CLAUDE.md section 3) |
+
+Seeds for other tools (piggecutlet/battlecats-events, game-event-calendar, bcplanner, Progress-Tracker, catsroll) are not about calculations and were not opened in this stage.
+
+## 7. Where BCU and other sources disagree
+
+| Item | BCU (8920447e) | battlecatsinfo (4baf8c1) | Effect |
+|---|---|---|---|
+| Witch Killer defense | damage times 20/100 (Treasure.java 291-293) | effective HP times 10 (damage 1/10) | Disagree. Values look swapped with Eva Killer. |
+| Eva Killer defense | damage times 10/100 (Treasure.java 277-279) | effective HP times 5 (damage 1/5) | Disagree. |
+| Enemy magnification rounding | one trunc of base * (mag% * crown% / 100) * treasure factor (Entity.java 1491) | round(base * alien * hpM), then trunc times stageM | Can differ by one or more HP when crowns or alien treasure apply. |
+| Combo attack step | Math.round (AtkModelEntity.java 81) | trunc (unit.mjs 1478) | Combos are not v1. |
+| Level multiplier start | 1 - g0/100 | fixed 0.8 | Same whenever g0 = 20. Must check all unitlevel rows when bc-dataset output exists. |
+| Precision | 32-bit float level multiplier | 64-bit double plus EPSILON | Could change round() at exact .5 boundaries. Untested. |
+
+The wiki could not be read, so no BCU-versus-wiki comparison was possible.
