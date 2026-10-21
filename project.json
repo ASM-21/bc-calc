@@ -1,0 +1,7 @@
+{
+  "_note": "Each new repo sets repo_name, repo_url, year and description to its own values. ship-check fails while repo_name is still the template's own name.",
+  "description": "Open, tested Battle Cats stat, damage and DPS calculator library and CLI. Every step explained, every formula sourced and labeled by how well it is verified.",
+  "repo_name": "bc-calc",
+  "repo_url": "https://github.com/ASM-21/bc-calc",
+  "year": 2026
+}
