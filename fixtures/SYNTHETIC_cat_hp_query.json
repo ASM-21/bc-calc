@@ -1,0 +1,47 @@
+{
+  "cat": {
+    "abilities": [],
+    "growth": [
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10
+    ],
+    "hits": [
+      {
+        "abilities_apply": true,
+        "attack": 10,
+        "foreswing_frames": 5
+      }
+    ],
+    "hp": 100,
+    "name": "SYNTHETIC cat (plumbing test only, not game data)",
+    "target_traits": []
+  },
+  "levels": {
+    "base": 10,
+    "plus": 0
+  },
+  "quantity": "cat_hp",
+  "schema_version": "1.0.0",
+  "treasures": {
+    "attack": 300,
+    "health": 300
+  }
+}

@@ -1,0 +1,353 @@
+{
+  "$id": "https://github.com/ASM-21/bc-calc/schemas/result.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "What bc-calc returns for one calculation: the value, how it was obtained, how well it is verified, and every step so a reader can redo it by hand.",
+  "properties": {
+    "basis": {
+      "description": "source: read directly from an input; derived: computed from sources; modeled: an expectation or heuristic.",
+      "enum": [
+        "source",
+        "derived",
+        "modeled"
+      ],
+      "examples": [
+        "derived"
+      ],
+      "type": "string",
+      "x-unit": null
+    },
+    "bc_calc_version": {
+      "description": "Version of bc-calc that produced the result.",
+      "examples": [
+        "0.1.0"
+      ],
+      "type": "string",
+      "x-unit": null
+    },
+    "expected": {
+      "anyOf": [
+        {
+          "additionalProperties": false,
+          "description": "Expected value for probabilistic abilities, or null when none apply.",
+          "examples": [
+            null
+          ],
+          "properties": {
+            "basis": {
+              "description": "Always modeled for expected values.",
+              "enum": [
+                "modeled"
+              ],
+              "examples": [
+                "modeled"
+              ],
+              "type": "string",
+              "x-unit": null
+            },
+            "probability_pct": {
+              "description": "The probability used, in percent.",
+              "examples": [
+                5
+              ],
+              "type": "number",
+              "x-unit": "pct"
+            },
+            "steps": {
+              "description": "Steps of the expected-value calculation.",
+              "examples": [
+                []
+              ],
+              "items": {
+                "additionalProperties": false,
+                "description": "One step of the calculation, in order.",
+                "examples": [
+                  {
+                    "formula_id": "level_multiplier",
+                    "inputs": {
+                      "level": 1
+                    },
+                    "label": "Level multiplier",
+                    "note": null,
+                    "output": 1.0
+                  }
+                ],
+                "properties": {
+                  "formula_id": {
+                    "description": "Formula registry id (see docs/FORMULAS.md).",
+                    "examples": [
+                      "level_multiplier"
+                    ],
+                    "type": "string",
+                    "x-unit": null
+                  },
+                  "inputs": {
+                    "description": "Inputs of this step, by name. Values are numbers, strings or booleans.",
+                    "examples": [
+                      {
+                        "level": 30
+                      }
+                    ],
+                    "type": "object",
+                    "x-unit": null
+                  },
+                  "label": {
+                    "description": "Plain-language name of the step.",
+                    "examples": [
+                      "Level multiplier"
+                    ],
+                    "type": "string",
+                    "x-unit": null
+                  },
+                  "note": {
+                    "description": "Optional remark, for example which reading was used.",
+                    "examples": [
+                      null
+                    ],
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "x-unit": null
+                  },
+                  "output": {
+                    "description": "The step's result.",
+                    "examples": [
+                      6.8,
+                      280
+                    ],
+                    "type": [
+                      "number",
+                      "string",
+                      "boolean",
+                      "null"
+                    ],
+                    "x-unit": null
+                  }
+                },
+                "required": [
+                  "label",
+                  "formula_id",
+                  "inputs",
+                  "output",
+                  "note"
+                ],
+                "type": "object",
+                "x-unit": null
+              },
+              "type": "array",
+              "x-unit": null
+            },
+            "value": {
+              "description": "Expected (average) value.",
+              "examples": [
+                11.5
+              ],
+              "type": "number",
+              "x-unit": "see unit"
+            }
+          },
+          "required": [
+            "value",
+            "basis",
+            "probability_pct",
+            "steps"
+          ],
+          "type": "object",
+          "x-unit": null
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Expected value for probabilistic abilities, or null when none apply.",
+      "examples": [
+        null
+      ],
+      "x-unit": null
+    },
+    "notes": {
+      "description": "Plain remarks, such as abilities that were ignored and why.",
+      "examples": [
+        []
+      ],
+      "items": {
+        "type": "string"
+      },
+      "type": "array",
+      "x-unit": null
+    },
+    "quantity": {
+      "description": "What was computed.",
+      "enum": [
+        "level_multiplier",
+        "cat_hp",
+        "cat_attack",
+        "enemy_hp",
+        "enemy_attack",
+        "attack_interval",
+        "hit_damage",
+        "burst",
+        "dps",
+        "damage_taken"
+      ],
+      "examples": [
+        "cat_hp"
+      ],
+      "type": "string",
+      "x-unit": null
+    },
+    "schema_version": {
+      "description": "Version of this schema, SemVer.",
+      "examples": [
+        "1.0.0"
+      ],
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "type": "string",
+      "x-unit": null
+    },
+    "status": {
+      "description": "Weakest verification status among the formulas used (CLAUDE.md A3).",
+      "enum": [
+        "verified-in-game",
+        "cross-checked",
+        "single-source",
+        "unverified"
+      ],
+      "examples": [
+        "cross-checked"
+      ],
+      "type": "string",
+      "x-unit": null
+    },
+    "status_note": {
+      "description": "One-line plain explanation of the status.",
+      "examples": [
+        "Two independent sources agree; their independence is not proven (open question Q2)."
+      ],
+      "type": "string",
+      "x-unit": null
+    },
+    "steps": {
+      "description": "Ordered steps.",
+      "examples": [
+        []
+      ],
+      "items": {
+        "additionalProperties": false,
+        "description": "One step of the calculation, in order.",
+        "examples": [
+          {
+            "formula_id": "level_multiplier",
+            "inputs": {
+              "level": 1
+            },
+            "label": "Level multiplier",
+            "note": null,
+            "output": 1.0
+          }
+        ],
+        "properties": {
+          "formula_id": {
+            "description": "Formula registry id (see docs/FORMULAS.md).",
+            "examples": [
+              "level_multiplier"
+            ],
+            "type": "string",
+            "x-unit": null
+          },
+          "inputs": {
+            "description": "Inputs of this step, by name. Values are numbers, strings or booleans.",
+            "examples": [
+              {
+                "level": 30
+              }
+            ],
+            "type": "object",
+            "x-unit": null
+          },
+          "label": {
+            "description": "Plain-language name of the step.",
+            "examples": [
+              "Level multiplier"
+            ],
+            "type": "string",
+            "x-unit": null
+          },
+          "note": {
+            "description": "Optional remark, for example which reading was used.",
+            "examples": [
+              null
+            ],
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-unit": null
+          },
+          "output": {
+            "description": "The step's result.",
+            "examples": [
+              6.8,
+              280
+            ],
+            "type": [
+              "number",
+              "string",
+              "boolean",
+              "null"
+            ],
+            "x-unit": null
+          }
+        },
+        "required": [
+          "label",
+          "formula_id",
+          "inputs",
+          "output",
+          "note"
+        ],
+        "type": "object",
+        "x-unit": null
+      },
+      "type": "array",
+      "x-unit": null
+    },
+    "unit": {
+      "description": "Unit of value.",
+      "examples": [
+        "hp",
+        "damage",
+        "frames",
+        "damage_per_sec",
+        "multiplier"
+      ],
+      "type": "string",
+      "x-unit": null
+    },
+    "value": {
+      "description": "The result. For probabilistic abilities this is the guaranteed value (no proc).",
+      "examples": [
+        700,
+        25.3
+      ],
+      "type": "number",
+      "x-unit": "see unit"
+    }
+  },
+  "required": [
+    "schema_version",
+    "quantity",
+    "value",
+    "unit",
+    "basis",
+    "status",
+    "status_note",
+    "steps",
+    "expected",
+    "notes",
+    "bc_calc_version"
+  ],
+  "title": "Calculation result",
+  "type": "object"
+}

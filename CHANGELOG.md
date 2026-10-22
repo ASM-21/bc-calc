@@ -19,4 +19,14 @@ Breaking changes to outputs or schemas happen only in major versions.
 - "Report a wrong value" issue form.
 - Documentation skeletons, LICENSE, NOTICE, CITATION.cff, CONTRIBUTING.md and
   ROADMAP.md.
-- A synthetic template demo that `make verify` runs through every tool.
+- bc-calc package skeleton (`src/bc_calc/`): Result and Step with exact numbers
+  and `explain()`, status and basis labels, error classes, formula registry,
+  and `query.evaluate()` as the single entry point.
+- JSON Schemas for queries, results, golden, reference and regression cases,
+  test vectors and the formula registry.
+- Test tier loader with schema validation and a test that runs every case.
+- "Submit a golden case" issue form.
+
+### Removed
+
+- The template demo.

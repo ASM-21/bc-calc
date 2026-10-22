@@ -1,0 +1,117 @@
+{
+  "$id": "https://github.com/ASM-21/bc-calc/schemas/reference_case.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "A value produced by an independent implementation (for example Battle Cats Ultimate or battlecatsinfo) for the same inputs. Agreement shows two implementations agree, not that the game agrees. Stored as JSON in tests/reference/.",
+  "properties": {
+    "case_id": {
+      "description": "Stable id, R followed by four digits.",
+      "examples": [
+        "R0001"
+      ],
+      "pattern": "^R[0-9]{4}$",
+      "type": "string",
+      "x-unit": null
+    },
+    "inputs_from": {
+      "description": "Where the query's inputs came from.",
+      "examples": [
+        "catstat.tsv numeric columns at the same commit"
+      ],
+      "type": "string",
+      "x-unit": null
+    },
+    "query": {
+      "$ref": "https://github.com/ASM-21/bc-calc/schemas/query.schema.json",
+      "description": "The calculation, in the query shape (schemas/query.schema.json).",
+      "examples": [
+        {
+          "quantity": "cat_hp",
+          "schema_version": "1.0.0"
+        }
+      ],
+      "x-unit": null
+    },
+    "recorded_on": {
+      "description": "Date recorded, YYYY-MM-DD.",
+      "examples": [
+        "2026-10-22"
+      ],
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "type": "string",
+      "x-unit": null
+    },
+    "reference_value": {
+      "description": "The value the independent implementation gave.",
+      "examples": [
+        37
+      ],
+      "type": "number",
+      "x-unit": "see query quantity"
+    },
+    "schema_version": {
+      "description": "Version of this schema, SemVer.",
+      "examples": [
+        "1.0.0"
+      ],
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "type": "string",
+      "x-unit": null
+    },
+    "tool": {
+      "description": "Name of the independent implementation.",
+      "examples": [
+        "battlecatsinfo"
+      ],
+      "type": "string",
+      "x-unit": null
+    },
+    "tool_license": {
+      "description": "Licence of the implementation, or unverified.",
+      "examples": [
+        "MIT"
+      ],
+      "type": "string",
+      "x-unit": null
+    },
+    "tool_url": {
+      "description": "Where the implementation lives.",
+      "examples": [
+        "https://github.com/battlecatsinfo/battlecatsinfo.github.io"
+      ],
+      "type": "string",
+      "x-unit": null
+    },
+    "tool_version": {
+      "description": "Version, tag or commit of that implementation.",
+      "examples": [
+        "4baf8c1b468230a14f9350d646f60d888e3fe75d"
+      ],
+      "type": "string",
+      "x-unit": null
+    },
+    "where": {
+      "description": "File and field or test the value was read from.",
+      "examples": [
+        "data/catstat.tsv, column attack_frequency, first row of unit 0"
+      ],
+      "type": "string",
+      "x-unit": null
+    }
+  },
+  "required": [
+    "schema_version",
+    "case_id",
+    "query",
+    "reference_value",
+    "tool",
+    "tool_version",
+    "tool_url",
+    "tool_license",
+    "where",
+    "inputs_from",
+    "recorded_on"
+  ],
+  "title": "Reference case (independent implementation)",
+  "type": "object"
+}

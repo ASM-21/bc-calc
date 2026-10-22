@@ -1,0 +1,360 @@
+{
+  "$id": "https://github.com/ASM-21/bc-calc/schemas/formula_registry.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Every formula bc-calc implements, with its sources and verification status. The single source of truth for docs/FORMULAS.md and the status table. Stored at src/bc_calc/formulas.json.",
+  "properties": {
+    "formulas": {
+      "description": "The formulas.",
+      "examples": [
+        []
+      ],
+      "items": {
+        "additionalProperties": false,
+        "description": "One formula.",
+        "examples": [
+          {
+            "id": "frame_rate"
+          }
+        ],
+        "properties": {
+          "basis": {
+            "description": "Basis of the formula's output.",
+            "enum": [
+              "source",
+              "derived",
+              "modeled"
+            ],
+            "examples": [
+              "derived"
+            ],
+            "type": "string",
+            "x-unit": null
+          },
+          "equation": {
+            "description": "The equation in plain text.",
+            "examples": [
+              "m(L) = 1 - g[0]/100 + sum of g[block]/100 for each level from 1 to L"
+            ],
+            "type": "string",
+            "x-unit": null
+          },
+          "id": {
+            "description": "Stable formula id.",
+            "examples": [
+              "level_multiplier"
+            ],
+            "pattern": "^[a-z][a-z0-9_]*$",
+            "type": "string",
+            "x-unit": null
+          },
+          "independence_unproven": {
+            "description": "True when cross-checked rests on BCU and battlecatsinfo agreeing, whose independence is not proven (open question Q2). Shown as cross-checked*.",
+            "examples": [
+              true
+            ],
+            "type": "boolean",
+            "x-unit": null
+          },
+          "inputs": {
+            "description": "Inputs with units.",
+            "examples": [
+              []
+            ],
+            "items": {
+              "additionalProperties": false,
+              "description": "One input of a formula.",
+              "examples": [
+                {
+                  "description": "Base plus plus level.",
+                  "name": "level",
+                  "unit": "level"
+                }
+              ],
+              "properties": {
+                "description": {
+                  "description": "Plain description.",
+                  "examples": [
+                    "Base level plus plus level."
+                  ],
+                  "type": "string",
+                  "x-unit": null
+                },
+                "name": {
+                  "description": "Input name as used in the equation.",
+                  "examples": [
+                    "level"
+                  ],
+                  "type": "string",
+                  "x-unit": null
+                },
+                "unit": {
+                  "description": "Unit, or null.",
+                  "examples": [
+                    "level",
+                    null
+                  ],
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "x-unit": null
+                }
+              },
+              "required": [
+                "name",
+                "unit",
+                "description"
+              ],
+              "type": "object",
+              "x-unit": null
+            },
+            "type": "array",
+            "x-unit": null
+          },
+          "limits": {
+            "description": "Known limits, each a short sentence.",
+            "examples": [
+              [
+                "Raises UnsupportedMechanic when the two readings disagree."
+              ]
+            ],
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "x-unit": null
+          },
+          "open_questions": {
+            "description": "Related ids in docs/OPEN_QUESTIONS.md.",
+            "examples": [
+              [
+                "Q8"
+              ]
+            ],
+            "items": {
+              "pattern": "^Q[0-9]+$",
+              "type": "string"
+            },
+            "type": "array",
+            "x-unit": null
+          },
+          "output_unit": {
+            "description": "Unit of the output.",
+            "examples": [
+              "multiplier"
+            ],
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-unit": null
+          },
+          "rounding": {
+            "description": "Rounding or truncation rule applied, or 'none'.",
+            "examples": [
+              "none",
+              "round half up, then truncate toward zero"
+            ],
+            "type": "string",
+            "x-unit": null
+          },
+          "sources": {
+            "description": "Sources, S1 to S4.",
+            "examples": [
+              []
+            ],
+            "items": {
+              "additionalProperties": false,
+              "description": "One source for a formula.",
+              "examples": [
+                {
+                  "commit": "8920447e73bea56289a2da5a2a9294e24ff08c67",
+                  "licence": "unverified",
+                  "lines": "66-80",
+                  "name": "BCU",
+                  "note": null,
+                  "path": "util/unit/UnitLevel.java",
+                  "tier": "S2",
+                  "url": "https://github.com/battlecatsultimate/BCU_java_util_common"
+                }
+              ],
+              "properties": {
+                "commit": {
+                  "description": "Pinned commit, or null for a wiki revision URL that pins itself.",
+                  "examples": [
+                    "8920447e73bea56289a2da5a2a9294e24ff08c67"
+                  ],
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "x-unit": null
+                },
+                "licence": {
+                  "description": "Licence of the source, or unverified.",
+                  "examples": [
+                    "unverified",
+                    "MIT"
+                  ],
+                  "type": "string",
+                  "x-unit": null
+                },
+                "lines": {
+                  "description": "Line range at that commit.",
+                  "examples": [
+                    "66-80"
+                  ],
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "x-unit": null
+                },
+                "name": {
+                  "description": "Short source name.",
+                  "examples": [
+                    "Battle Cats Ultimate (BCU_java_util_common)"
+                  ],
+                  "type": "string",
+                  "x-unit": null
+                },
+                "note": {
+                  "description": "What the source says, in bc-calc's own words.",
+                  "examples": [
+                    null
+                  ],
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "x-unit": null
+                },
+                "path": {
+                  "description": "File path in the repository.",
+                  "examples": [
+                    "util/unit/UnitLevel.java"
+                  ],
+                  "type": "string",
+                  "x-unit": null
+                },
+                "tier": {
+                  "description": "S1: file in an upstream repo at a pinned commit. S2: independent implementation's source, read for understanding. S3: wiki page revision. S4: in-game observation in tests/golden/.",
+                  "enum": [
+                    "S1",
+                    "S2",
+                    "S3",
+                    "S4"
+                  ],
+                  "examples": [
+                    "S2"
+                  ],
+                  "type": "string",
+                  "x-unit": null
+                },
+                "url": {
+                  "description": "Repository or page URL.",
+                  "examples": [
+                    "https://github.com/battlecatsultimate/BCU_java_util_common"
+                  ],
+                  "type": "string",
+                  "x-unit": null
+                }
+              },
+              "required": [
+                "tier",
+                "name",
+                "url",
+                "commit",
+                "path",
+                "lines",
+                "licence",
+                "note"
+              ],
+              "type": "object",
+              "x-unit": null
+            },
+            "type": "array",
+            "x-unit": null
+          },
+          "statement": {
+            "description": "Plain-language statement.",
+            "examples": [
+              "Each level adds the unit's growth percentage for that block of 10 levels."
+            ],
+            "type": "string",
+            "x-unit": null
+          },
+          "status": {
+            "description": "Verification status (CLAUDE.md A3).",
+            "enum": [
+              "verified-in-game",
+              "cross-checked",
+              "single-source",
+              "unverified"
+            ],
+            "examples": [
+              "cross-checked"
+            ],
+            "type": "string",
+            "x-unit": null
+          },
+          "title": {
+            "description": "Short title.",
+            "examples": [
+              "Level multiplier"
+            ],
+            "type": "string",
+            "x-unit": null
+          },
+          "wiki_check": {
+            "description": "What a read of the Miraheze wiki could confirm, upgrade or contradict; null if nothing.",
+            "examples": [
+              "The Level-up page could confirm the growth rule."
+            ],
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-unit": null
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "statement",
+          "equation",
+          "inputs",
+          "output_unit",
+          "rounding",
+          "status",
+          "independence_unproven",
+          "basis",
+          "sources",
+          "limits",
+          "open_questions",
+          "wiki_check"
+        ],
+        "type": "object",
+        "x-unit": null
+      },
+      "type": "array",
+      "x-unit": null
+    },
+    "schema_version": {
+      "description": "Version of this schema, SemVer.",
+      "examples": [
+        "1.0.0"
+      ],
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "type": "string",
+      "x-unit": null
+    }
+  },
+  "required": [
+    "schema_version",
+    "formulas"
+  ],
+  "title": "Formula registry",
+  "type": "object"
+}

@@ -1,0 +1,127 @@
+{
+  "$id": "https://github.com/ASM-21/bc-calc/schemas/golden_case.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "A value a person saw in the game (S4), with the inputs needed to recompute it. Only golden cases can make a formula verified-in-game. Stored as YAML in tests/golden/.",
+  "properties": {
+    "case_id": {
+      "description": "Stable id, G followed by four digits.",
+      "examples": [
+        "G0001"
+      ],
+      "pattern": "^G[0-9]{4}$",
+      "type": "string",
+      "x-unit": null
+    },
+    "evidence": {
+      "description": "Screenshot file name in tests/golden/evidence/ or exact steps someone else can repeat.",
+      "examples": [
+        "Open Cat Guide, pick Basic Cat, set level 10, read Health."
+      ],
+      "type": "string",
+      "x-unit": null
+    },
+    "game_version": {
+      "description": "Game version as shown in the game.",
+      "examples": [
+        "15.6.0"
+      ],
+      "pattern": "^[0-9]+\\.[0-9]+(\\.[0-9]+)?$",
+      "type": "string",
+      "x-unit": null
+    },
+    "issue_url": {
+      "description": "Link to the GitHub issue that submitted the case, if any.",
+      "examples": [
+        null
+      ],
+      "type": [
+        "string",
+        "null"
+      ],
+      "x-unit": null
+    },
+    "observed_on": {
+      "description": "Date of the observation, YYYY-MM-DD.",
+      "examples": [
+        "2026-11-01"
+      ],
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "type": "string",
+      "x-unit": null
+    },
+    "observed_value": {
+      "description": "The value the game showed.",
+      "examples": [
+        700
+      ],
+      "type": "number",
+      "x-unit": "see query quantity"
+    },
+    "observer": {
+      "description": "Who observed it (GitHub handle or name they chose).",
+      "examples": [
+        "ASM-21"
+      ],
+      "type": "string",
+      "x-unit": null
+    },
+    "query": {
+      "$ref": "https://github.com/ASM-21/bc-calc/schemas/query.schema.json",
+      "description": "The calculation, in the query shape (schemas/query.schema.json).",
+      "examples": [
+        {
+          "quantity": "cat_hp",
+          "schema_version": "1.0.0"
+        }
+      ],
+      "x-unit": null
+    },
+    "region": {
+      "description": "Region code.",
+      "enum": [
+        "en",
+        "jp",
+        "kr",
+        "tw"
+      ],
+      "examples": [
+        "en"
+      ],
+      "type": "string",
+      "x-unit": null
+    },
+    "schema_version": {
+      "description": "Version of this schema, SemVer.",
+      "examples": [
+        "1.0.0"
+      ],
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "type": "string",
+      "x-unit": null
+    },
+    "where_seen": {
+      "description": "Exactly where in the game the value was read.",
+      "examples": [
+        "Cat Guide, Basic Cat, level 10, health"
+      ],
+      "type": "string",
+      "x-unit": null
+    }
+  },
+  "required": [
+    "schema_version",
+    "case_id",
+    "query",
+    "observed_value",
+    "where_seen",
+    "game_version",
+    "region",
+    "observer",
+    "observed_on",
+    "evidence",
+    "issue_url"
+  ],
+  "title": "Golden case (in-game observation)",
+  "type": "object"
+}

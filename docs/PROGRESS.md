@@ -1,33 +1,34 @@
-Status: STAGE 1 COMPLETE
+Status: STAGE 2 IN PROGRESS
 
 # Progress
 
-- Stage: 1 (recon). Finished 2026-10-21. No product code written.
-- Verdict: INCONCLUSIVE, leaning GO WITH CHANGES. See docs/STAGE1_REPORT.md.
+- Stage: 2 (build). Andrew's decisions on the Stage 1 report arrived 2026-10-21 (docs/DECISIONS.md D10). Verdict: GO WITH CHANGES.
+- Scope of this session (Andrew's decision): milestones M1 and M2 only. M3 waits for bc-dataset's published schema.
+- Current milestone: M1 done (2026-10-22). M2 next.
 
 ## Done
 
-- docs/RECON.md: reachability log with dates, BCU formulas with file and line at commit 8920447e, BCData GitHub copy check (ce139aa), battlecatsinfo cross-check (4baf8c1, MIT), overlap and name checks, disagreements.
-- docs/OPEN_QUESTIONS.md: Q1 to Q16.
-- docs/DECISIONS.md: D1 to D9.
-- docs/STAGE1_REPORT.md: verdict, evidence table, decisions needed, Stage 2 estimate, items to recheck once bc-dataset output arrives.
+- M1 contracts:
+  - bc-calc is an installable package under `src/bc_calc/` with no runtime dependencies (D11).
+  - Schemas: query, result, golden case, reference case, regression case, test vectors, formula registry. docs/DATA_DICTIONARY.md generated from them.
+  - `bc_calc.query.evaluate()` as the single entry point (D12); Result and Step with exact numbers and `explain()`.
+  - Test tier loader (`tests/corpus.py`) with schema validation, `tests/test_corpus.py` running every case, empty golden, reference and regression tiers.
+  - Claims for formula status counts and tier counts (claims/bc_calc.py), shown in docs/ACCURACY.md.
+  - "Submit a golden case" issue form.
+  - Template demo removed.
+  - `make verify` passes.
 
 ## Next
 
-1. Andrew answers the seven decisions in docs/STAGE1_REPORT.md.
-2. Optional: rerun the wiki reads with open network (RECON section 1) and update the evidence table.
-3. Copy bc-dataset outputs into docs/inputs/bc-dataset/ and run the recheck list in STAGE1_REPORT.md.
-4. The orchestrator merges bc-template files.
-5. Then Stage 2, starting at M1.
+1. M2 core: formula registry entries with sources, the rounding rules, level and treasure stats, enemy magnification (agreeing readings only), trait multipliers, attack timing from a supplied interval or animation length, burst and DPS, critical expected value, UnsupportedMechanic paths, tests per rule, and a small battlecatsinfo reference tier.
 
 ## Blockers
 
-- battlecats.miraheze.org, codeberg.org and git.battlecatsmodding.org were blocked in this sandbox.
+- battlecats.miraheze.org, codeberg.org and git.battlecatsmodding.org are blocked in this sandbox. The wiki pass is postponed (Andrew's decision 1).
 - No per-form attack animation length source until bc-dataset publishes one.
 - bc-dataset outputs do not exist yet.
+- CI's ship-check step fails on skeleton markers until M4 (D17). Nothing is pushed before then.
 
 ## Resume prompt
 
-"Read CLAUDE.md, docs/SPEC.md, docs/PROGRESS.md, docs/STAGE1_REPORT.md and docs/DECISIONS.md. Andrew's decisions on STAGE1_REPORT items 1 to 7 are: <answers>. If network allows, first rerun the Miraheze reads in docs/RECON.md section 1 and update the evidence table. Then start Stage 2 at M1."
-
-Scratch material (not in the repo) is in /tmp/claude-0/-home-claude/e7e83877-3946-59f1-9c91-887c0f764ad9/scratchpad/recon-bc-calc/. The interval check script is scripts/check_itv.py there. It may be gone after a restart; RECON.md records everything needed.
+Paste the same Stage 2 prompt Andrew used on 2026-10-22 ("Read CLAUDE.md completely, then docs/SPEC.md ... run milestones M1 and M2 only, then stop"). Start at the milestone named under "Next".

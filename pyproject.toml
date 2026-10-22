@@ -1,13 +1,20 @@
 [project]
 name = "bc-calc"
 version = "0.1.0"
-description = "Shared starter folder for the Battle Cats community tool suite."
+description = "Open, tested Battle Cats stat, damage and DPS calculator library. Every step explained, every formula sourced and labeled by how well it is verified."
 readme = "README.md"
 requires-python = ">=3.12"
 license = "Apache-2.0"
 authors = [{ name = "Andrew Morrissey" }]
-# Runtime dependencies of the tool itself go here. The template has none.
+# The library has no runtime dependencies on purpose (CLAUDE.md section 2).
 dependencies = []
+
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/bc_calc"]
 
 [dependency-groups]
 # Used by the shared scripts in tools/ (schemas, data dictionary, social preview).
@@ -22,9 +29,8 @@ dev = [
 ]
 
 [tool.uv]
-# Not an installable package in the template. A tool repo that ships a
-# library sets this to true and adds a [build-system] table.
-package = false
+# bc-calc ships a library, so the project itself is installed (editable).
+package = true
 default-groups = ["dev", "tools"]
 # Resolve only releases at least two weeks old on the day the lock was made.
 # Bump this date on purpose when refreshing the lock (see docs/MAINTAINING.md).
@@ -48,5 +54,5 @@ ignore = [
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["."]
+pythonpath = [".", "src"]
 addopts = "-q --strict-markers"

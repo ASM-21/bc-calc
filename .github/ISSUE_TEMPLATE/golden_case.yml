@@ -1,0 +1,73 @@
+name: Submit a golden case
+description: A value you read in the game, so bc-calc can be checked against the real game.
+title: "Golden case: "
+labels: ["golden-case"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. A value read in the game is the only thing that can mark a bc-calc formula as verified-in-game.
+        docs/CONTRIBUTING_GOLDEN.md explains what to read and where, and tests/golden/CANDIDATES.md lists the most useful cases.
+        Never paste a transfer code, a confirmation code or any account data here. Crop account details out of screenshots.
+  - type: input
+    id: game_version
+    attributes:
+      label: Game version
+      description: The game version number you are playing, for example 15.6.0.
+    validations:
+      required: true
+  - type: dropdown
+    id: region
+    attributes:
+      label: Region
+      description: The region code of the game version you play (the suite uses en, jp, kr and tw).
+      options:
+        - en
+        - jp
+        - kr
+        - tw
+        - not sure
+    validations:
+      required: true
+  - type: input
+    id: unit
+    attributes:
+      label: Unit and form
+      description: The cat's name exactly as the game shows it, and which form (first, second, third or fourth).
+    validations:
+      required: true
+  - type: input
+    id: level
+    attributes:
+      label: Level
+      description: Base level and plus level as the game shows them, for example 30+10.
+    validations:
+      required: true
+  - type: input
+    id: treasures
+    attributes:
+      label: Treasures
+      description: Your attack and health treasure values if you know them, or which chapters you have fully cleared with gold treasures. Write "not sure" if you do not know.
+    validations:
+      required: true
+  - type: textarea
+    id: value
+    attributes:
+      label: The value you read
+      description: Which value (for example health, or attack power), the exact number, and the screen where you read it.
+    validations:
+      required: true
+  - type: textarea
+    id: enemy
+    attributes:
+      label: Enemy and stage (only for enemy values)
+      description: Enemy name, stage name, the stage's magnification if shown, and the number of crowns. Leave empty for cat values.
+    validations:
+      required: false
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: A screenshot, or exact steps someone else can follow to read the same value. Crop out any account details.
+    validations:
+      required: true

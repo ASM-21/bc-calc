@@ -1,0 +1,64 @@
+"""Result plumbing: exact number display, JSON conversion and the result schema."""
+
+from __future__ import annotations
+
+import json
+from fractions import Fraction
+from pathlib import Path
+
+import pytest
+
+from bc_calc.errors import InputError, ReadingsDisagree, UnsupportedMechanic
+from bc_calc.query import evaluate
+from bc_calc.result import exact_text, json_number
+from tests.corpus import validator
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+@pytest.mark.parametrize(
+    ("value", "text"),
+    [
+        (7, "7"),
+        (Fraction(14, 5), "2.8"),
+        (Fraction(-1, 8), "-0.125"),
+        (Fraction(6, 1), "6"),
+        (Fraction(1, 7), "1/7 (about 0.142857)"),
+    ],
+)
+def test_exact_text(value, text):
+    assert exact_text(value) == text
+
+
+def test_json_number_keeps_integers_and_converts_fractions():
+    assert json_number(Fraction(10, 2)) == 5
+    assert isinstance(json_number(Fraction(10, 2)), int)
+    assert json_number(Fraction(1, 4)) == 0.25
+    assert json_number({"a": [Fraction(3, 2)]}) == {"a": [1.5]}
+
+
+def test_readings_disagree_is_an_unsupported_mechanic_with_a_plain_message():
+    err = ReadingsDisagree("enemy health", {"BCU": 10, "battlecatsinfo": 11}, "Q4")
+    assert isinstance(err, UnsupportedMechanic)
+    text = str(err)
+    assert "BCU: 10" in text and "battlecatsinfo: 11" in text and "Q4" in text
+    assert "What to do" in text
+
+
+def test_query_with_wrong_schema_version_is_an_input_error():
+    with pytest.raises(InputError, match="schema_version"):
+        evaluate({"schema_version": "0.0.1", "quantity": "cat_hp"})
+
+
+def test_query_with_unknown_quantity_is_an_input_error():
+    with pytest.raises(InputError, match="unknown quantity"):
+        evaluate({"schema_version": "1.0.0", "quantity": "cat_speed"})
+
+
+def test_synthetic_fixtures_match_the_query_schema():
+    check = validator("query.schema.json")
+    paths = sorted((ROOT / "fixtures").glob("SYNTHETIC_*.json"))
+    assert paths
+    for path in paths:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        assert not list(check.iter_errors(data)), path.name

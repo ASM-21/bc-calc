@@ -1,0 +1,124 @@
+{
+  "$id": "https://github.com/ASM-21/bc-calc/schemas/vectors.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Language-neutral export of the test cases with their tier labels, for ports to other languages (docs/PORTING.md). Stored in tests/vectors/.",
+  "properties": {
+    "bc_calc_version": {
+      "description": "bc-calc version that exported the vectors.",
+      "examples": [
+        "0.1.0"
+      ],
+      "type": "string",
+      "x-unit": null
+    },
+    "cases": {
+      "description": "The cases.",
+      "examples": [
+        []
+      ],
+      "items": {
+        "additionalProperties": false,
+        "description": "One test vector.",
+        "examples": [
+          {
+            "case_id": "R0001",
+            "expected_error": null,
+            "expected_value": 250,
+            "query": {
+              "quantity": "cat_hp",
+              "schema_version": "1.0.0"
+            },
+            "tier": "reference"
+          }
+        ],
+        "properties": {
+          "case_id": {
+            "description": "Id of the case in its tier (G, R or X followed by four digits).",
+            "examples": [
+              "R0001"
+            ],
+            "pattern": "^[GRX][0-9]{4}$",
+            "type": "string",
+            "x-unit": null
+          },
+          "expected_error": {
+            "description": "Error class a port must raise, or null.",
+            "examples": [
+              null,
+              "UnsupportedMechanic"
+            ],
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-unit": null
+          },
+          "expected_value": {
+            "description": "Value a port must return, or null when it must raise.",
+            "examples": [
+              37,
+              null
+            ],
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-unit": "see query quantity"
+          },
+          "query": {
+            "$ref": "https://github.com/ASM-21/bc-calc/schemas/query.schema.json",
+            "description": "The calculation, in the query shape (schemas/query.schema.json).",
+            "examples": [
+              {
+                "quantity": "cat_hp",
+                "schema_version": "1.0.0"
+              }
+            ],
+            "x-unit": null
+          },
+          "tier": {
+            "description": "golden: in-game observation; reference: independent implementation; regression: bc-calc's own earlier output (proves nothing about the game).",
+            "enum": [
+              "golden",
+              "reference",
+              "regression"
+            ],
+            "examples": [
+              "reference"
+            ],
+            "type": "string",
+            "x-unit": null
+          }
+        },
+        "required": [
+          "case_id",
+          "tier",
+          "query",
+          "expected_value",
+          "expected_error"
+        ],
+        "type": "object",
+        "x-unit": null
+      },
+      "type": "array",
+      "x-unit": null
+    },
+    "schema_version": {
+      "description": "Version of this schema, SemVer.",
+      "examples": [
+        "1.0.0"
+      ],
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "type": "string",
+      "x-unit": null
+    }
+  },
+  "required": [
+    "schema_version",
+    "bc_calc_version",
+    "cases"
+  ],
+  "title": "Test vectors",
+  "type": "object"
+}

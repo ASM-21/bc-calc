@@ -1,0 +1,99 @@
+{
+  "$id": "https://github.com/ASM-21/bc-calc/schemas/regression_case.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "bc-calc's own earlier output for a query. Regression only: it detects drift between versions and proves nothing about the game. Stored as JSON in tests/regression/.",
+  "properties": {
+    "bc_calc_version": {
+      "description": "bc-calc version that recorded it.",
+      "examples": [
+        "0.1.0"
+      ],
+      "type": "string",
+      "x-unit": null
+    },
+    "case_id": {
+      "description": "Stable id, X followed by four digits.",
+      "examples": [
+        "X0001"
+      ],
+      "pattern": "^X[0-9]{4}$",
+      "type": "string",
+      "x-unit": null
+    },
+    "query": {
+      "$ref": "https://github.com/ASM-21/bc-calc/schemas/query.schema.json",
+      "description": "The calculation, in the query shape (schemas/query.schema.json).",
+      "examples": [
+        {
+          "quantity": "cat_hp",
+          "schema_version": "1.0.0"
+        }
+      ],
+      "x-unit": null
+    },
+    "recorded_error": {
+      "description": "The error class bc-calc raised, or null when it returned a value.",
+      "examples": [
+        null,
+        "UnsupportedMechanic"
+      ],
+      "type": [
+        "string",
+        "null"
+      ],
+      "x-unit": null
+    },
+    "recorded_on": {
+      "description": "Date recorded, YYYY-MM-DD.",
+      "examples": [
+        "2026-10-22"
+      ],
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "type": "string",
+      "x-unit": null
+    },
+    "recorded_value": {
+      "description": "The value bc-calc returned, or null when it raised an error.",
+      "examples": [
+        700,
+        null
+      ],
+      "type": [
+        "number",
+        "null"
+      ],
+      "x-unit": "see query quantity"
+    },
+    "regression_only": {
+      "const": true,
+      "description": "Always true: a reminder that this is not evidence about the game.",
+      "examples": [
+        true
+      ],
+      "type": "boolean",
+      "x-unit": null
+    },
+    "schema_version": {
+      "description": "Version of this schema, SemVer.",
+      "examples": [
+        "1.0.0"
+      ],
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "type": "string",
+      "x-unit": null
+    }
+  },
+  "required": [
+    "schema_version",
+    "case_id",
+    "query",
+    "recorded_value",
+    "recorded_error",
+    "bc_calc_version",
+    "recorded_on",
+    "regression_only"
+  ],
+  "title": "Regression case (bc-calc's own earlier output)",
+  "type": "object"
+}
