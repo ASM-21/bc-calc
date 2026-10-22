@@ -1,0 +1,52 @@
+"""The formula registry matches the code: every formula id the code uses is registered,
+every registered formula is used, every formula has a source, and nothing shipped
+is unverified."""
+
+from __future__ import annotations
+
+import re
+from pathlib import Path
+
+from bc_calc import registry
+from bc_calc.labels import Status
+
+SRC = Path(__file__).resolve().parents[2] / "src" / "bc_calc"
+STEP_ID = re.compile(r'Step\(\s*(?:f?"[^"]*"|[a-z_.]+),\s*"([a-z_]+)"', re.S)
+
+
+def _ids_in_code() -> set[str]:
+    found: set[str] = set()
+    for path in SRC.glob("*.py"):
+        found |= set(STEP_ID.findall(path.read_text(encoding="utf-8")))
+    return found
+
+
+def test_every_formula_id_in_code_is_registered_and_every_registered_one_is_used():
+    in_code = _ids_in_code()
+    registered = set(registry.formulas())
+    assert in_code, "the pattern found no Step(...) calls"
+    assert in_code - registered == set()
+    assert registered - in_code == set()
+
+
+def test_every_formula_has_a_source_except_caller_input():
+    for formula in registry.formulas().values():
+        if formula.id == "attack_interval_supplied":
+            continue
+        assert formula.raw["sources"], formula.id
+
+
+def test_cross_checked_formulas_cite_two_different_sources():
+    for formula in registry.formulas().values():
+        if formula.status is Status.CROSS_CHECKED:
+            names = {s["name"] for s in formula.raw["sources"]}
+            assert len(names) >= 2, formula.id
+
+
+def test_no_unverified_formula_ships():
+    assert registry.status_counts()["unverified"] == 0
+
+
+def test_status_label_marks_unproven_independence():
+    assert registry.get("cat_hp").status_label == "cross-checked*"
+    assert registry.get("dps").status_label == "single-source"

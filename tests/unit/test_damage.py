@@ -1,0 +1,160 @@
+"""Hit damage, burst, DPS and damage taken. SYNTHETIC inputs, hand-checked numbers.
+
+The SYNTHETIC cat at level 10 with full treasures attacks for 70 per hit
+(round(10 * 2.8) = 28; 28 * 2.5 = 70) and its interval is 37 frames.
+"""
+
+from __future__ import annotations
+
+from fractions import Fraction
+
+import pytest
+
+from bc_calc import damage
+from bc_calc.errors import InputError, ReadingsDisagree, UnsupportedMechanic
+from bc_calc.labels import Basis, Status
+from bc_calc.model import CatHit, Magnification
+from tests.unit.helpers import ability, matchup, synthetic_cat, synthetic_enemy
+
+RED_ENEMY = synthetic_enemy(traits=frozenset({"red"}))
+
+
+def red_cat(*abilities, **kw):
+    return synthetic_cat(target_traits=frozenset({"red"}), abilities=tuple(abilities), **kw)
+
+
+def test_plain_hit():
+    assert damage.hit_damage(matchup()).value == 70
+
+
+@pytest.mark.parametrize(
+    ("name", "fruit", "expected"),
+    [
+        ("strong", 0, 105),        # 70 * 1.5
+        ("strong", 300, 126),      # 70 * 1.8
+        ("massive_damage", 0, 210),  # 70 * 3
+        ("massive_damage", 300, 280),  # 70 * 4
+        ("insane_damage", 300, 420),  # 70 * 6
+    ],
+)
+def test_trait_attack_multipliers(name, fruit, expected):
+    m = matchup(red_cat(ability(name)), RED_ENEMY, fruit={"red": fruit})
+    assert damage.hit_damage(m).value == expected
+
+
+def test_trait_ability_without_shared_trait_does_nothing_and_says_so():
+    m = matchup(red_cat(ability("strong")), synthetic_enemy(traits=frozenset({"black"})))
+    result = damage.hit_damage(m)
+    assert result.value == 70
+    assert any("not applied" in n for n in result.notes)
+
+
+def test_two_trait_attack_abilities_raise():
+    m = matchup(red_cat(ability("strong"), ability("massive_damage")), RED_ENEMY)
+    with pytest.raises(ReadingsDisagree, match="Q18"):
+        damage.hit_damage(m)
+
+
+def test_critical_doubles_and_metal_takes_one_otherwise():
+    cat = synthetic_cat(abilities=(ability("critical", 50),))
+    assert damage.hit_damage(matchup(cat), critical=True).value == 140
+    metal = synthetic_enemy(traits=frozenset({"metal"}))
+    assert damage.hit_damage(matchup(cat, metal)).value == 1
+    assert damage.hit_damage(matchup(cat, metal), critical=True).value == 140
+
+
+def test_critical_requested_without_the_ability_is_an_input_error():
+    with pytest.raises(InputError, match="cannot be a critical hit"):
+        damage.hit_damage(matchup(), critical=True)
+
+
+def test_unmodeled_cat_ability_raises():
+    cat = synthetic_cat(abilities=(ability("wave", 100),))
+    with pytest.raises(UnsupportedMechanic, match="wave"):
+        damage.burst(matchup(cat))
+
+
+def test_unmodeled_enemy_ability_raises_and_ignored_one_is_noted():
+    with pytest.raises(UnsupportedMechanic, match="barrier"):
+        damage.burst(matchup(enemy=synthetic_enemy(abilities=frozenset({"barrier"}))))
+    result = damage.burst(matchup(enemy=synthetic_enemy(abilities=frozenset({"knockback"}))))
+    assert result.value == 70
+    assert any("knockback is ignored" in n for n in result.notes)
+
+
+def test_ignored_cat_ability_is_noted():
+    result = damage.burst(matchup(synthetic_cat(abilities=(ability("freeze", 30),))))
+    assert any("freeze is ignored" in n for n in result.notes)
+
+
+def test_burst_sums_hits_and_expected_counts_only_hits_with_abilities():
+    cat = synthetic_cat(
+        hits=(CatHit(10, 5, True), CatHit(20, 10, False)),
+        abilities=(ability("critical", 10),),
+    )
+    result = damage.burst(matchup(cat))
+    assert result.value == 70 + 140
+    # Only hit 0 can crit: 0.9 * 70 + 0.1 * 140 = 77, plus 140.
+    assert result.expected is not None
+    assert result.expected.value == Fraction(217)
+    assert result.to_dict()["expected"]["basis"] == "modeled"
+
+
+def test_burst_without_chance_has_no_expected_value():
+    assert damage.burst(matchup()).expected is None
+
+
+def test_dps_is_burst_times_30_over_interval():
+    result = damage.dps(matchup())
+    assert result.value == Fraction(70 * 30, 37)
+    assert result.unit == "damage_per_sec"
+    assert result.basis is Basis.DERIVED
+    # Order of steps and per-step truncation is BCU-only, so the result is single-source.
+    assert result.status is Status.SINGLE_SOURCE
+    assert sum(1 for s in result.steps if s.formula_id == "hit_timing") == 1
+
+
+def test_dps_with_supplied_interval_says_so():
+    cat = synthetic_cat(attack_animation_frames=None, attack_interval_frames=60)
+    result = damage.dps(matchup(cat))
+    assert result.value == 35
+    assert any("supplied by the caller" in n for n in result.notes)
+
+
+def test_dps_without_timing_raises_unsupported_mechanic():
+    with pytest.raises(UnsupportedMechanic):
+        damage.dps(matchup(synthetic_cat(attack_animation_frames=None)))
+
+
+@pytest.mark.parametrize(
+    ("name", "fruit", "hit", "expected"),
+    [("strong", 300, 101, 40), ("strong", 0, 100, 50), ("resistant", 300, 101, 20),
+     ("resistant", 0, 100, 25), ("insanely_tough", 300, 100, 14),
+     ("insanely_tough", 0, 100, 16)],
+)
+def test_damage_taken_with_defensive_abilities(name, fruit, hit, expected):
+    # 101 * 0.4 = 40.4 -> 40; 101 * 0.2 = 20.2 -> 20; 100 * 1/7 = 14.28 -> 14; 100/6 -> 16.
+    enemy = synthetic_enemy(traits=frozenset({"red"}), hit_attacks=(hit,))
+    m = matchup(red_cat(ability(name)), enemy, fruit={"red": fruit})
+    assert damage.damage_taken(m).value == expected
+
+
+@pytest.mark.parametrize("name", ["strong", "resistant"])
+def test_full_fruit_defense_on_a_whole_product_raises(name):
+    # 100 * 0.4 = 40 exactly, but BCU's 32-bit factor is just under 0.4 (0.39999998),
+    # so BCU gets 39. Same for Resistant (0.19999999). Nobody has checked the game (Q9).
+    m = matchup(red_cat(ability(name)), RED_ENEMY, fruit={"red": 300})
+    with pytest.raises(ReadingsDisagree, match="Q9"):
+        damage.damage_taken(m)
+
+
+def test_damage_taken_uses_magnified_enemy_attack():
+    m = matchup(enemy=synthetic_enemy(hit_attacks=(100,)),
+                magnification=Magnification(100, 300, 100))
+    assert damage.damage_taken(m).value == 300
+
+
+def test_explain_lists_every_step_and_status():
+    text = damage.dps(matchup()).explain()
+    assert "status: single-source" in text
+    assert "[dps]" in text and "[attack_interval]" in text
