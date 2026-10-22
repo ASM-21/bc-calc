@@ -177,7 +177,7 @@
             ],
             "properties": {
               "abilities_apply": {
-                "description": "Whether the unit's abilities apply to this hit (the per-hit ability flag in the stat file). Single-hit attacks use true.",
+                "description": "Whether the unit's abilities apply to this hit (the per-hit ability flag in the stat file). Optional; true when left out. Only chance-based abilities such as critical depend on it; trait abilities apply to every hit (BCU AtkModelEntity.java line 143).",
                 "examples": [
                   true
                 ],
@@ -207,8 +207,7 @@
             },
             "required": [
               "attack",
-              "foreswing_frames",
-              "abilities_apply"
+              "foreswing_frames"
             ],
             "type": "object",
             "x-unit": null

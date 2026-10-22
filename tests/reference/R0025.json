@@ -1,0 +1,60 @@
+{
+  "case_id": "R0025",
+  "inputs_from": "base stats from battlecatsinfo data/catstat.tsv (numeric columns) at the same commit; level growth values from BCData unitlevel.csv (14.7.0en, commit ce139aac2d644ecca895e90fc1151f8f1729ae74), row for the unit",
+  "query": {
+    "cat": {
+      "abilities": [],
+      "form": 2,
+      "growth": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        10,
+        10,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "hits": [
+        {
+          "attack": 3750,
+          "foreswing_frames": 28
+        }
+      ],
+      "hp": 3900,
+      "name": null,
+      "target_traits": [],
+      "unit_id": 44
+    },
+    "levels": {
+      "base": 50,
+      "plus": 0
+    },
+    "quantity": "cat_hp",
+    "schema_version": "1.0.0",
+    "treasures": {
+      "attack": 300,
+      "health": 300
+    }
+  },
+  "recorded_on": "2026-10-22",
+  "reference_value": 105300,
+  "schema_version": "1.0.0",
+  "tool": "battlecatsinfo",
+  "tool_license": "MIT",
+  "tool_url": "https://github.com/battlecatsinfo/battlecatsinfo.github.io",
+  "tool_version": "4baf8c1b468230a14f9350d646f60d888e3fe75d",
+  "where": "tests/test_unit.mjs line 1019 (CatForm.hp, unit 44 form 2, level 50, health treasure 300)"
+}

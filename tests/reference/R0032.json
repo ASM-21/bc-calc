@@ -1,0 +1,32 @@
+{
+  "case_id": "R0032",
+  "inputs_from": "foreswing, attack and health from catstat.tsv numeric columns; time between attacks from its time_between_attacks column (already in frames); attack animation length = last foreswing + its backswing column, so this checks the max(time between attacks - 1, backswing) rule, not the animation length",
+  "query": {
+    "cat": {
+      "abilities": [],
+      "attack_animation_frames": 10,
+      "form": 1,
+      "hits": [
+        {
+          "attack": 13,
+          "foreswing_frames": 6
+        }
+      ],
+      "hp": 500,
+      "name": null,
+      "target_traits": [],
+      "time_between_attacks_frames": 0,
+      "unit_id": 4
+    },
+    "quantity": "attack_interval",
+    "schema_version": "1.0.0"
+  },
+  "recorded_on": "2026-10-22",
+  "reference_value": 10,
+  "schema_version": "1.0.0",
+  "tool": "battlecatsinfo",
+  "tool_license": "MIT",
+  "tool_url": "https://github.com/battlecatsinfo/battlecatsinfo.github.io",
+  "tool_version": "4baf8c1b468230a14f9350d646f60d888e3fe75d",
+  "where": "data/catstat.tsv, column attack_frequency, unit 4 form 1"
+}

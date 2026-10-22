@@ -77,7 +77,7 @@ Everything one bc-calc calculation needs, as plain data. The same shape is used 
 | `cat.form` | integer or null | no | yes | none | bc-dataset form index, when the form comes from a dataset; null otherwise. | `0` |
 | `cat.growth` | array or null | no | yes | pct | The unit's 20 level growth values in percent, one per block of 10 levels (one row of unitlevel.csv). Null when unknown. | `[20, 20, 20, 20, 20, 20, 10, 10, 10, 10, 10, 10, 10, 10, ...` |
 | `cat.hits` | array | yes | no | none | The hits of one attack, in order. One to three entries. | `[{"abilities_apply": true, "attack": 8, "foreswing_frames...` |
-| `cat.hits[].abilities_apply` | boolean | yes | no | none | Whether the unit's abilities apply to this hit (the per-hit ability flag in the stat file). Single-hit attacks use true. | `true` |
+| `cat.hits[].abilities_apply` | boolean | no | no | none | Whether the unit's abilities apply to this hit (the per-hit ability flag in the stat file). Optional; true when left out. Only chance-based abilities such as critical depend on it; trait abilities apply to every hit (BCU AtkModelEntity.java line 143). | `true` |
 | `cat.hits[].attack` | integer | yes | no | damage | Base attack of this hit at level 1 with no treasures, as in the unit's stat file. | `8` |
 | `cat.hits[].foreswing_frames` | integer | yes | no | frames | Frames from the start of the attack to this hit (the stat file's foreswing value for this hit, counted from the attack start). | `8` |
 | `cat.hp` | integer | yes | no | hp | Base health at level 1 with no treasures, as in the unit's stat file. | `100` |

@@ -89,7 +89,7 @@ class Step:
         }
 
     def explain(self, number: int) -> str:
-        shown = ", ".join(f"{k} = {exact_text(v)}" for k, v in self.inputs.items())
+        shown = ", ".join(f"{k} = {exact_text(v)}" for k, v in self.inputs.items()) or "constant"
         line = f"{number}. {self.label} [{self.formula_id}]: {shown} -> {exact_text(self.output)}"
         if self.note:
             line += f"\n   note: {self.note}"
