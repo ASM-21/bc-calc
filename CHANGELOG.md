@@ -26,6 +26,18 @@ Breaking changes to outputs or schemas happen only in major versions.
   test vectors and the formula registry.
 - Test tier loader with schema validation and a test that runs every case.
 - "Submit a golden case" issue form.
+- Core formulas: level multiplier, cat health and attack with treasures,
+  enemy health and attack under stage magnification (only where both
+  sources agree), trait multipliers on offense and defense, attack timing
+  from a supplied animation length or interval, hit damage with critical
+  and Metal rules, burst damage, DPS with an expected value for critical
+  hits, and damage taken.
+- Formula registry (`src/bc_calc/formulas.json`) with sources and status
+  for every formula.
+- `ReadingsDisagree`: bc-calc answers only when every sourced reading of
+  the arithmetic gives the same number.
+- Reference tier: 37 cases from battlecatsinfo (MIT).
+- docs/LIMITATIONS.md.
 
 ### Removed
 

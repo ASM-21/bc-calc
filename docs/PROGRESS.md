@@ -3,32 +3,51 @@ Status: STAGE 2 IN PROGRESS
 # Progress
 
 - Stage: 2 (build). Andrew's decisions on the Stage 1 report arrived 2026-10-21 (docs/DECISIONS.md D10). Verdict: GO WITH CHANGES.
-- Scope of this session (Andrew's decision): milestones M1 and M2 only. M3 waits for bc-dataset's published schema.
-- Current milestone: M1 done (2026-10-22). M2 next.
+- Scope of this session (Andrew's decision): milestones M1 and M2 only. Both are done (2026-10-22). This session stops here.
+- Next milestone: M3 (delivery). It waits for bc-dataset (see "Waiting for").
 
 ## Done
 
-- M1 contracts:
-  - bc-calc is an installable package under `src/bc_calc/` with no runtime dependencies (D11).
-  - Schemas: query, result, golden case, reference case, regression case, test vectors, formula registry. docs/DATA_DICTIONARY.md generated from them.
+- M1 contracts (commit f1298ae):
+  - Installable package `src/bc_calc/` with no runtime dependencies (D11).
+  - Schemas: query, result, golden case, reference case, regression case, test vectors, formula registry; docs/DATA_DICTIONARY.md generated.
   - `bc_calc.query.evaluate()` as the single entry point (D12); Result and Step with exact numbers and `explain()`.
-  - Test tier loader (`tests/corpus.py`) with schema validation, `tests/test_corpus.py` running every case, empty golden, reference and regression tiers.
-  - Claims for formula status counts and tier counts (claims/bc_calc.py), shown in docs/ACCURACY.md.
-  - "Submit a golden case" issue form.
-  - Template demo removed.
+  - Test tier loader with schema validation (`tests/corpus.py`) and a test that runs every case (`tests/test_corpus.py`).
+  - Claims for formula status counts and tier counts in docs/ACCURACY.md; "Submit a golden case" issue form; template demo removed.
+- M2 core (commits feefae6, a505a30 and the M2 docs commit):
+  - Formula registry `src/bc_calc/formulas.json`: every formula with sources (file and lines at pinned commits), status, limits, open questions and what a wiki read could confirm. Counts are claims in docs/ACCURACY.md.
+  - Modules: rounding (one function per rule, plus 32-bit and 64-bit readings), model (CatForm, Enemy, Levels, Treasures, Magnification, Matchup with player-readable validation), stats, enemy, traits, timing, frames, damage.
+  - Readings policy (D18): every integer step must agree under exact, BCU 32-bit and battlecatsinfo 64-bit arithmetic, else ReadingsDisagree. This also implements Andrew's decision 4 (enemy magnification) and catches Q8, Q17 and Q18.
+  - Andrew's decision 3: attack interval from a caller-supplied animation length or interval, otherwise UnsupportedMechanic.
+  - Reference tier: 37 battlecatsinfo cases, all passing (D24). MIT notice in NOTICE.
+  - Unit tests per rule and formula, property tests, and a registry test that every formula id in the code is registered and used.
+  - docs/LIMITATIONS.md (D25), OPEN_QUESTIONS Q17 to Q20 and Stage 2 findings on Q8 and Q9, DECISIONS D18 to D26, CHANGELOG.
   - `make verify` passes.
 
-## Next
+## Findings worth Andrew's attention
 
-1. M2 core: formula registry entries with sources, the rounding rules, level and treasure stats, enemy magnification (agreeing readings only), trait multipliers, attack timing from a supplied interval or animation length, burst and DPS, critical expected value, UnsupportedMechanic paths, tests per rule, and a small battlecatsinfo reference tier.
+- About one level-scaled stat in a hundred (scratch scan of real base stats) sits on a .5 boundary where BCU's 32-bit arithmetic gives one less than exact and 64-bit arithmetic. bc-calc raises there (Q9). These are the best golden-case candidates.
+- BCU's 32-bit Strong Against and Resistant defense factors at full fruit are just under 0.4 and 0.2, so for every enemy hit divisible by 5 BCU's damage taken is one less than exact arithmetic. bc-calc raises there (Q9).
+- battlecatsinfo applies only one of Strong, Massive and Insane Damage; BCU applies each in turn (Q18).
+
+## Next: M3 delivery
+
+1. Copy bc-dataset's published outputs into docs/inputs/bc-dataset/ (ID_SCHEME.md, registry/columns.yml, DATA_DICTIONARY.md, samples/, LATEST.json) and run the recheck list in docs/STAGE1_REPORT.md.
+2. Loader for bc-dataset tables, mapping its field, trait and ability names to the query shape (D13); log every difference in DECISIONS.md.
+3. CLI: `bc-calc stats`, `dps`, `burst`, `explain`, `formulas`, with `--json`, `--explain`, `--help` with two examples each, and documented exit codes.
+4. Regression tier tooling and `tests/vectors/` export (D26).
+5. Rescan the readings policy on real bc-dataset rows and turn the counts into claims.
+
+## Waiting for
+
+- bc-dataset's published schema and outputs (loader, ID names, attack animation length per form if it can be sourced, Q3, Q20).
+- The Miraheze wiki pass (Andrew's decision 1, postponed; the orchestrator runs it). Each formula's `wiki_check` in formulas.json and the last column of docs/OPEN_QUESTIONS.md say what it could confirm, upgrade or contradict.
 
 ## Blockers
 
-- battlecats.miraheze.org, codeberg.org and git.battlecatsmodding.org are blocked in this sandbox. The wiki pass is postponed (Andrew's decision 1).
-- No per-form attack animation length source until bc-dataset publishes one.
-- bc-dataset outputs do not exist yet.
+- battlecats.miraheze.org, codeberg.org and git.battlecatsmodding.org are blocked in this sandbox.
 - CI's ship-check step fails on skeleton markers until M4 (D17). Nothing is pushed before then.
 
 ## Resume prompt
 
-Paste the same Stage 2 prompt Andrew used on 2026-10-22 ("Read CLAUDE.md completely, then docs/SPEC.md ... run milestones M1 and M2 only, then stop"). Start at the milestone named under "Next".
+"Read CLAUDE.md completely, then docs/SPEC.md, docs/RECON.md, docs/STAGE1_REPORT.md, docs/DECISIONS.md and docs/PROGRESS.md. bc-dataset's outputs are now in docs/inputs/bc-dataset/ <and the wiki pass results are in ...>. Run Stage 2 milestone M3 (then M4 if Andrew says so), starting where docs/PROGRESS.md says."
