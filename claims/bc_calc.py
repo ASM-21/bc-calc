@@ -59,6 +59,7 @@ CLAIMS = {
     "cases-golden": _tier("golden"),
     "cases-reference": _tier("reference"),
     "cases-regression": _tier("regression"),
+    "cases-wiki": _tier("wiki"),
     "cases-vectors": lambda: str(sum(counts().values())),
 }
 for _region in ("en", "jp", "kr", "tw"):

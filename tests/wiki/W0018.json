@@ -1,0 +1,60 @@
+{
+  "case_id": "W0018",
+  "example": "Bahamut Cat HP at level 1 without treasures",
+  "inputs_from": "Level-1 values 1,500 HP and 5,000 damage as stated; 20% growth per level from the page's (n + 4) / 5 rule; no treasures, as in the page's example.",
+  "licence": "CC BY-SA 4.0",
+  "not_in_game_observation": true,
+  "page": "Level-up",
+  "query": {
+    "cat": {
+      "abilities": [],
+      "growth_pct": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "hits": [
+        {
+          "attack": 1,
+          "foreswing_frames": 0
+        }
+      ],
+      "hp": 1500,
+      "name": "Bahamut Cat (wiki worked example)",
+      "target_traits": []
+    },
+    "levels": {
+      "base": 1,
+      "plus": 0
+    },
+    "quantity": "cat_hp",
+    "schema_version": "1.0.0",
+    "treasures": {
+      "attack": 0,
+      "health": 0
+    }
+  },
+  "read_how": "Read 2026-10-23 by the suite orchestrator through Andrew's browser; see docs/RECON.md section 9.",
+  "recorded_on": "2026-10-23",
+  "revision_url": "https://battlecats.miraheze.org/w/index.php?title=Level-up&oldid=437316",
+  "schema_version": "1.0.0",
+  "section": "Calculating Stats and Treasure Bonuses",
+  "wiki_value": 1500
+}

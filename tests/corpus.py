@@ -3,6 +3,8 @@
 - golden/     values a person saw in the game (S4). YAML, schemas/golden_case.schema.json.
 - reference/  values from an independent implementation. JSON,
               schemas/reference_case.schema.json.
+- wiki/       worked examples from wiki page revisions (S3). JSON,
+              schemas/wiki_case.schema.json. Not in-game observations.
 - regression/ bc-calc's own earlier outputs. JSON, schemas/regression_case.schema.json.
               They detect drift and prove nothing about the game.
 
@@ -29,6 +31,7 @@ SCHEMAS = ROOT / "schemas"
 TIERS = {
     "golden": ("golden", "*.yml", "golden_case.schema.json", "observed_value"),
     "reference": ("reference", "*.json", "reference_case.schema.json", "reference_value"),
+    "wiki": ("wiki", "*.json", "wiki_case.schema.json", "wiki_value"),
     "regression": ("regression", "*.json", "regression_case.schema.json", "recorded_value"),
 }
 

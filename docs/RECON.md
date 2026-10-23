@@ -227,3 +227,33 @@ bc-dataset cites a third implementation, the `data/` crate of github.com/Battle-
 ### 8.4 Verdict
 
 No stop condition from CLAUDE.md section 0 or the spec is triggered. Real stat data is now available from bc-dataset, which removes the second NO-GO condition for good. The verdict stays GO WITH CHANGES (D10), with the narrowed scope unchanged: attack interval and DPS still need a caller-supplied animation length or interval, and the new unknowns (I7, I8) raise UnsupportedMechanic until the caller states them (D31).
+
+## 9. Wiki pass (2026-10-23)
+
+Andrew's decision 1 (the postponed wiki reads) was carried out by the suite orchestrator, not by this session: it read the Battle Cats Wiki on Miraheze through Andrew's own Chrome (the Claude in Chrome extension), on 2026-10-23 between about 13:38 and 13:52 UTC, read-only, signed out, on the normal /wiki/ paths that the wiki's robots.txt allows, plus one siteinfo request. Its notes were handed to this session as a file; this session did not reach the wiki itself. Quoted numbers are exact as rendered; no summarizing tool was used. Some long sections were cut short by the extension, and two pieces of the Level-up section (the reduction-point table) were withheld, so they are not covered.
+
+Wiki text licence: CC BY-SA 4.0 (the wiki's siteinfo). Only short pieces are quoted here, with the revision link.
+
+Permanent revision links (S3):
+- Level-up: https://battlecats.miraheze.org/w/index.php?title=Level-up&oldid=437316 (last edited 2026-06-11)
+- Treasure: https://battlecats.miraheze.org/w/index.php?title=Treasure&oldid=502488 (last edited 2026-09-26)
+- Special Abilities: https://battlecats.miraheze.org/w/index.php?title=Special_Abilities&oldid=512855 (last edited 2026-10-22)
+
+What the pages say, against BCU (section 2) and battlecatsinfo (section 4):
+
+| Item | Wiki | Agrees with |
+|---|---|---|
+| Level scaling | "round(Initial Stat x (n + 4) / 5)" for 20% growth, then per-10-level scaling with reduction points | BCU (start at the level-1 stat), battlecatsinfo |
+| Treasure step | floor( round(...) x TB ), TB = 1.5, 2.0 or 2.5 at 100%, 200% or 300% (Legendary Cat Shield and Sword) | BCU, battlecatsinfo |
+| Worked examples | Metal, Vaulter, Ramen, Gacha and Bahamut Cat at given levels | all 21 values equal bc-calc's (tests/wiki/) |
+| A .5 value | Ramen Cat level 95: 1050 x 17.05 = 17,902.5, shown as 44,757 HP after x 2.5, so 17,902.5 rounded up | round half up (bc-calc's rule), not round half to even; the wiki's own arithmetic, not an in-game look |
+| Fruit treasure factors | Strong Against 1.5x to 1.8x dealt, 0.5x to 0.4x taken; Massive 3x to 4x; Insane 5x to 6x; Resistant 1/4 to 1/5; Insanely Tough 1/6 to 1/7 | both, at no fruit and full fruit only; nothing on partial fruit (Q17) |
+| Critical | "inflict 2x damage" and ignore Metal | BCU, battlecatsinfo |
+| Metal | "take only 1 damage per hit"; critical hits ignore it | BCU, battlecatsinfo |
+| Alien magnification | unstarred aliens 700%, each full set of the matching treasure lowers it by 100%; starred aliens 1,600% | BCU's 7 - t/100 and 16 - t/100 (section 2.4); bc-calc still does not compute alien stats (Q4, Q5, Q22) |
+| Witch Killer | "takes 1/10 damage from Witches" | battlecatsinfo, not BCU (20/100) |
+| EVA Angel Killer | "takes 1/5 damage from EVA Angels" | battlecatsinfo, not BCU (10/100) |
+| Enemy magnification rounding | no statement found; there is no Magnification page | open (Q4, Q5) |
+| Frame rate | not covered by the pages read | open (Q10) |
+
+Effect on statuses (D36): where BCU and the wiki agree on a whole formula, the formula is `cross-checked` without the asterisk, because the spec names the wiki as the independent second source. That applies to level_multiplier, rule_truncate, treasure_factor, cat_hp, cat_attack, critical_hit and metal_hit. The fruit-treasure factors keep the asterisk, because the wiki gives only their end values. rule_round_half_up keeps it, because the wiki does not state a .5 rule. Nothing became verified-in-game: the wiki is S3, not an in-game observation.

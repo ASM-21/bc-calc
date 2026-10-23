@@ -34,11 +34,11 @@
         ],
         "properties": {
           "case_id": {
-            "description": "Id of the case in its tier (G, R or X followed by four digits).",
+            "description": "Id of the case in its tier (G, R, W or X followed by four digits).",
             "examples": [
               "R0001"
             ],
-            "pattern": "^[GRX][0-9]{4}$",
+            "pattern": "^[GRWX][0-9]{4}$",
             "type": "string",
             "x-unit": null
           },
@@ -78,10 +78,11 @@
             "x-unit": null
           },
           "tier": {
-            "description": "golden: in-game observation; reference: independent implementation; regression: bc-calc's own earlier output (proves nothing about the game).",
+            "description": "golden: in-game observation; reference: independent implementation; wiki: a wiki page's worked example; regression: bc-calc's own earlier output (proves nothing about the game).",
             "enum": [
               "golden",
               "reference",
+              "wiki",
               "regression"
             ],
             "examples": [

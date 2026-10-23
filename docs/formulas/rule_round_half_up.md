@@ -46,6 +46,7 @@ Query: `cat_hp` (cat_hp). Steps up to this formula, as `bc-calc explain` prints 
 - S2, Battle Cats Ultimate (BCU_java_util_common) (licence unverified): [`battle/entity/Entity.java` lines 1510-1511](https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/entity/Entity.java#L1510-L1511) at `8920447e`. Math.round on a 32-bit float.
 - S2, Battle Cats Ultimate (BCU_java_util_common) (licence unverified): [`battle/attack/AtkModelEntity.java` lines 75](https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/attack/AtkModelEntity.java#L75) at `8920447e`
 - S2, battlecatsinfo (licence MIT): [`template/js/common.mjs` lines 472-475](https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/common.mjs#L472-L475) at `4baf8c1b`. Math.round(x + Number.EPSILON) on a 64-bit double.
+- S3, Battle Cats Wiki (Miraheze), Level-up (licence CC BY-SA 4.0): [Level-up, section Calculating Stats](https://battlecats.miraheze.org/w/index.php?title=Level-up&oldid=437316) (permanent revision link). Uses round(...) before the treasure step, in the same order as BCU. It does not state a rule for .5, but its Ramen Cat level-95 working rounds 17,902.5 up (44,757 HP), which fits round half up and not round half to even (tests/wiki/W0011.json).
 
 ## Known limits
 
@@ -57,12 +58,13 @@ Query: `cat_hp` (cat_hp). Steps up to this formula, as `bc-calc explain` prints 
 
 ## What a wiki read could settle
 
-The Miraheze pages Level-up and Treasure could confirm this, which would also settle Q2 for it; a disagreement would turn it unverified.
+Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). The Level-up page confirms the order (round, then the treasure step). One worked example sits on a .5 value and rounds it up. That is the wiki's own arithmetic, not an in-game observation, so the asterisk stays and Q9 stays open.
 
 ## Tests
 
 - Golden cases using it: 0 (in-game observations).
 - Reference cases using it: 21 (another program agrees).
+- Wiki example cases using it: 21 (a wiki page's worked example agrees; not an in-game observation).
 - Regression cases using it: 179 (bc-calc's own earlier output; proves nothing about the game).
 - Unit tests: `tests/unit/test_stats.py`
 - `tests/unit/test_registry.py` checks that the code uses this id.

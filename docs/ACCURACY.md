@@ -11,8 +11,8 @@ Formulas in the registry: <!-- claim:formulas-total -->31<!-- /claim -->.
 | Status | Formulas | What it means |
 |---|---|---|
 | verified-in-game | <!-- claim:formulas-verified-in-game -->0<!-- /claim --> | Matches a value a person saw in the game, stored in tests/golden/. |
-| cross-checked | <!-- claim:formulas-cross-checked -->0<!-- /claim --> | Two independent sources agree. |
-| cross-checked* | <!-- claim:formulas-cross-checked-star -->21<!-- /claim --> | Battle Cats Ultimate and battlecatsinfo agree, but their independence is not proven. |
+| cross-checked | <!-- claim:formulas-cross-checked -->7<!-- /claim --> | Two independent sources agree. |
+| cross-checked* | <!-- claim:formulas-cross-checked-star -->14<!-- /claim --> | Battle Cats Ultimate and battlecatsinfo agree, but their independence is not proven. |
 | single-source | <!-- claim:formulas-single-source -->10<!-- /claim --> | Only one source supports it so far (Battle Cats Ultimate, or the caller's own number). |
 | unverified | <!-- claim:formulas-unverified -->0<!-- /claim --> | Plausible, no source. These would ship disabled; there are none. |
 
@@ -31,39 +31,39 @@ Basis of each output:
 Status and the number of test cases in each tier that use the formula. Formula pages: [FORMULAS.md](FORMULAS.md).
 
 <!-- generated:formula-table begin (tools/formula_docs.py) -->
-| Formula | Status | Golden | Reference | Regression |
-|---|---|---|---|---|
-| [`frame_rate`](formulas/frame_rate.md) | `cross-checked*` | 0 | 0 | 0 |
-| [`level_total`](formulas/level_total.md) | `cross-checked*` | 0 | 25 | 179 |
-| [`level_multiplier`](formulas/level_multiplier.md) | `cross-checked*` | 0 | 25 | 179 |
-| [`rule_round_half_up`](formulas/rule_round_half_up.md) | `cross-checked*` | 0 | 21 | 179 |
-| [`rule_truncate`](formulas/rule_truncate.md) | `cross-checked*` | 0 | 21 | 179 |
-| [`treasure_factor`](formulas/treasure_factor.md) | `cross-checked*` | 0 | 21 | 179 |
-| [`cat_hp`](formulas/cat_hp.md) | `cross-checked*` | 0 | 7 | 80 |
-| [`cat_attack`](formulas/cat_attack.md) | `cross-checked*` | 0 | 14 | 99 |
-| [`enemy_magnification`](formulas/enemy_magnification.md) | `single-source` | 0 | 0 | 0 |
-| [`enemy_hp`](formulas/enemy_hp.md) | `cross-checked*` | 0 | 0 | 0 |
-| [`enemy_attack`](formulas/enemy_attack.md) | `cross-checked*` | 0 | 0 | 0 |
-| [`fruit_value`](formulas/fruit_value.md) | `single-source` | 0 | 0 | 6 |
-| [`strong_attack`](formulas/strong_attack.md) | `cross-checked*` | 0 | 0 | 6 |
-| [`massive_attack`](formulas/massive_attack.md) | `cross-checked*` | 0 | 0 | 0 |
-| [`insane_attack`](formulas/insane_attack.md) | `cross-checked*` | 0 | 0 | 0 |
-| [`strong_defense`](formulas/strong_defense.md) | `cross-checked*` | 0 | 0 | 0 |
-| [`resistant_defense`](formulas/resistant_defense.md) | `cross-checked*` | 0 | 0 | 0 |
-| [`insanely_tough_defense`](formulas/insanely_tough_defense.md) | `cross-checked*` | 0 | 0 | 0 |
-| [`damage_multiplier_step`](formulas/damage_multiplier_step.md) | `single-source` | 0 | 0 | 6 |
-| [`critical_hit`](formulas/critical_hit.md) | `cross-checked*` | 0 | 0 | 0 |
-| [`metal_hit`](formulas/metal_hit.md) | `cross-checked*` | 0 | 0 | 0 |
-| [`hit_damage`](formulas/hit_damage.md) | `single-source` | 0 | 0 | 19 |
-| [`hit_timing`](formulas/hit_timing.md) | `single-source` | 0 | 12 | 19 |
-| [`burst_damage`](formulas/burst_damage.md) | `single-source` | 0 | 0 | 19 |
-| [`expected_critical`](formulas/expected_critical.md) | `cross-checked*` | 0 | 0 | 0 |
-| [`attack_interval_supplied`](formulas/attack_interval_supplied.md) | `single-source` | 0 | 0 | 0 |
-| [`backswing`](formulas/backswing.md) | `single-source` | 0 | 12 | 0 |
-| [`attack_interval`](formulas/attack_interval.md) | `cross-checked*` | 0 | 12 | 0 |
-| [`tba_frames`](formulas/tba_frames.md) | `cross-checked*` | 0 | 0 | 0 |
-| [`dps`](formulas/dps.md) | `single-source` | 0 | 0 | 0 |
-| [`damage_taken`](formulas/damage_taken.md) | `single-source` | 0 | 0 | 0 |
+| Formula | Status | Golden | Reference | Wiki | Regression |
+|---|---|---|---|---|---|
+| [`frame_rate`](formulas/frame_rate.md) | `cross-checked*` | 0 | 0 | 0 | 0 |
+| [`level_total`](formulas/level_total.md) | `cross-checked*` | 0 | 25 | 21 | 179 |
+| [`level_multiplier`](formulas/level_multiplier.md) | `cross-checked` | 0 | 25 | 21 | 179 |
+| [`rule_round_half_up`](formulas/rule_round_half_up.md) | `cross-checked*` | 0 | 21 | 21 | 179 |
+| [`rule_truncate`](formulas/rule_truncate.md) | `cross-checked` | 0 | 21 | 21 | 179 |
+| [`treasure_factor`](formulas/treasure_factor.md) | `cross-checked` | 0 | 21 | 21 | 179 |
+| [`cat_hp`](formulas/cat_hp.md) | `cross-checked` | 0 | 7 | 16 | 80 |
+| [`cat_attack`](formulas/cat_attack.md) | `cross-checked` | 0 | 14 | 5 | 99 |
+| [`enemy_magnification`](formulas/enemy_magnification.md) | `single-source` | 0 | 0 | 0 | 0 |
+| [`enemy_hp`](formulas/enemy_hp.md) | `cross-checked*` | 0 | 0 | 0 | 0 |
+| [`enemy_attack`](formulas/enemy_attack.md) | `cross-checked*` | 0 | 0 | 0 | 0 |
+| [`fruit_value`](formulas/fruit_value.md) | `single-source` | 0 | 0 | 0 | 6 |
+| [`strong_attack`](formulas/strong_attack.md) | `cross-checked*` | 0 | 0 | 0 | 6 |
+| [`massive_attack`](formulas/massive_attack.md) | `cross-checked*` | 0 | 0 | 0 | 0 |
+| [`insane_attack`](formulas/insane_attack.md) | `cross-checked*` | 0 | 0 | 0 | 0 |
+| [`strong_defense`](formulas/strong_defense.md) | `cross-checked*` | 0 | 0 | 0 | 0 |
+| [`resistant_defense`](formulas/resistant_defense.md) | `cross-checked*` | 0 | 0 | 0 | 0 |
+| [`insanely_tough_defense`](formulas/insanely_tough_defense.md) | `cross-checked*` | 0 | 0 | 0 | 0 |
+| [`damage_multiplier_step`](formulas/damage_multiplier_step.md) | `single-source` | 0 | 0 | 0 | 6 |
+| [`critical_hit`](formulas/critical_hit.md) | `cross-checked` | 0 | 0 | 0 | 0 |
+| [`metal_hit`](formulas/metal_hit.md) | `cross-checked` | 0 | 0 | 0 | 0 |
+| [`hit_damage`](formulas/hit_damage.md) | `single-source` | 0 | 0 | 0 | 19 |
+| [`hit_timing`](formulas/hit_timing.md) | `single-source` | 0 | 12 | 0 | 19 |
+| [`burst_damage`](formulas/burst_damage.md) | `single-source` | 0 | 0 | 0 | 19 |
+| [`expected_critical`](formulas/expected_critical.md) | `cross-checked*` | 0 | 0 | 0 | 0 |
+| [`attack_interval_supplied`](formulas/attack_interval_supplied.md) | `single-source` | 0 | 0 | 0 | 0 |
+| [`backswing`](formulas/backswing.md) | `single-source` | 0 | 12 | 0 | 0 |
+| [`attack_interval`](formulas/attack_interval.md) | `cross-checked*` | 0 | 12 | 0 | 0 |
+| [`tba_frames`](formulas/tba_frames.md) | `cross-checked*` | 0 | 0 | 0 | 0 |
+| [`dps`](formulas/dps.md) | `single-source` | 0 | 0 | 0 | 0 |
+| [`damage_taken`](formulas/damage_taken.md) | `single-source` | 0 | 0 | 0 | 0 |
 <!-- generated:formula-table end -->
 
 ## Test tiers
@@ -72,11 +72,12 @@ Status and the number of test cases in each tier that use the formula. Formula p
 |---|---|---|
 | golden (`tests/golden/`) | <!-- claim:cases-golden -->0<!-- /claim --> | A person saw this value in the game. The only tier that can make a formula verified-in-game. There are none yet; tests/golden/CANDIDATES.md lists 30 cases to observe. |
 | reference (`tests/reference/`) | <!-- claim:cases-reference -->37<!-- /claim --> | battlecatsinfo gives the same value for the same inputs. Agreement between programs, not with the game. |
+| wiki (`tests/wiki/`) | <!-- claim:cases-wiki -->21<!-- /claim --> | A worked example on a Battle Cats Wiki page revision gives the same value. Agreement with the wiki's own arithmetic, not with the game. |
 | regression (`tests/regression/`) | <!-- claim:cases-regression -->200<!-- /claim --> | bc-calc gave this value before. Nothing more. |
 
 <!-- caveat:regression-proves-nothing -->Regression cases are bc-calc's own earlier outputs. They catch accidental changes between versions. They prove nothing about the game, and a formula never gains status from them.
 
-All <!-- claim:cases-vectors -->237<!-- /claim --> cases are also exported, with their tier, to `tests/vectors/vectors.json` for ports to other languages (docs/PORTING.md).
+All <!-- claim:cases-vectors -->258<!-- /claim --> cases are also exported, with their tier, to `tests/vectors/vectors.json` for ports to other languages (docs/PORTING.md).
 
 The formula registry is stored as canonical JSON. This check is run by `make examples`:
 

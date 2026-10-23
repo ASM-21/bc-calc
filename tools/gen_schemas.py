@@ -329,10 +329,35 @@ regression = {
     ),
 }
 
+wiki_case = {
+    "$id": BASE + "wiki_case.schema.json",
+    "$schema": DRAFT,
+    "title": "Wiki example case (a worked example on a wiki page)",
+    "description": "A worked example from a Battle Cats Wiki page revision (S3), with the inputs the page states. Agreement shows bc-calc and the wiki's own arithmetic agree. It is not an in-game observation and never makes a formula verified-in-game. Stored as JSON in tests/wiki/.",
+    **obj(
+        {
+            "schema_version": SV,
+            "case_id": p("string", "Stable id, W followed by four digits.", None, ["W0001"], pattern="^W[0-9]{4}$"),
+            "query": QREF,
+            "wiki_value": p("number", "The value the wiki page's worked example gives.", "see query quantity", [5400]),
+            "example": p("string", "Which worked example, in a few words.", None, ["Vaulter Cat HP at level 20, maximum Legendary Cat Shield"]),
+            "page": p("string", "Wiki page title.", None, ["Level-up"]),
+            "revision_url": p("string", "Permanent revision link (oldid).", None, ["https://battlecats.miraheze.org/w/index.php?title=Level-up&oldid=437316"], pattern="^https://battlecats\\.miraheze\\.org/w/index\\.php\\?title=[^&]+&oldid=[0-9]+$"),
+            "section": p("string", "Section of the page.", None, ["Calculating Stats"]),
+            "inputs_from": p("string", "How the query's inputs were read from the page.", None, ["Initial HP 450 as stated; 20% growth per level from the page's (n + 4) / 5 rule."]),
+            "licence": p("string", "Licence of the wiki text.", None, ["CC BY-SA 4.0"], const="CC BY-SA 4.0"),
+            "read_how": p("string", "How and when the page was read.", None, ["Read 2026-10-23 through a browser; see docs/RECON.md section 9."]),
+            "recorded_on": p("string", "Date recorded, YYYY-MM-DD.", None, ["2026-10-23"], pattern="^[0-9]{4}-[0-9]{2}-[0-9]{2}$"),
+            "not_in_game_observation": p("boolean", "Always true: a reminder that this is a wiki calculation, not a value seen in the game.", None, [True], const=True),
+        },
+        ["schema_version", "case_id", "query", "wiki_value", "example", "page", "revision_url", "section", "inputs_from", "licence", "read_how", "recorded_on", "not_in_game_observation"],
+    ),
+}
+
 vector_case = obj(
     {
-        "case_id": p("string", "Id of the case in its tier (G, R or X followed by four digits).", None, ["R0001"], pattern="^[GRX][0-9]{4}$"),
-        "tier": p("string", "golden: in-game observation; reference: independent implementation; regression: bc-calc's own earlier output (proves nothing about the game).", None, ["reference"], enum=["golden", "reference", "regression"]),
+        "case_id": p("string", "Id of the case in its tier (G, R, W or X followed by four digits).", None, ["R0001"], pattern="^[GRWX][0-9]{4}$"),
+        "tier": p("string", "golden: in-game observation; reference: independent implementation; wiki: a wiki page's worked example; regression: bc-calc's own earlier output (proves nothing about the game).", None, ["reference"], enum=["golden", "reference", "wiki", "regression"]),
         "query": QREF,
         "expected_value": p(["number", "null"], "Value a port must return, or null when it must raise.", "see query quantity", [37, None]),
         "expected_error": p(["string", "null"], "Error class a port must raise, or null.", None, [None, "UnsupportedMechanic"]),
@@ -453,7 +478,7 @@ readings_scan = {
 }
 
 SCHEMAS = [("query", query), ("readings_scan", readings_scan), ("result", result), ("golden_case", golden),
-           ("reference_case", reference), ("regression_case", regression),
+           ("reference_case", reference), ("wiki_case", wiki_case), ("regression_case", regression),
            ("vectors", vectors), ("formula_registry", registry)]
 
 

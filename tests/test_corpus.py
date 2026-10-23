@@ -25,7 +25,7 @@ def _same(actual: float, expected: float) -> bool:
 
 def test_every_tier_loads_and_validates():
     found = counts()
-    assert set(found) == {"golden", "reference", "regression"}
+    assert set(found) == {"golden", "reference", "wiki", "regression"}
     assert all(n >= 0 for n in found.values())
 
 

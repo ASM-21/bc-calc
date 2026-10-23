@@ -1,0 +1,138 @@
+{
+  "$id": "https://github.com/ASM-21/bc-calc/schemas/wiki_case.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "A worked example from a Battle Cats Wiki page revision (S3), with the inputs the page states. Agreement shows bc-calc and the wiki's own arithmetic agree. It is not an in-game observation and never makes a formula verified-in-game. Stored as JSON in tests/wiki/.",
+  "properties": {
+    "case_id": {
+      "description": "Stable id, W followed by four digits.",
+      "examples": [
+        "W0001"
+      ],
+      "pattern": "^W[0-9]{4}$",
+      "type": "string",
+      "x-unit": null
+    },
+    "example": {
+      "description": "Which worked example, in a few words.",
+      "examples": [
+        "Vaulter Cat HP at level 20, maximum Legendary Cat Shield"
+      ],
+      "type": "string",
+      "x-unit": null
+    },
+    "inputs_from": {
+      "description": "How the query's inputs were read from the page.",
+      "examples": [
+        "Initial HP 450 as stated; 20% growth per level from the page's (n + 4) / 5 rule."
+      ],
+      "type": "string",
+      "x-unit": null
+    },
+    "licence": {
+      "const": "CC BY-SA 4.0",
+      "description": "Licence of the wiki text.",
+      "examples": [
+        "CC BY-SA 4.0"
+      ],
+      "type": "string",
+      "x-unit": null
+    },
+    "not_in_game_observation": {
+      "const": true,
+      "description": "Always true: a reminder that this is a wiki calculation, not a value seen in the game.",
+      "examples": [
+        true
+      ],
+      "type": "boolean",
+      "x-unit": null
+    },
+    "page": {
+      "description": "Wiki page title.",
+      "examples": [
+        "Level-up"
+      ],
+      "type": "string",
+      "x-unit": null
+    },
+    "query": {
+      "$ref": "https://github.com/ASM-21/bc-calc/schemas/query.schema.json",
+      "description": "The calculation, in the query shape (schemas/query.schema.json).",
+      "examples": [
+        {
+          "quantity": "cat_hp",
+          "schema_version": "1.0.0"
+        }
+      ],
+      "x-unit": null
+    },
+    "read_how": {
+      "description": "How and when the page was read.",
+      "examples": [
+        "Read 2026-10-23 through a browser; see docs/RECON.md section 9."
+      ],
+      "type": "string",
+      "x-unit": null
+    },
+    "recorded_on": {
+      "description": "Date recorded, YYYY-MM-DD.",
+      "examples": [
+        "2026-10-23"
+      ],
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "type": "string",
+      "x-unit": null
+    },
+    "revision_url": {
+      "description": "Permanent revision link (oldid).",
+      "examples": [
+        "https://battlecats.miraheze.org/w/index.php?title=Level-up&oldid=437316"
+      ],
+      "pattern": "^https://battlecats\\.miraheze\\.org/w/index\\.php\\?title=[^&]+&oldid=[0-9]+$",
+      "type": "string",
+      "x-unit": null
+    },
+    "schema_version": {
+      "description": "Version of this schema, SemVer.",
+      "examples": [
+        "1.0.0"
+      ],
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "type": "string",
+      "x-unit": null
+    },
+    "section": {
+      "description": "Section of the page.",
+      "examples": [
+        "Calculating Stats"
+      ],
+      "type": "string",
+      "x-unit": null
+    },
+    "wiki_value": {
+      "description": "The value the wiki page's worked example gives.",
+      "examples": [
+        5400
+      ],
+      "type": "number",
+      "x-unit": "see query quantity"
+    }
+  },
+  "required": [
+    "schema_version",
+    "case_id",
+    "query",
+    "wiki_value",
+    "example",
+    "page",
+    "revision_url",
+    "section",
+    "inputs_from",
+    "licence",
+    "read_how",
+    "recorded_on",
+    "not_in_game_observation"
+  ],
+  "title": "Wiki example case (a worked example on a wiki page)",
+  "type": "object"
+}

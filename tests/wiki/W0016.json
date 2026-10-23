@@ -1,0 +1,61 @@
+{
+  "case_id": "W0016",
+  "example": "Gacha Cat AP at level 21 with maximum Legendary Cat Shield and Sword (TB 2.5)",
+  "inputs_from": "Initial HP 1500 and AP 1 as stated; growth 20% per level to level 20, then 60%, 120% and 180% per level for the next three blocks of 10, as the page states.",
+  "licence": "CC BY-SA 4.0",
+  "not_in_game_observation": true,
+  "page": "Level-up",
+  "query": {
+    "cat": {
+      "abilities": [],
+      "growth_pct": [
+        20,
+        20,
+        60,
+        120,
+        180,
+        180,
+        180,
+        180,
+        180,
+        180,
+        180,
+        180,
+        180,
+        180,
+        180,
+        180,
+        180,
+        180,
+        180,
+        180
+      ],
+      "hits": [
+        {
+          "attack": 1,
+          "foreswing_frames": 0
+        }
+      ],
+      "hp": 1,
+      "name": "Gacha Cat (wiki worked example)",
+      "target_traits": []
+    },
+    "hit_index": 0,
+    "levels": {
+      "base": 21,
+      "plus": 0
+    },
+    "quantity": "cat_attack",
+    "schema_version": "1.0.0",
+    "treasures": {
+      "attack": 300,
+      "health": 300
+    }
+  },
+  "read_how": "Read 2026-10-23 by the suite orchestrator through Andrew's browser; see docs/RECON.md section 9.",
+  "recorded_on": "2026-10-23",
+  "revision_url": "https://battlecats.miraheze.org/w/index.php?title=Level-up&oldid=437316",
+  "schema_version": "1.0.0",
+  "section": "Calculating Stats and Treasure Bonuses",
+  "wiki_value": 12
+}

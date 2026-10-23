@@ -64,6 +64,7 @@ As for enemy_hp.
 
 - Golden cases using it: 0 (in-game observations).
 - Reference cases using it: 0 (another program agrees).
+- Wiki example cases using it: 0 (a wiki page's worked example agrees; not an in-game observation).
 - Regression cases using it: 0 (bc-calc's own earlier output; proves nothing about the game).
 - Unit tests: `tests/unit/test_enemy.py`
 - `tests/unit/test_registry.py` checks that the code uses this id.

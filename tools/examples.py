@@ -9,11 +9,12 @@ A console example is a fenced block whose info string starts with
     ```
 
 Lines starting with "$ " are commands. A command ending in a backslash
-continues on the next line, which starts with "> " (bc-calc addition). They run through the shell from the
-repo root, one at a time, with a timeout. The lines after a command, up to the
-next command, are its expected output (stdout and stderr together). Trailing
-spaces and trailing blank lines are ignored. A line that is exactly "..."
-matches any number of lines, including none.
+continues on the next line, which starts with "> " (bc-calc addition).
+Commands run through the shell from the repo root, one at a time, with a
+timeout. The lines after a command, up to the next command, are its
+expected output (stdout and stderr together). Trailing spaces and
+trailing blank lines are ignored. A line that is exactly "..." matches
+any number of lines, including none.
 
 Every command must exit 0. Add exit=N to the info string ("console example
 exit=2") when the last command of the block is expected to exit with N;

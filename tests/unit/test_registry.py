@@ -48,5 +48,14 @@ def test_no_unverified_formula_ships():
 
 
 def test_status_label_marks_unproven_independence():
-    assert registry.get("cat_hp").status_label == "cross-checked*"
+    assert registry.get("strong_attack").status_label == "cross-checked*"
+    assert registry.get("cat_hp").status_label == "cross-checked"  # BCU and the wiki (D36)
     assert registry.get("dps").status_label == "single-source"
+
+
+def test_cross_checked_without_asterisk_needs_a_wiki_or_game_source():
+    """D36: independence is accepted only for the wiki (S3) or an in-game case (S4)."""
+    for formula in registry.formulas().values():
+        if formula.status is Status.CROSS_CHECKED and not formula.independence_unproven:
+            tiers = {s["tier"] for s in formula.raw["sources"]}
+            assert tiers & {"S3", "S4"}, formula.id

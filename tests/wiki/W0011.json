@@ -1,0 +1,60 @@
+{
+  "case_id": "W0011",
+  "example": "Ramen Cat HP at level 95 with maximum Legendary Cat Shield and Sword (TB 2.5)",
+  "inputs_from": "Initial HP 1050 as stated; reduction points m = 70 and p = 90 as stated, read as 20% growth per level to level 70, 10% to level 90, then 5% (the page's 74/5 + 20/10 + 5/20 working).",
+  "licence": "CC BY-SA 4.0",
+  "not_in_game_observation": true,
+  "page": "Level-up",
+  "query": {
+    "cat": {
+      "abilities": [],
+      "growth_pct": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        10,
+        10,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "hits": [
+        {
+          "attack": 1,
+          "foreswing_frames": 0
+        }
+      ],
+      "hp": 1050,
+      "name": "Ramen Cat (wiki worked example)",
+      "target_traits": []
+    },
+    "levels": {
+      "base": 95,
+      "plus": 0
+    },
+    "quantity": "cat_hp",
+    "schema_version": "1.0.0",
+    "treasures": {
+      "attack": 300,
+      "health": 300
+    }
+  },
+  "read_how": "Read 2026-10-23 by the suite orchestrator through Andrew's browser; see docs/RECON.md section 9.",
+  "recorded_on": "2026-10-23",
+  "revision_url": "https://battlecats.miraheze.org/w/index.php?title=Level-up&oldid=437316",
+  "schema_version": "1.0.0",
+  "section": "Calculating Stats and Treasure Bonuses",
+  "wiki_value": 44757
+}

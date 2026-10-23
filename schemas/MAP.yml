@@ -3,6 +3,7 @@
 "src/bc_calc/formulas.json": schemas/formula_registry.schema.json
 "tests/golden/*.yml": schemas/golden_case.schema.json
 "tests/reference/*.json": schemas/reference_case.schema.json
+"tests/wiki/*.json": schemas/wiki_case.schema.json
 "tests/regression/*.json": schemas/regression_case.schema.json
 "tests/vectors/*.json": schemas/vectors.schema.json
 "fixtures/SYNTHETIC_*.json": schemas/query.schema.json

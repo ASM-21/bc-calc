@@ -143,3 +143,7 @@ The verdict still holds: GO WITH CHANGES. No stop condition is triggered.
 - Still missing: attack animation length (Q3). New unknowns: per-hit ability flags (Q21), enemy star (Q22) and enemy abilities (Q23). bc-calc raises for these until the caller states them (D31).
 - bc-calc adopts bc-dataset's trait and ability names (D28).
 - New for Andrew: bc-dataset cites the nyanko crate, which says part of it rests on "the decompilation" (Q24). bc-calc uses it as a lead only (D29).
+
+## Wiki pass (2026-10-23)
+
+The postponed wiki reads (decision 1) were done by the suite orchestrator through Andrew's browser and handed to this session (docs/RECON.md section 9). The Level-up, Treasure and Special Abilities pages agree with BCU on level scaling, treasures, the trait factors at no fruit and full fruit, critical and Metal, and their 21 worked examples match bc-calc. On Witch and EVA Angel Killer defense the wiki agrees with battlecatsinfo, not BCU. Nothing on enemy magnification rounding or the frame rate. The NO-GO condition that names the wiki is now tested and not triggered for level scaling and damage; attack timing still rests on BCU plus battlecatsinfo. Verdict unchanged: GO WITH CHANGES.

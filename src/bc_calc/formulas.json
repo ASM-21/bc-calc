@@ -95,7 +95,7 @@
       "basis": "derived",
       "equation": "m(L) = 1 - g[0]/100 + sum over blocks k of g[k] * (levels of L in block k) / 100",
       "id": "level_multiplier",
-      "independence_unproven": true,
+      "independence_unproven": false,
       "inputs": [
         {
           "description": "Base plus plus level.",
@@ -146,12 +146,22 @@
           "path": "14.7.0en/DataLocal/unitlevel.csv",
           "tier": "S1",
           "url": "https://github.com/fieryhenry/BCData"
+        },
+        {
+          "commit": null,
+          "licence": "CC BY-SA 4.0",
+          "lines": null,
+          "name": "Battle Cats Wiki (Miraheze), Level-up",
+          "note": "Stats at level n = round(Initial Stat x (n + 4) / 5) for the first levels, then per-10-level scaling with reduction points; its worked examples (Metal, Vaulter, Ramen and Gacha Cat) match this rule (tests/wiki/).",
+          "path": "Level-up, section Calculating Stats",
+          "tier": "S3",
+          "url": "https://battlecats.miraheze.org/w/index.php?title=Level-up&oldid=437316"
         }
       ],
       "statement": "Each level adds the unit's growth percentage for its block of 10 levels; level 1 gives 1 when the first growth value is 20.",
       "status": "cross-checked",
       "title": "Level multiplier",
-      "wiki_check": "The Miraheze pages Level-up and Treasure could confirm this, which would also settle Q2 for it; a disagreement would turn it unverified."
+      "wiki_check": "Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). The Level-up page agrees with BCU, including the start: level 1 gives the initial stat. That makes this cross-checked with the wiki as the independent second source. Its reduction-point table could not be captured."
     },
     {
       "basis": "derived",
@@ -203,18 +213,28 @@
           "path": "template/js/common.mjs",
           "tier": "S2",
           "url": "https://github.com/battlecatsinfo/battlecatsinfo.github.io"
+        },
+        {
+          "commit": null,
+          "licence": "CC BY-SA 4.0",
+          "lines": null,
+          "name": "Battle Cats Wiki (Miraheze), Level-up",
+          "note": "Uses round(...) before the treasure step, in the same order as BCU. It does not state a rule for .5, but its Ramen Cat level-95 working rounds 17,902.5 up (44,757 HP), which fits round half up and not round half to even (tests/wiki/W0011.json).",
+          "path": "Level-up, section Calculating Stats",
+          "tier": "S3",
+          "url": "https://battlecats.miraheze.org/w/index.php?title=Level-up&oldid=437316"
         }
       ],
       "statement": "The base stat times the level multiplier is rounded to the nearest whole number, halves going up.",
       "status": "cross-checked",
       "title": "Rule: round half up",
-      "wiki_check": "The Miraheze pages Level-up and Treasure could confirm this, which would also settle Q2 for it; a disagreement would turn it unverified."
+      "wiki_check": "Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). The Level-up page confirms the order (round, then the treasure step). One worked example sits on a .5 value and rounds it up. That is the wiki's own arithmetic, not an in-game observation, so the asterisk stays and Q9 stays open."
     },
     {
       "basis": "derived",
       "equation": "truncate(x) = whole part of x, toward zero",
       "id": "rule_truncate",
-      "independence_unproven": true,
+      "independence_unproven": false,
       "inputs": [
         {
           "description": "level-scaled stat times treasure factor",
@@ -270,18 +290,28 @@
           "path": "template/js/unit.mjs",
           "tier": "S2",
           "url": "https://github.com/battlecatsinfo/battlecatsinfo.github.io"
+        },
+        {
+          "commit": null,
+          "licence": "CC BY-SA 4.0",
+          "lines": null,
+          "name": "Battle Cats Wiki (Miraheze), Level-up",
+          "note": "floor( round(...) x TB ): the treasure step rounds down; for the non-negative values here that equals truncation.",
+          "path": "Level-up, section Treasure Bonuses",
+          "tier": "S3",
+          "url": "https://battlecats.miraheze.org/w/index.php?title=Level-up&oldid=437316"
         }
       ],
       "statement": "The level-scaled stat times the treasure factor is cut down to a whole number (the fraction is dropped).",
       "status": "cross-checked",
       "title": "Rule: truncate after the treasure factor",
-      "wiki_check": "The Miraheze pages Level-up and Treasure could confirm this, which would also settle Q2 for it; a disagreement would turn it unverified."
+      "wiki_check": "Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). Confirmed by the Level-up page for the treasure step."
     },
     {
       "basis": "derived",
       "equation": "f(t) = 1 + 0.005 * t = 1 + t/200",
       "id": "treasure_factor",
-      "independence_unproven": true,
+      "independence_unproven": false,
       "inputs": [
         {
           "description": "Treasure value, 0 to 300.",
@@ -327,18 +357,38 @@
           "path": "template/js/unit.mjs",
           "tier": "S2",
           "url": "https://github.com/battlecatsinfo/battlecatsinfo.github.io"
+        },
+        {
+          "commit": null,
+          "licence": "CC BY-SA 4.0",
+          "lines": null,
+          "name": "Battle Cats Wiki (Miraheze), Level-up",
+          "note": "TB = 1.5, 2.0 or 2.5 at 100%, 200% or 300%.",
+          "path": "Level-up, section Treasure Bonuses",
+          "tier": "S3",
+          "url": "https://battlecats.miraheze.org/w/index.php?title=Level-up&oldid=437316"
+        },
+        {
+          "commit": null,
+          "licence": "CC BY-SA 4.0",
+          "lines": null,
+          "name": "Battle Cats Wiki (Miraheze), Treasure",
+          "note": "Each set at 100% gives up to +50% initial HP or attack; three chapters add up to +150%.",
+          "path": "Treasure, section Legendary Cat Shield / Sword",
+          "tier": "S3",
+          "url": "https://battlecats.miraheze.org/w/index.php?title=Treasure&oldid=502488"
         }
       ],
       "statement": "Each treasure point adds 0.5% attack (attack treasure) or health (health treasure); 300 points give 2.5 times.",
       "status": "cross-checked",
       "title": "Attack and health treasure factor",
-      "wiki_check": "The Miraheze pages Level-up and Treasure could confirm this, which would also settle Q2 for it; a disagreement would turn it unverified."
+      "wiki_check": "Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). Confirmed by the Level-up and Treasure pages at 100%, 200% and 300%; a treasure value of t percent gives 1 + t/200."
     },
     {
       "basis": "derived",
       "equation": "hp = truncate(round_half_up(base_hp * m(L)) * f(health_treasure))",
       "id": "cat_hp",
-      "independence_unproven": true,
+      "independence_unproven": false,
       "inputs": [
         {
           "description": "Health in the stat file.",
@@ -386,18 +436,28 @@
           "path": "template/js/unit.mjs",
           "tier": "S2",
           "url": "https://github.com/battlecatsinfo/battlecatsinfo.github.io"
+        },
+        {
+          "commit": null,
+          "licence": "CC BY-SA 4.0",
+          "lines": null,
+          "name": "Battle Cats Wiki (Miraheze), Level-up",
+          "note": "floor( round(Initial Stat x level factor) x TB ); HP worked examples for Metal, Vaulter, Ramen and Gacha Cat (tests/wiki/).",
+          "path": "Level-up, section Treasure Bonuses",
+          "tier": "S3",
+          "url": "https://battlecats.miraheze.org/w/index.php?title=Level-up&oldid=437316"
         }
       ],
       "statement": "Cat health at a level: base health times the level multiplier, rounded half up, then times the health treasure factor, truncated.",
       "status": "cross-checked",
       "title": "Cat health",
-      "wiki_check": "The Miraheze pages Level-up and Treasure could confirm this, which would also settle Q2 for it; a disagreement would turn it unverified."
+      "wiki_check": "Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). Confirmed by the Level-up page and its HP worked examples."
     },
     {
       "basis": "derived",
       "equation": "atk = truncate(round_half_up(base_atk * m(L)) * f(attack_treasure))",
       "id": "cat_attack",
-      "independence_unproven": true,
+      "independence_unproven": false,
       "inputs": [
         {
           "description": "Attack of the hit in the stat file.",
@@ -445,12 +505,22 @@
           "path": "template/js/unit.mjs",
           "tier": "S2",
           "url": "https://github.com/battlecatsinfo/battlecatsinfo.github.io"
+        },
+        {
+          "commit": null,
+          "licence": "CC BY-SA 4.0",
+          "lines": null,
+          "name": "Battle Cats Wiki (Miraheze), Level-up",
+          "note": "The same rule for attack; Gacha Cat AP worked examples (tests/wiki/).",
+          "path": "Level-up, section Treasure Bonuses",
+          "tier": "S3",
+          "url": "https://battlecats.miraheze.org/w/index.php?title=Level-up&oldid=437316"
         }
       ],
       "statement": "Attack of each hit at a level: base attack times the level multiplier, rounded half up, then times the attack treasure factor, truncated.",
       "status": "cross-checked",
       "title": "Cat attack per hit",
-      "wiki_check": "The Miraheze pages Level-up and Treasure could confirm this, which would also settle Q2 for it; a disagreement would turn it unverified."
+      "wiki_check": "Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). Confirmed by the Level-up page and its attack (AP) worked examples."
     },
     {
       "basis": "derived",
@@ -714,12 +784,32 @@
           "path": "template/js/unit.mjs",
           "tier": "S2",
           "url": "https://github.com/battlecatsinfo/battlecatsinfo.github.io"
+        },
+        {
+          "commit": null,
+          "licence": "CC BY-SA 4.0",
+          "lines": null,
+          "name": "Battle Cats Wiki (Miraheze), Special Abilities",
+          "note": "1.5x damage dealt; 1.8x with fruit treasures. Only the values without and with full fruit treasures.",
+          "path": "Special Abilities, section Strong Against",
+          "tier": "S3",
+          "url": "https://battlecats.miraheze.org/w/index.php?title=Special_Abilities&oldid=512855"
+        },
+        {
+          "commit": null,
+          "licence": "CC BY-SA 4.0",
+          "lines": null,
+          "name": "Battle Cats Wiki (Miraheze), Treasure",
+          "note": "Fruit at 100% moves the factor between those two values.",
+          "path": "Treasure, section fruit treasures",
+          "tier": "S3",
+          "url": "https://battlecats.miraheze.org/w/index.php?title=Treasure&oldid=502488"
         }
       ],
       "statement": "A cat with Strong Against does 1.5 times damage to an enemy with a trait it targets, plus up to 0.3 more with fruit treasures.",
       "status": "cross-checked",
       "title": "Strong Against: attack factor",
-      "wiki_check": "The wiki Special Abilities page could confirm the factor."
+      "wiki_check": "Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). The wiki gives the factor without fruit and with full fruit only, which matches; it does not give values for partial fruit, so the asterisk stays."
     },
     {
       "basis": "derived",
@@ -771,12 +861,32 @@
           "path": "template/js/unit.mjs",
           "tier": "S2",
           "url": "https://github.com/battlecatsinfo/battlecatsinfo.github.io"
+        },
+        {
+          "commit": null,
+          "licence": "CC BY-SA 4.0",
+          "lines": null,
+          "name": "Battle Cats Wiki (Miraheze), Special Abilities",
+          "note": "3x; 4x with fruit treasures. Only the values without and with full fruit treasures.",
+          "path": "Special Abilities, section Massive Damage",
+          "tier": "S3",
+          "url": "https://battlecats.miraheze.org/w/index.php?title=Special_Abilities&oldid=512855"
+        },
+        {
+          "commit": null,
+          "licence": "CC BY-SA 4.0",
+          "lines": null,
+          "name": "Battle Cats Wiki (Miraheze), Treasure",
+          "note": "Fruit at 100% moves the factor between those two values.",
+          "path": "Treasure, section fruit treasures",
+          "tier": "S3",
+          "url": "https://battlecats.miraheze.org/w/index.php?title=Treasure&oldid=502488"
         }
       ],
       "statement": "A cat with Massive Damage does 3 times damage to an enemy with a trait it targets, plus up to 1 more with fruit treasures.",
       "status": "cross-checked",
       "title": "Massive Damage: attack factor",
-      "wiki_check": "The wiki Special Abilities page could confirm the factor."
+      "wiki_check": "Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). The wiki gives the factor without fruit and with full fruit only, which matches; it does not give values for partial fruit, so the asterisk stays."
     },
     {
       "basis": "derived",
@@ -828,12 +938,32 @@
           "path": "template/js/unit.mjs",
           "tier": "S2",
           "url": "https://github.com/battlecatsinfo/battlecatsinfo.github.io"
+        },
+        {
+          "commit": null,
+          "licence": "CC BY-SA 4.0",
+          "lines": null,
+          "name": "Battle Cats Wiki (Miraheze), Special Abilities",
+          "note": "5x; 6x with fruit treasures. Only the values without and with full fruit treasures.",
+          "path": "Special Abilities, section Insane Damage",
+          "tier": "S3",
+          "url": "https://battlecats.miraheze.org/w/index.php?title=Special_Abilities&oldid=512855"
+        },
+        {
+          "commit": null,
+          "licence": "CC BY-SA 4.0",
+          "lines": null,
+          "name": "Battle Cats Wiki (Miraheze), Treasure",
+          "note": "Fruit at 100% moves the factor between those two values.",
+          "path": "Treasure, section fruit treasures",
+          "tier": "S3",
+          "url": "https://battlecats.miraheze.org/w/index.php?title=Treasure&oldid=502488"
         }
       ],
       "statement": "A cat with Insane Damage does 5 times damage to an enemy with a trait it targets, plus up to 1 more with fruit treasures.",
       "status": "cross-checked",
       "title": "Insane Damage: attack factor",
-      "wiki_check": "The wiki Special Abilities page could confirm the factor."
+      "wiki_check": "Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). The wiki gives the factor without fruit and with full fruit only, which matches; it does not give values for partial fruit, so the asterisk stays."
     },
     {
       "basis": "derived",
@@ -885,12 +1015,32 @@
           "path": "template/js/unit.mjs",
           "tier": "S2",
           "url": "https://github.com/battlecatsinfo/battlecatsinfo.github.io"
+        },
+        {
+          "commit": null,
+          "licence": "CC BY-SA 4.0",
+          "lines": null,
+          "name": "Battle Cats Wiki (Miraheze), Special Abilities",
+          "note": "0.5x damage taken; 0.4x with fruit treasures. Only the values without and with full fruit treasures.",
+          "path": "Special Abilities, section Strong Against",
+          "tier": "S3",
+          "url": "https://battlecats.miraheze.org/w/index.php?title=Special_Abilities&oldid=512855"
+        },
+        {
+          "commit": null,
+          "licence": "CC BY-SA 4.0",
+          "lines": null,
+          "name": "Battle Cats Wiki (Miraheze), Treasure",
+          "note": "Fruit at 100% moves the factor between those two values.",
+          "path": "Treasure, section fruit treasures",
+          "tier": "S3",
+          "url": "https://battlecats.miraheze.org/w/index.php?title=Treasure&oldid=502488"
         }
       ],
       "statement": "A cat with Strong Against takes half damage from an enemy with a trait it targets, down to 0.4 with fruit treasures.",
       "status": "cross-checked",
       "title": "Strong Against: share of damage taken",
-      "wiki_check": "The wiki Special Abilities page could confirm the factor."
+      "wiki_check": "Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). The wiki gives the factor without fruit and with full fruit only, which matches; it does not give values for partial fruit, so the asterisk stays."
     },
     {
       "basis": "derived",
@@ -943,12 +1093,32 @@
           "path": "template/js/unit.mjs",
           "tier": "S2",
           "url": "https://github.com/battlecatsinfo/battlecatsinfo.github.io"
+        },
+        {
+          "commit": null,
+          "licence": "CC BY-SA 4.0",
+          "lines": null,
+          "name": "Battle Cats Wiki (Miraheze), Special Abilities",
+          "note": "1/4 damage taken; 1/5 with fruit treasures. Only the values without and with full fruit treasures.",
+          "path": "Special Abilities, section Resistant",
+          "tier": "S3",
+          "url": "https://battlecats.miraheze.org/w/index.php?title=Special_Abilities&oldid=512855"
+        },
+        {
+          "commit": null,
+          "licence": "CC BY-SA 4.0",
+          "lines": null,
+          "name": "Battle Cats Wiki (Miraheze), Treasure",
+          "note": "Fruit at 100% moves the factor between those two values.",
+          "path": "Treasure, section fruit treasures",
+          "tier": "S3",
+          "url": "https://battlecats.miraheze.org/w/index.php?title=Treasure&oldid=502488"
         }
       ],
       "statement": "A cat that is Resistant takes a quarter of the damage from an enemy with a trait it targets, down to a fifth with full fruit treasures.",
       "status": "cross-checked",
       "title": "Resistant: share of damage taken",
-      "wiki_check": "The wiki Special Abilities or Treasure page could say whether partial fruit is linear in damage or in health (Q17)."
+      "wiki_check": "Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). The wiki gives the factor without fruit and with full fruit only, which matches; it does not give values for partial fruit, so the asterisk stays and Q17 stays open."
     },
     {
       "basis": "derived",
@@ -1001,12 +1171,32 @@
           "path": "template/js/unit.mjs",
           "tier": "S2",
           "url": "https://github.com/battlecatsinfo/battlecatsinfo.github.io"
+        },
+        {
+          "commit": null,
+          "licence": "CC BY-SA 4.0",
+          "lines": null,
+          "name": "Battle Cats Wiki (Miraheze), Special Abilities",
+          "note": "1/6 damage taken; 1/7 with fruit treasures. Only the values without and with full fruit treasures.",
+          "path": "Special Abilities, section Insanely Tough",
+          "tier": "S3",
+          "url": "https://battlecats.miraheze.org/w/index.php?title=Special_Abilities&oldid=512855"
+        },
+        {
+          "commit": null,
+          "licence": "CC BY-SA 4.0",
+          "lines": null,
+          "name": "Battle Cats Wiki (Miraheze), Treasure",
+          "note": "Fruit at 100% moves the factor between those two values.",
+          "path": "Treasure, section fruit treasures",
+          "tier": "S3",
+          "url": "https://battlecats.miraheze.org/w/index.php?title=Treasure&oldid=502488"
         }
       ],
       "statement": "A cat that is Insanely Tough takes a sixth of the damage from an enemy with a trait it targets, down to a seventh with full fruit treasures.",
       "status": "cross-checked",
       "title": "Insanely Tough: share of damage taken",
-      "wiki_check": "As for resistant_defense."
+      "wiki_check": "Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). The wiki gives the factor without fruit and with full fruit only, which matches; it does not give values for partial fruit, so the asterisk stays and Q17 stays open."
     },
     {
       "basis": "derived",
@@ -1064,7 +1254,7 @@
       "basis": "derived",
       "equation": "damage = truncate(damage * 200/100)",
       "id": "critical_hit",
-      "independence_unproven": true,
+      "independence_unproven": false,
       "inputs": [
         {
           "description": "Damage before the critical step.",
@@ -1108,18 +1298,28 @@
           "path": "template/js/unit.mjs",
           "tier": "S2",
           "url": "https://github.com/battlecatsinfo/battlecatsinfo.github.io"
+        },
+        {
+          "commit": null,
+          "licence": "CC BY-SA 4.0",
+          "lines": null,
+          "name": "Battle Cats Wiki (Miraheze), Special Abilities",
+          "note": "\"Critical Hits inflict 2x damage on all targets and ignore the \\\"Metal\\\" ability\".",
+          "path": "Special Abilities, section Critical",
+          "tier": "S3",
+          "url": "https://battlecats.miraheze.org/w/index.php?title=Special_Abilities&oldid=512855"
         }
       ],
       "statement": "A critical hit does double damage.",
       "status": "cross-checked",
       "title": "Critical hit",
-      "wiki_check": "The wiki Special Abilities page could confirm the factor."
+      "wiki_check": "Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). Confirmed by the Special Abilities page."
     },
     {
       "basis": "derived",
       "equation": "damage = 1 if damage > 0",
       "id": "metal_hit",
-      "independence_unproven": true,
+      "independence_unproven": false,
       "inputs": [
         {
           "description": "Damage before the step.",
@@ -1153,12 +1353,22 @@
           "path": "template/js/unit.mjs",
           "tier": "S2",
           "url": "https://github.com/battlecatsinfo/battlecatsinfo.github.io"
+        },
+        {
+          "commit": null,
+          "licence": "CC BY-SA 4.0",
+          "lines": null,
+          "name": "Battle Cats Wiki (Miraheze), Special Abilities",
+          "note": "\"take only 1 damage per hit\"; critical hits ignore this.",
+          "path": "Special Abilities, section Metal",
+          "tier": "S3",
+          "url": "https://battlecats.miraheze.org/w/index.php?title=Special_Abilities&oldid=512855"
         }
       ],
       "statement": "Against a Metal enemy, a hit that is not critical does 1 damage.",
       "status": "cross-checked",
       "title": "Metal enemies: hits that are not critical",
-      "wiki_check": "The wiki page on the Metal trait could confirm it."
+      "wiki_check": "Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). Confirmed by the Special Abilities page."
     },
     {
       "basis": "derived",

@@ -1,0 +1,60 @@
+{
+  "case_id": "W0006",
+  "example": "Vaulter Cat HP at level 20 with maximum Legendary Cat Shield and Sword (TB 2.5)",
+  "inputs_from": "Initial HP 450 as stated; 20% growth per level from the page's (n + 4) / 5 rule. Growth blocks past the example's level do not change the result.",
+  "licence": "CC BY-SA 4.0",
+  "not_in_game_observation": true,
+  "page": "Level-up",
+  "query": {
+    "cat": {
+      "abilities": [],
+      "growth_pct": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "hits": [
+        {
+          "attack": 1,
+          "foreswing_frames": 0
+        }
+      ],
+      "hp": 450,
+      "name": "Vaulter Cat (wiki worked example)",
+      "target_traits": []
+    },
+    "levels": {
+      "base": 20,
+      "plus": 0
+    },
+    "quantity": "cat_hp",
+    "schema_version": "1.0.0",
+    "treasures": {
+      "attack": 300,
+      "health": 300
+    }
+  },
+  "read_how": "Read 2026-10-23 by the suite orchestrator through Andrew's browser; see docs/RECON.md section 9.",
+  "recorded_on": "2026-10-23",
+  "revision_url": "https://battlecats.miraheze.org/w/index.php?title=Level-up&oldid=437316",
+  "schema_version": "1.0.0",
+  "section": "Calculating Stats and Treasure Bonuses",
+  "wiki_value": 5400
+}

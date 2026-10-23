@@ -47,6 +47,8 @@ Query: `damage_taken` (taken_strong). Steps up to this formula, as `bc-calc expl
 - S2, Battle Cats Ultimate (BCU_java_util_common) (licence unverified): [`battle/Treasure.java` lines 359-392](https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/Treasure.java#L359-L392) at `8920447e`
 - S2, Battle Cats Ultimate (BCU_java_util_common) (licence unverified): [`battle/entity/EUnit.java` lines 319-323](https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/entity/EUnit.java#L319-L323) at `8920447e`
 - S2, battlecatsinfo (licence MIT): [`template/js/unit.mjs` lines 371-373, 1512-1522](https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/unit.mjs) at `4baf8c1b`. Divides effective health by (0.5 - t/3000).
+- S3, Battle Cats Wiki (Miraheze), Special Abilities (licence CC BY-SA 4.0): [Special Abilities, section Strong Against](https://battlecats.miraheze.org/w/index.php?title=Special_Abilities&oldid=512855) (permanent revision link). 0.5x damage taken; 0.4x with fruit treasures. Only the values without and with full fruit treasures.
+- S3, Battle Cats Wiki (Miraheze), Treasure (licence CC BY-SA 4.0): [Treasure, section fruit treasures](https://battlecats.miraheze.org/w/index.php?title=Treasure&oldid=502488) (permanent revision link). Fruit at 100% moves the factor between those two values.
 
 ## Known limits
 
@@ -58,12 +60,13 @@ Query: `damage_taken` (taken_strong). Steps up to this formula, as `bc-calc expl
 
 ## What a wiki read could settle
 
-The wiki Special Abilities page could confirm the factor.
+Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). The wiki gives the factor without fruit and with full fruit only, which matches; it does not give values for partial fruit, so the asterisk stays.
 
 ## Tests
 
 - Golden cases using it: 0 (in-game observations).
 - Reference cases using it: 0 (another program agrees).
+- Wiki example cases using it: 0 (a wiki page's worked example agrees; not an in-game observation).
 - Regression cases using it: 0 (bc-calc's own earlier output; proves nothing about the game).
 - Unit tests: `tests/unit/test_traits.py`
 - `tests/unit/test_registry.py` checks that the code uses this id.

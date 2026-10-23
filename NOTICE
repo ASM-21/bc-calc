@@ -38,6 +38,9 @@ status ("unverified" is a valid status).
 |---|---|---|---|---|
 | Battle Cats Ultimate, BCU_java_util_common (github.com/battlecatsultimate/BCU_java_util_common) | Read for understanding only, to learn formulas. No code copied. Cited by file and line in src/bc_calc/formulas.json. | 8920447e73bea56289a2da5a2a9294e24ff08c67 | none found | unverified |
 | battlecatsinfo (github.com/battlecatsinfo/battlecatsinfo.github.io) | Read for understanding, as an independent second implementation. A small sample of its numeric outputs is used as reference test cases in tests/reference/, with attribution. No text copied. | 4baf8c1b468230a14f9350d646f60d888e3fe75d | MIT, "Copyright (c) 2026 battlecatsinfo" | verified (LICENSE file read 2026-10-21) |
+| bc-dataset (github.com/ASM-21/bc-dataset, a sibling suite repo) | bc-calc's input data. A copy of its committed sample tables is vendored in fixtures/bc-dataset-sample-en/ with PROVENANCE.json; full tables are read from its release zips at run time and never committed. | snapshot of 17e53266ed28a26d561f740e82436f2a8b1d763b | Apache-2.0; the game data inside is PONOS's | verified for the repo (its LICENSE) |
+| The Battle Cats Wiki on Miraheze (battlecats.miraheze.org) | Cited as a source (S3) by permanent revision link in src/bc_calc/formulas.json and docs/; short quotes only. Numbers from the Level-up page's worked examples are test cases in tests/wiki/, with attribution and the revision link. | Level-up oldid 437316, Treasure oldid 502488, Special Abilities oldid 512855 | CC BY-SA 4.0 (the wiki's siteinfo, read 2026-10-23) | verified |
+| nyanko crate, Battle-Cats-Complete data/ (github.com/Battle-Cats-Complete/Battle-Cats-Complete) | Read as a lead only (docs/DECISIONS.md D29). Nothing used or copied. | 9597acbc7e3ef8e277b691dc376a108a886b41c8 | Apache-2.0 (data/LICENSE) | verified for the crate |
 | BCData, GitHub copy (github.com/fieryhenry/BCData) | Read to confirm the stat file formats. Small numeric inputs (one unit's level growth values and base stats) appear in tests/reference/ cases. No files copied. | ce139aac2d644ecca895e90fc1151f8f1729ae74 | none found; the game data is PONOS's | unverified |
 
 battlecatsinfo licence notice
@@ -70,3 +73,12 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+Battle Cats Wiki attribution
+----------------------------
+
+Short quotes and the worked-example numbers in tests/wiki/ come from The
+Battle Cats Wiki (https://battlecats.miraheze.org), pages Level-up, Treasure
+and Special Abilities, at the revisions listed above, by the wiki's
+contributors, under the Creative Commons Attribution-ShareAlike 4.0
+International licence (https://creativecommons.org/licenses/by-sa/4.0/).
