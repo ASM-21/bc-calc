@@ -188,3 +188,42 @@ Seeds for other tools (piggecutlet/battlecats-events, game-event-calendar, bcpla
 | Precision | 32-bit float level multiplier | 64-bit double plus EPSILON | Could change round() at exact .5 boundaries. Untested. |
 
 The wiki could not be read, so no BCU-versus-wiki comparison was possible.
+
+## 8. Top-up after bc-dataset inputs (2026-10-23)
+
+Inputs read: docs/inputs/bc-dataset/ (ID_SCHEME.md, columns.yml, DATA_DICTIONARY.md, LATEST.json, RECON.md, samples/, PROVENANCE.json), a snapshot of bc-dataset at 17e5326 copied by the orchestrator on 2026-10-22. bc-dataset's own Stage 3 audit had not finished, so these inputs are not yet audited. Scans also ran on the four dev-only dry-run release zips listed in that PROVENANCE.json (scratchpad only, never committed). Every difference from the contract guesses is in docs/DECISIONS.md (I1 to I14).
+
+### 8.1 Recheck list from docs/STAGE1_REPORT.md
+
+| # | Item | Result |
+|---|---|---|
+| 1 | Field and ID names | `unit_id`, `form`, `enemy_id`, `region`, `game_version` as guessed. Trait and ability names differ (I4, I5); bc-calc adopts bc-dataset's names. bc-dataset's raw indices for hp (0), attack (3), time between attacks (4, times 2), foreswing (13) and hits 2 and 3 (59 to 62) are the ones in section 2.1. |
+| 2 | First growth value of every unitlevel row (Q8) | 20 for every unit in all four regions: en 830, jp 837, kr 830, tw 830. |
+| 3 | Attack animation length or backswing column (Q3) | Not published (I9). Q3 stays open. |
+| 4 | Max level and max plus level (fact 2) | Published as `units.max_level` (unitbuy.csv index 50) and `units.max_plus_level` (index 51), the indices in section 2.1. In en the largest max_level plus max_plus_level is 130, inside the 200 levels that 20 growth values cover. |
+| 5 | Enemy fields for magnification, star and alien flags (Q4, Q5) | `enemies.trait_alien` is published; star is not (I8, Q22). Raw BCData en t_unit.csv index 69 (BCU `DataEnemy` line 131) has a star value on 21 enemies; three of them (ids 367, 419, 446) are not alien. Stage magnification is not part of bc-dataset v1 (no stages). |
+| 6 | Game version per region (Q14) | en 14.7.0, jp 15.0.0, kr 14.7.0, tw 14.7.0, all from BCData's GitHub copy at ce139aa (I11). |
+| 7 | Talent tables (Q13) | Not published. Talents stay in v1.1 (D9). |
+| 8 | Licence and provenance bc-dataset records | Sources in columns.yml: BCU (licence none found), nyanko crate (Apache-2.0, `data/LICENSE`), battlecatsinfo (MIT, numeric cross-check), BCData GitHub copy (licence none found). bc-dataset itself is Apache-2.0. Each release zip has PROVENANCE.json (source repo, commit, folder, retrieval time, builder version) and a `_versions` table with each table's row count and CSV sha256. |
+| 9 | Rebuild the illustration in section 3 from bc-dataset | bc-dataset en 14.7.0, unit_id 0, form 0: hp 100, first growth values 20. Level 10 multiplier 2.8; with health treasure 300, health = truncate(round(100 * 2.8) * 2.5) = 700, the same as from BCData. bc-calc now computes this from the vendored sample (README example). |
+
+### 8.2 Other findings from the inputs
+
+- Per-hit ability flags are not published (I7). BCU reads them from unit stat file indices 63 to 65 for every hit, including single-hit forms (`battle/data/DataUnit.java` lines 125-127; `DefaultData.rawAtkData` lines 95-113). In bc-dataset en, 111 forms have critical, 12 of them with more than one hit.
+- Enemy abilities are not published (I8, Q23).
+- No form in any region has two abilities from one trait group, so Q18 affects no current form.
+- The 37 reference cases' inputs equal bc-dataset's en rows for the same unit_id and form (Q20 answered).
+- Hit count: in every region, a form with a third hit also has a second hit, and no second-hit foreswing is below the first. This matches BCU's hit count rule (`DefaultData.getAtkCount`, line 25).
+- Cat hit counts in en: 1,797 forms with one hit, 70 with two, 195 with three.
+
+### 8.3 The nyanko crate (lead only)
+
+bc-dataset cites a third implementation, the `data/` crate of github.com/Battle-Cats-Complete/Battle-Cats-Complete (crate name nyanko, Apache-2.0), at 9597acbc7e3ef8e277b691dc376a108a886b41c8 (2026-10-17). Read by partial clone of `data/` only, on 2026-10-23. Nothing was copied.
+
+- `data/src/cat/unit/unitlevel.rs` lines 60-83 (`calculate_stat`): starts from the level-1 stat and adds base * g[block]/100 for each level from 2 up, which is BCU's `1 - g0/100 + ...` start rather than battlecatsinfo's fixed 0.8 (Q8). It then rounds and adds a treasure term as an integer division, with the treasure given as 0 to 150.
+- `data/src/combat/entity.rs` lines 357-371 (`attack_cycle`): max(last foreswing + time between attacks - 1, animation length), which equals BCU's interval rule (section 2.5).
+- `data/src/graphics/tools/crash.rs` line 19 says "Only the states the decompilation settles are reported". So at least part of the crate rests on a decompilation of the game. CLAUDE.md section 3 forbids that as a source, and the crate does not say which parts. bc-calc therefore treats nyanko as a lead only (D29) and changes no status because of it. Q24 records the question for Andrew.
+
+### 8.4 Verdict
+
+No stop condition from CLAUDE.md section 0 or the spec is triggered. Real stat data is now available from bc-dataset, which removes the second NO-GO condition for good. The verdict stays GO WITH CHANGES (D10), with the narrowed scope unchanged: attack interval and DPS still need a caller-supplied animation length or interval, and the new unknowns (I7, I8) raise UnsupportedMechanic until the caller states them (D31).

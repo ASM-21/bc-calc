@@ -129,3 +129,17 @@ Overlapping tools:
 | M4 docs | Formula pages, FORMULAS.md, LIMITATIONS.md, CANDIDATES.md (30 cases), CROSSCHECK_BCU.md, ACCURACY.md, 5-record self-check | 1 |
 
 Expected: 4 to 5 sessions. M3 cannot finish until bc-dataset has a published schema, and DPS on real units waits on decision 3.
+
+## Top-up after bc-dataset inputs (2026-10-23)
+
+bc-dataset's outputs (snapshot of 17e5326, not yet audited) are in docs/inputs/bc-dataset/. Every item in the recheck list above was rechecked; details in docs/RECON.md section 8, differences in docs/DECISIONS.md (I1 to I14).
+
+The verdict still holds: GO WITH CHANGES. No stop condition is triggered.
+
+- Real data is available for all four regions (en 14.7.0, jp 15.0.0, kr 14.7.0, tw 14.7.0), about a year behind the live game.
+- Every unit's first growth value is 20, so the level multiplier readings agree for every current unit (Q8).
+- No form has two trait abilities from one group (Q18).
+- The reference tier's inputs match bc-dataset's rows (Q20 answered).
+- Still missing: attack animation length (Q3). New unknowns: per-hit ability flags (Q21), enemy star (Q22) and enemy abilities (Q23). bc-calc raises for these until the caller states them (D31).
+- bc-calc adopts bc-dataset's trait and ability names (D28).
+- New for Andrew: bc-dataset cites the nyanko crate, which says part of it rests on "the decompilation" (Q24). bc-calc uses it as a lead only (D29).
