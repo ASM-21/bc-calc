@@ -6,7 +6,7 @@
 
 PY ?= uv run --frozen python
 
-.PHONY: help verify lint test schemas dictionary dictionary-check claims claims-check \
+.PHONY: help verify lint test schemas schemas-gen schemas-gen-check dictionary dictionary-check claims claims-check \
 	examples site-check social-preview social-check ship-check
 
 help:
@@ -15,11 +15,12 @@ help:
 	@echo "make test            pytest, then node --test"
 	@echo "make claims          rewrite claim markers from outputs, then list loose numbers"
 	@echo "make examples        run every console example in README.md and docs/"
+	@echo "make schemas-gen     regenerate schemas/*.schema.json from tools/gen_schemas.py"
 	@echo "make dictionary      regenerate docs/DATA_DICTIONARY.md"
 	@echo "make social-preview  regenerate .github/social-preview.png"
 	@echo "make ship-check      final gate before shipping (fails on the untouched template)"
 
-verify: lint test schemas dictionary-check claims-check examples site-check social-check
+verify: lint test schemas schemas-gen-check dictionary-check claims-check examples site-check social-check
 	@echo "verify: all checks passed"
 
 lint:
@@ -37,6 +38,13 @@ test:
 
 schemas:
 	$(PY) tools/validate_schemas.py
+
+# bc-calc: the schemas are generated from tools/gen_schemas.py.
+schemas-gen:
+	$(PY) tools/gen_schemas.py
+
+schemas-gen-check:
+	$(PY) tools/gen_schemas.py --check
 
 dictionary:
 	$(PY) tools/data_dictionary.py

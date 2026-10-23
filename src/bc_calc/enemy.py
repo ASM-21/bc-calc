@@ -30,6 +30,14 @@ from bc_calc.rounding import (
 
 
 def check_supported(enemy: Enemy, magnification: Magnification) -> None:
+    if enemy.star is None:
+        raise UnsupportedMechanic(
+            f"{enemy.label}: its star value is unknown. bc-dataset does not publish it, and a "
+            "starred enemy's stats get a treasure factor that bc-calc v1 does not apply "
+            "(docs/OPEN_QUESTIONS.md Q22). What to do: check the enemy on the wiki; if it is "
+            "not a starred alien or other starred enemy, state that with --plain-enemy (CLI) "
+            "or set enemy.star to 0."
+        )
     if magnification.crown_pct != 100:
         raise UnsupportedMechanic(
             f"crown multiplier {magnification.crown_pct}%: bc-calc v1 supports only 100%, "

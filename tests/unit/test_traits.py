@@ -57,6 +57,6 @@ def test_no_shared_trait_gives_no_shared_traits():
 
 
 def test_more_than_one_ability_per_group_raises():
-    cat = synthetic_cat(abilities=(ability("strong"), ability("massive_damage")))
+    cat = synthetic_cat(abilities=(ability("strong_against"), ability("massive_damage")))
     with pytest.raises(ReadingsDisagree, match="Q18"):
         traits.check_one_per_group(cat, traits.OFFENSE, "trait attack")

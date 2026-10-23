@@ -166,8 +166,201 @@
       ],
       "x-unit": null
     },
+    "input_source": {
+      "anyOf": [
+        {
+          "additionalProperties": false,
+          "description": "Where the query's inputs were read from (CLAUDE.md A2). Set by the bc-dataset loader; null or absent for inputs typed by hand.",
+          "examples": [
+            null
+          ],
+          "properties": {
+            "builder_version": {
+              "description": "Version of the dataset builder, when known.",
+              "examples": [
+                "0.1.0",
+                null
+              ],
+              "type": [
+                "string",
+                "null"
+              ],
+              "x-unit": null
+            },
+            "column_status": {
+              "additionalProperties": {
+                "enum": [
+                  "verified-in-game",
+                  "cross-checked",
+                  "single-source",
+                  "unverified"
+                ],
+                "type": "string"
+              },
+              "description": "Each dataset column used, as table.column, with the suite verification label bc-dataset gives it in its _columns table.",
+              "examples": [
+                {
+                  "unit_form_stats.hp": "cross-checked"
+                }
+              ],
+              "type": "object",
+              "x-unit": null
+            },
+            "dataset": {
+              "description": "Name of the dataset the inputs were read from.",
+              "examples": [
+                "bc-dataset"
+              ],
+              "type": "string",
+              "x-unit": null
+            },
+            "dataset_repo": {
+              "description": "Repository of that dataset.",
+              "examples": [
+                "https://github.com/ASM-21/bc-dataset"
+              ],
+              "type": "string",
+              "x-unit": null
+            },
+            "dataset_schema_version": {
+              "description": "schema_version of the dataset's tables.",
+              "examples": [
+                "1.0.0"
+              ],
+              "type": "string",
+              "x-unit": null
+            },
+            "game_version": {
+              "description": "Game version of the data, as the dataset publishes it.",
+              "examples": [
+                "14.7.0"
+              ],
+              "type": "string",
+              "x-unit": null
+            },
+            "origin": {
+              "description": "File or folder name the tables were read from (no directories, so results stay comparable between machines).",
+              "examples": [
+                "bc-dataset-en-14.7.0.zip",
+                "bc-dataset-sample-en"
+              ],
+              "type": "string",
+              "x-unit": null
+            },
+            "partial": {
+              "description": "True when a table has fewer rows than the dataset's _versions table lists, for example a committed sample.",
+              "examples": [
+                false,
+                true
+              ],
+              "type": "boolean",
+              "x-unit": null
+            },
+            "region": {
+              "description": "Region code of the data.",
+              "enum": [
+                "en",
+                "jp",
+                "kr",
+                "tw"
+              ],
+              "examples": [
+                "en"
+              ],
+              "type": "string",
+              "x-unit": null
+            },
+            "retrieved_utc": {
+              "description": "When the dataset fetched its upstream, ISO 8601 UTC.",
+              "examples": [
+                "2026-10-22T21:43:35Z",
+                null
+              ],
+              "type": [
+                "string",
+                "null"
+              ],
+              "x-unit": "utc"
+            },
+            "source_commit": {
+              "description": "Upstream commit the dataset was built from.",
+              "examples": [
+                "ce139aac2d644ecca895e90fc1151f8f1729ae74"
+              ],
+              "type": [
+                "string",
+                "null"
+              ],
+              "x-unit": null
+            },
+            "source_name": {
+              "description": "The dataset's own upstream source.",
+              "examples": [
+                "BCData (fieryhenry), GitHub copy"
+              ],
+              "type": [
+                "string",
+                "null"
+              ],
+              "x-unit": null
+            },
+            "source_repo": {
+              "description": "Repository of that upstream source.",
+              "examples": [
+                "https://github.com/fieryhenry/BCData"
+              ],
+              "type": [
+                "string",
+                "null"
+              ],
+              "x-unit": null
+            },
+            "tables": {
+              "additionalProperties": {
+                "pattern": "^[0-9a-f]{64}$",
+                "type": "string"
+              },
+              "description": "Each dataset table read, with the SHA-256 of its CSV file as read.",
+              "examples": [
+                {
+                  "units": "0000000000000000000000000000000000000000000000000000000000000000"
+                }
+              ],
+              "type": "object",
+              "x-unit": null
+            }
+          },
+          "required": [
+            "dataset",
+            "dataset_repo",
+            "region",
+            "game_version",
+            "dataset_schema_version",
+            "builder_version",
+            "source_name",
+            "source_repo",
+            "source_commit",
+            "retrieved_utc",
+            "origin",
+            "partial",
+            "tables",
+            "column_status"
+          ],
+          "type": "object",
+          "x-unit": null
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Where the query's inputs were read from (CLAUDE.md A2). Set by the bc-dataset loader; null or absent for inputs typed by hand.",
+      "examples": [
+        null
+      ],
+      "x-unit": null
+    },
     "notes": {
-      "description": "Plain remarks, such as abilities that were ignored and why.",
+      "description": "Plain remarks, such as abilities that were ignored and why, and anything the caller stated.",
       "examples": [
         []
       ],
@@ -346,6 +539,7 @@
     "steps",
     "expected",
     "notes",
+    "input_source",
     "bc_calc_version"
   ],
   "title": "Calculation result",

@@ -32,7 +32,7 @@ def test_plus_levels_add_to_base_levels():
 
 
 def test_level_multiplier_raises_when_first_growth_value_is_not_20():
-    cat = synthetic_cat(growth=(10,) + SYNTHETIC_GROWTH[1:])
+    cat = synthetic_cat(growth_pct=(10,) + SYNTHETIC_GROWTH[1:])
     with pytest.raises(ReadingsDisagree, match="Q8"):
         stats.level_multiplier(cat, Levels(5))
 
@@ -85,7 +85,7 @@ def test_precision_disagreement_raises_instead_of_guessing():
 
 
 def test_level_above_unit_maximum_names_the_maximum_and_its_source():
-    cat = synthetic_cat(max_base_level=50, max_plus_level=70)
+    cat = synthetic_cat(max_level=50, max_plus_level=70)
     with pytest.raises(InputError, match="above the maximum of 50.*unitbuy.csv"):
         stats.cat_hp(cat, Levels(51), Treasures(300, 300))
     with pytest.raises(InputError, match="plus level 71 is above the maximum of 70"):
@@ -99,7 +99,7 @@ def test_level_beyond_growth_data_is_refused():
 
 def test_missing_growth_is_an_input_error():
     with pytest.raises(InputError, match="growth"):
-        stats.cat_hp(synthetic_cat(growth=None), Levels(1), Treasures(300, 300))
+        stats.cat_hp(synthetic_cat(growth_pct=None), Levels(1), Treasures(300, 300))
 
 
 def test_cat_attack_of_each_hit_and_bad_hit_index():

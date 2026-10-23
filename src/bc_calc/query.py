@@ -6,6 +6,7 @@ vectors all use this shape, so they all run through evaluate().
 
 from __future__ import annotations
 
+import dataclasses
 from collections.abc import Mapping
 from typing import Any
 
@@ -49,8 +50,14 @@ def evaluate(query: Mapping[str, Any]) -> Result:
         raise InputError(
             f"unknown quantity {quantity!r}. Known quantities: {', '.join(QUANTITIES)}."
         )
+    assumptions = query.get("assumptions", [])
+    if not isinstance(assumptions, list) or not all(isinstance(a, str) for a in assumptions):
+        raise InputError("assumptions must be a list of plain sentences.")
+    source = query.get("input_source")
+    if source is not None and not isinstance(source, Mapping):
+        raise InputError("input_source must be an object (schemas/query.schema.json) or null.")
     try:
-        return _dispatch(quantity, query)
+        result = _dispatch(quantity, query)
     except KeyError as exc:
         raise InputError(
             f"quantity {quantity!r}: a required field is missing: {exc}. "
@@ -58,6 +65,9 @@ def evaluate(query: Mapping[str, Any]) -> Result:
         ) from None
     except TypeError as exc:
         raise InputError(f"quantity {quantity!r}: malformed input: {exc}.") from None
+    notes = tuple(result.notes) + tuple(f"Stated by the caller: {a}" for a in assumptions)
+    return dataclasses.replace(result, notes=tuple(dict.fromkeys(notes)),
+                               input_source=dict(source) if source is not None else None)
 
 
 def _part(query: Mapping[str, Any], name: str, quantity: str) -> Mapping[str, Any]:

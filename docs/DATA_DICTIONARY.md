@@ -68,36 +68,52 @@ Everything one bc-calc calculation needs, as plain data. The same shape is used 
 
 | Field | Type | Required | Nullable | Unit | Description | Example |
 |---|---|---|---|---|---|---|
+| `assumptions` | array | no | no | none | Things the caller stated because the dataset does not publish them, such as per-hit ability flags or that an enemy has no star and no unmodeled ability (docs/DECISIONS.md D31). Copied into the result's notes. | `[]` |
 | `cat` | object | no | no | none | A cat form's base stats, as plain data. Values come from the unit's stat files or bc-dataset; bc-calc never fills them in from memory. | `{"abilities": [], "hits": [{"abilities_apply": true, "att...` |
 | `cat.abilities` | array | yes | no | none | Abilities of the form. | `[{"chance_pct": 5, "name": "critical"}]` |
 | `cat.abilities[].chance_pct` | integer or null | no | yes | pct | Chance in percent for a probabilistic ability such as critical; null for abilities that always apply. | `5` |
-| `cat.abilities[].name` | string | yes | no | none | Ability name. bc-calc models: strong, massive_damage, insane_damage, resistant, insanely_tough, critical. It ignores knockback, freeze and slow for damage, with a note. Any other name raises UnsupportedMechanic. | `"critical"` |
+| `cat.abilities[].name` | string | yes | no | none | Ability name, as in bc-dataset's unit_form_abilities.ability. bc-calc models: strong_against, massive_damage, insane_damage, resistant, insanely_tough, critical. It ignores knockback, freeze and slow for damage, with a note. Any other name raises UnsupportedMechanic. | `"critical"` |
 | `cat.attack_animation_frames` | integer or null | no | yes | frames | Length of the attack animation in frames. Needed to compute the attack interval. Not in BCData's GitHub copy; null when unknown. | `18` |
 | `cat.attack_interval_frames` | integer or null | no | yes | frames | Attack interval in frames supplied by the caller (for example read from another tool). When set, bc-calc uses it as given and labels it basis source. | `37` |
 | `cat.form` | integer or null | no | yes | none | bc-dataset form index, when the form comes from a dataset; null otherwise. | `0` |
-| `cat.growth` | array or null | no | yes | pct | The unit's 20 level growth values in percent, one per block of 10 levels (one row of unitlevel.csv). Null when unknown. | `[20, 20, 20, 20, 20, 20, 10, 10, 10, 10, 10, 10, 10, 10, ...` |
+| `cat.growth_pct` | array or null | no | yes | pct | The unit's 20 level growth values in percent, one per block of 10 levels: bc-dataset's units.growth_pct_lv001_010 to growth_pct_lv191_200 in order (one row of unitlevel.csv). Null when unknown. | `[20, 20, 20, 20, 20, 20, 10, 10, 10, 10, 10, 10, 10, 10, ...` |
 | `cat.hits` | array | yes | no | none | The hits of one attack, in order. One to three entries. | `[{"abilities_apply": true, "attack": 8, "foreswing_frames...` |
-| `cat.hits[].abilities_apply` | boolean | no | no | none | Whether the unit's abilities apply to this hit (the per-hit ability flag in the stat file). Optional; true when left out. Only chance-based abilities such as critical depend on it; trait abilities apply to every hit (BCU AtkModelEntity.java line 143). | `true` |
+| `cat.hits[].abilities_apply` | boolean or null | no | yes | none | Whether the unit's abilities apply to this hit (the per-hit ability flag in the stat file). Optional; true when left out. Null means unknown: bc-dataset does not publish the flag (docs/OPEN_QUESTIONS.md Q21), and a chance-based ability such as critical then raises UnsupportedMechanic. Trait abilities apply to every hit (BCU AtkModelEntity.java line 143). | `true` |
 | `cat.hits[].attack` | integer | yes | no | damage | Base attack of this hit at level 1 with no treasures, as in the unit's stat file. | `8` |
 | `cat.hits[].foreswing_frames` | integer | yes | no | frames | Frames from the start of the attack to this hit (the stat file's foreswing value for this hit, counted from the attack start). | `8` |
 | `cat.hp` | integer | yes | no | hp | Base health at level 1 with no treasures, as in the unit's stat file. | `100` |
-| `cat.max_base_level` | integer or null | no | yes | level | Highest base level for this unit (unitbuy.csv). Used only to validate input; null skips the check. | `20` |
-| `cat.max_plus_level` | integer or null | no | yes | level | Highest plus level for this unit (unitbuy.csv). Used only to validate input; null skips the check. | `90` |
+| `cat.max_level` | integer or null | no | yes | level | Highest base level for this unit (bc-dataset units.max_level, unitbuy.csv). Used only to validate input; null skips the check. | `20` |
+| `cat.max_plus_level` | integer or null | no | yes | level | Highest plus level for this unit (bc-dataset units.max_plus_level, unitbuy.csv). Used only to validate input; null skips the check. | `90` |
 | `cat.name` | string or null | no | yes | none | Display name, for explanations only. Never used in a calculation. | `"SYNTHETIC cat"` |
-| `cat.target_traits` | array | yes | no | none | Traits the form's trait abilities target. Trait names use Battle Cats Ultimate's trait identifiers in lower case: red, float, black, metal, angel, alien, zombie, demon, relic, white, eva, witch, baron, beast, sage, villain. They will be mapped to bc-dataset's names when its schema is published. | `["red", "float"]` |
+| `cat.target_traits` | array | yes | no | none | Traits the form's trait abilities target (bc-dataset unit_form_stats.targets_<name>). Trait names are bc-dataset's: red, floating, black, metal, traitless, angel, alien, zombie, relic, aku, witch, eva, colossus, behemoth, sage (docs/DECISIONS.md I4). | `["red", "floating"]` |
 | `cat.time_between_attacks_frames` | integer or null | no | yes | frames | Time between attacks in frames, already converted from the stat file (stat file value times 2). Null when unknown. | `30` |
 | `cat.unit_id` | integer or null | no | yes | none | bc-dataset unit_id, when the form comes from a dataset; null otherwise. | `0` |
 | `critical` | boolean | no | no | none | For hit_damage: compute the hit as a critical hit. | `false` |
 | `enemy` | object | no | no | none | An enemy's base stats, as plain data. | `{"abilities": [], "hits": [{"attack": 8}], "hp": 90, "tra...` |
-| `enemy.abilities` | array | yes | no | none | Names of the enemy's abilities. Any ability that could change the damage it takes or deals in a requested calculation raises UnsupportedMechanic. | `[]` |
+| `enemy.abilities` | array or null | no | yes | none | Names of the enemy's abilities. Any ability that could change the damage it takes or deals in a requested calculation raises UnsupportedMechanic. Null means unknown (bc-dataset does not publish enemy abilities, docs/OPEN_QUESTIONS.md Q23), and every calculation against the enemy then raises. | `[]` |
 | `enemy.enemy_id` | integer or null | no | yes | none | bc-dataset enemy_id, when the enemy comes from a dataset; null otherwise. | `0` |
 | `enemy.hits` | array | yes | no | none | The hits of one enemy attack, in order. | `[{"attack": 8}]` |
 | `enemy.hits[].attack` | integer | yes | no | damage | Base attack of this hit before magnification. | `8` |
 | `enemy.hp` | integer | yes | no | hp | Base health before stage magnification. | `90` |
 | `enemy.name` | string or null | no | yes | none | Display name, for explanations only. | `"SYNTHETIC enemy"` |
-| `enemy.star` | integer | no | no | none | Starred-alien level from the enemy's data (0 means not starred). | `0` |
-| `enemy.traits` | array | yes | no | none | The enemy's traits. Trait names use Battle Cats Ultimate's trait identifiers in lower case: red, float, black, metal, angel, alien, zombie, demon, relic, white, eva, witch, baron, beast, sage, villain. They will be mapped to bc-dataset's names when its schema is published. | `["red"]` |
+| `enemy.star` | integer or null | no | yes | none | Star value from the enemy's data (t_unit.csv index 69 in BCU's reading; 0 means none). Optional; 0 when left out. Null means unknown (bc-dataset does not publish it, docs/OPEN_QUESTIONS.md Q22), and the enemy's magnified stats then raise UnsupportedMechanic. | `0` |
+| `enemy.traits` | array | yes | no | none | The enemy's traits (bc-dataset enemies.trait_<name>). Trait names are bc-dataset's: red, floating, black, metal, traitless, angel, alien, zombie, relic, aku, witch, eva, colossus, behemoth, sage (docs/DECISIONS.md I4). | `["red"]` |
 | `hit_index` | integer | no | no | none | Which hit, counting from 0, for cat_attack, hit_damage and damage_taken. | `0` |
+| `input_source` | object or null | no | yes | none | Where the query's inputs were read from (CLAUDE.md A2). Set by the bc-dataset loader; null or absent for inputs typed by hand. | `null` |
+| `input_source.builder_version` | string or null | yes | yes | none | Version of the dataset builder, when known. | `"0.1.0"` |
+| `input_source.column_status` | object | yes | no | none | Each dataset column used, as table.column, with the suite verification label bc-dataset gives it in its _columns table. | `{"unit_form_stats.hp": "cross-checked"}` |
+| `input_source.dataset` | string | yes | no | none | Name of the dataset the inputs were read from. | `"bc-dataset"` |
+| `input_source.dataset_repo` | string | yes | no | none | Repository of that dataset. | `"https://github.com/ASM-21/bc-dataset"` |
+| `input_source.dataset_schema_version` | string | yes | no | none | schema_version of the dataset's tables. | `"1.0.0"` |
+| `input_source.game_version` | string | yes | no | none | Game version of the data, as the dataset publishes it. | `"14.7.0"` |
+| `input_source.origin` | string | yes | no | none | File or folder name the tables were read from (no directories, so results stay comparable between machines). | `"bc-dataset-en-14.7.0.zip"` |
+| `input_source.partial` | boolean | yes | no | none | True when a table has fewer rows than the dataset's _versions table lists, for example a committed sample. | `false` |
+| `input_source.region` | string | yes | no | none | Region code of the data. | `"en"` |
+| `input_source.retrieved_utc` | string or null | yes | yes | utc | When the dataset fetched its upstream, ISO 8601 UTC. | `"2026-10-22T21:43:35Z"` |
+| `input_source.source_commit` | string or null | yes | yes | none | Upstream commit the dataset was built from. | `"ce139aac2d644ecca895e90fc1151f8f1729ae74"` |
+| `input_source.source_name` | string or null | yes | yes | none | The dataset's own upstream source. | `"BCData (fieryhenry), GitHub copy"` |
+| `input_source.source_repo` | string or null | yes | yes | none | Repository of that upstream source. | `"https://github.com/fieryhenry/BCData"` |
+| `input_source.tables` | object | yes | no | none | Each dataset table read, with the SHA-256 of its CSV file as read. | `{"units": "0000000000000000000000000000000000000000000000...` |
 | `levels` | object | no | no | none | The cat's level. bc-calc adds base and plus levels before scaling, as both sources do. | `{"base": 30, "plus": 0}` |
 | `levels.base` | integer | yes | no | level | Base level (the level reached with XP). | `30` |
 | `levels.plus` | integer | yes | no | level | Plus level (the +N part). | `0` |
@@ -113,7 +129,7 @@ Everything one bc-calc calculation needs, as plain data. The same shape is used 
 | `treasures.fruit.alien` | integer | no | no | treasure | Fruit treasure value for the alien trait, 0 to 300. | `300` |
 | `treasures.fruit.angel` | integer | no | no | treasure | Fruit treasure value for the angel trait, 0 to 300. | `300` |
 | `treasures.fruit.black` | integer | no | no | treasure | Fruit treasure value for the black trait, 0 to 300. | `300` |
-| `treasures.fruit.float` | integer | no | no | treasure | Fruit treasure value for the float trait, 0 to 300. | `300` |
+| `treasures.fruit.floating` | integer | no | no | treasure | Fruit treasure value for the floating trait, 0 to 300. | `300` |
 | `treasures.fruit.metal` | integer | no | no | treasure | Fruit treasure value for the metal trait, 0 to 300. | `300` |
 | `treasures.fruit.red` | integer | no | no | treasure | Fruit treasure value for the red trait, 0 to 300. | `300` |
 | `treasures.fruit.zombie` | integer | no | no | treasure | Fruit treasure value for the zombie trait, 0 to 300. | `300` |
@@ -176,7 +192,22 @@ What bc-calc returns for one calculation: the value, how it was obtained, how we
 | `expected.steps[].note` | string or null | yes | yes | none | Optional remark, for example which reading was used. | `null` |
 | `expected.steps[].output` | number or string or boolean or null | yes | yes | none | The step's result. | `6.8` |
 | `expected.value` | number | yes | no | see unit | Expected (average) value. | `11.5` |
-| `notes` | array | yes | no | none | Plain remarks, such as abilities that were ignored and why. | `[]` |
+| `input_source` | object or null | yes | yes | none | Where the query's inputs were read from (CLAUDE.md A2). Set by the bc-dataset loader; null or absent for inputs typed by hand. | `null` |
+| `input_source.builder_version` | string or null | yes | yes | none | Version of the dataset builder, when known. | `"0.1.0"` |
+| `input_source.column_status` | object | yes | no | none | Each dataset column used, as table.column, with the suite verification label bc-dataset gives it in its _columns table. | `{"unit_form_stats.hp": "cross-checked"}` |
+| `input_source.dataset` | string | yes | no | none | Name of the dataset the inputs were read from. | `"bc-dataset"` |
+| `input_source.dataset_repo` | string | yes | no | none | Repository of that dataset. | `"https://github.com/ASM-21/bc-dataset"` |
+| `input_source.dataset_schema_version` | string | yes | no | none | schema_version of the dataset's tables. | `"1.0.0"` |
+| `input_source.game_version` | string | yes | no | none | Game version of the data, as the dataset publishes it. | `"14.7.0"` |
+| `input_source.origin` | string | yes | no | none | File or folder name the tables were read from (no directories, so results stay comparable between machines). | `"bc-dataset-en-14.7.0.zip"` |
+| `input_source.partial` | boolean | yes | no | none | True when a table has fewer rows than the dataset's _versions table lists, for example a committed sample. | `false` |
+| `input_source.region` | string | yes | no | none | Region code of the data. | `"en"` |
+| `input_source.retrieved_utc` | string or null | yes | yes | utc | When the dataset fetched its upstream, ISO 8601 UTC. | `"2026-10-22T21:43:35Z"` |
+| `input_source.source_commit` | string or null | yes | yes | none | Upstream commit the dataset was built from. | `"ce139aac2d644ecca895e90fc1151f8f1729ae74"` |
+| `input_source.source_name` | string or null | yes | yes | none | The dataset's own upstream source. | `"BCData (fieryhenry), GitHub copy"` |
+| `input_source.source_repo` | string or null | yes | yes | none | Repository of that upstream source. | `"https://github.com/fieryhenry/BCData"` |
+| `input_source.tables` | object | yes | no | none | Each dataset table read, with the SHA-256 of its CSV file as read. | `{"units": "0000000000000000000000000000000000000000000000...` |
+| `notes` | array | yes | no | none | Plain remarks, such as abilities that were ignored and why, and anything the caller stated. | `[]` |
 | `quantity` | string | yes | no | none | What was computed. | `"cat_hp"` |
 | `schema_version` | string | yes | no | none | Version of this schema, SemVer. | `"1.0.0"` |
 | `status` | string | yes | no | none | Weakest verification status among the formulas used (CLAUDE.md A3). | `"cross-checked"` |

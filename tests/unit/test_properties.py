@@ -29,7 +29,7 @@ def _value(fn, *args):
 
 def test_stats_never_decrease_with_level():
     for growth, base, t in itertools.product(GROWTHS, (1, 7, 100, 3900), (0, 150, 300)):
-        cat = synthetic_cat(hp=base, growth=growth)
+        cat = synthetic_cat(hp=base, growth_pct=growth)
         last = 0
         for level in range(1, 201):
             value = _value(stats.cat_hp, cat, Levels(level), Treasures(t, t))
@@ -41,7 +41,7 @@ def test_stats_never_decrease_with_level():
 
 def test_stats_never_decrease_with_treasure_and_are_never_negative():
     for growth, base, level in itertools.product(GROWTHS, (1, 8, 5000), (1, 30, 130)):
-        cat = synthetic_cat(hp=base, growth=growth)
+        cat = synthetic_cat(hp=base, growth_pct=growth)
         last = 0
         for t in range(0, 301, 10):
             value = _value(stats.cat_hp, cat, Levels(level), Treasures(t, t))
@@ -52,7 +52,7 @@ def test_stats_never_decrease_with_treasure_and_are_never_negative():
 
 
 def test_trait_multipliers_never_lower_damage_and_more_fruit_never_hurts():
-    for name in ("strong", "massive_damage", "insane_damage"):
+    for name in ("strong_against", "massive_damage", "insane_damage"):
         last = 0
         for fruit in range(0, 301, 25):
             cat = synthetic_cat(target_traits=frozenset({"red"}), abilities=(ability(name),))
@@ -63,7 +63,7 @@ def test_trait_multipliers_never_lower_damage_and_more_fruit_never_hurts():
 
 
 def test_defensive_abilities_never_raise_damage_taken():
-    for name in ("strong", "resistant", "insanely_tough"):
+    for name in ("strong_against", "resistant", "insanely_tough"):
         for fruit in (0, 300):
             cat = synthetic_cat(target_traits=frozenset({"red"}), abilities=(ability(name),))
             m = matchup(cat, synthetic_enemy(traits=frozenset({"red"})), fruit={"red": fruit})

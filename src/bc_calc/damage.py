@@ -59,6 +59,13 @@ def check_cat_abilities(cat: CatForm) -> list[str]:
 
 def check_enemy_abilities(enemy: Enemy) -> list[str]:
     """Raise for any enemy ability that could change damage; note ignored ones."""
+    if enemy.abilities is None:
+        raise UnsupportedMechanic(
+            f"{enemy.label}: its abilities are unknown. bc-dataset does not publish enemy "
+            "abilities, and some (barrier, shield, dodge and others) would change the damage "
+            "(docs/OPEN_QUESTIONS.md Q23). What to do: check the enemy on the wiki; if it has "
+            "none of them, state that with --plain-enemy (CLI) or set enemy.abilities to []."
+        )
     notes = []
     for name in sorted(enemy.abilities):
         if name in IGNORED_FOR_DAMAGE:
@@ -100,7 +107,17 @@ def _critical(ans: int) -> tuple[int, Step]:
 
 def _hit_can_crit(cat: CatForm, hit_index: int) -> bool:
     ability = cat.ability("critical")
-    return ability is not None and cat.hits[hit_index].abilities_apply
+    if ability is None:
+        return False
+    applies = cat.hits[hit_index].abilities_apply
+    if applies is None:
+        raise UnsupportedMechanic(
+            f"{cat.label} has critical, but whether its abilities apply to hit {hit_index} is "
+            "unknown: bc-dataset does not publish the per-hit ability flags "
+            "(docs/OPEN_QUESTIONS.md Q21). What to do: read the flags from the unit's wiki page "
+            "or stat file and state them with --ability-hits (CLI) or hits[].abilities_apply."
+        )
+    return applies
 
 
 def hit_damage(matchup: Matchup, hit_index: int = 0, critical: bool = False) -> Result:

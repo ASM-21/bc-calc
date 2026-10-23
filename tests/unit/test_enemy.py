@@ -48,6 +48,15 @@ def test_bad_enemy_hit_index():
         enemy_attack(synthetic_enemy(), Magnification(), 1)
 
 
-def test_unknown_trait_name_is_an_input_error():
+@pytest.mark.parametrize("name", ["demon", "float", "villain"])
+def test_unknown_trait_name_is_an_input_error(name):
+    # BCU's identifiers are not accepted; bc-calc uses bc-dataset's names (DECISIONS I4).
     with pytest.raises(InputError, match="unknown trait"):
-        synthetic_enemy(traits=frozenset({"aku"}))
+        synthetic_enemy(traits=frozenset({name}))
+
+
+def test_unknown_star_raises_for_enemy_stats():
+    with pytest.raises(UnsupportedMechanic, match="Q22"):
+        enemy_hp(synthetic_enemy(star=None), Magnification())
+    with pytest.raises(UnsupportedMechanic, match="Q22"):
+        enemy_attack(synthetic_enemy(star=None), Magnification())

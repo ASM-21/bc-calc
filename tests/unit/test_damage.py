@@ -30,8 +30,8 @@ def test_plain_hit():
 @pytest.mark.parametrize(
     ("name", "fruit", "expected"),
     [
-        ("strong", 0, 105),        # 70 * 1.5
-        ("strong", 300, 126),      # 70 * 1.8
+        ("strong_against", 0, 105),        # 70 * 1.5
+        ("strong_against", 300, 126),      # 70 * 1.8
         ("massive_damage", 0, 210),  # 70 * 3
         ("massive_damage", 300, 280),  # 70 * 4
         ("insane_damage", 300, 420),  # 70 * 6
@@ -43,14 +43,14 @@ def test_trait_attack_multipliers(name, fruit, expected):
 
 
 def test_trait_ability_without_shared_trait_does_nothing_and_says_so():
-    m = matchup(red_cat(ability("strong")), synthetic_enemy(traits=frozenset({"black"})))
+    m = matchup(red_cat(ability("strong_against")), synthetic_enemy(traits=frozenset({"black"})))
     result = damage.hit_damage(m)
     assert result.value == 70
     assert any("not applied" in n for n in result.notes)
 
 
 def test_two_trait_attack_abilities_raise():
-    m = matchup(red_cat(ability("strong"), ability("massive_damage")), RED_ENEMY)
+    m = matchup(red_cat(ability("strong_against"), ability("massive_damage")), RED_ENEMY)
     with pytest.raises(ReadingsDisagree, match="Q18"):
         damage.hit_damage(m)
 
@@ -128,7 +128,7 @@ def test_dps_without_timing_raises_unsupported_mechanic():
 
 @pytest.mark.parametrize(
     ("name", "fruit", "hit", "expected"),
-    [("strong", 300, 101, 40), ("strong", 0, 100, 50), ("resistant", 300, 101, 20),
+    [("strong_against", 300, 101, 40), ("strong_against", 0, 100, 50), ("resistant", 300, 101, 20),
      ("resistant", 0, 100, 25), ("insanely_tough", 300, 100, 14),
      ("insanely_tough", 0, 100, 16)],
 )
@@ -139,7 +139,7 @@ def test_damage_taken_with_defensive_abilities(name, fruit, hit, expected):
     assert damage.damage_taken(m).value == expected
 
 
-@pytest.mark.parametrize("name", ["strong", "resistant"])
+@pytest.mark.parametrize("name", ["strong_against", "resistant"])
 def test_full_fruit_defense_on_a_whole_product_raises(name):
     # 100 * 0.4 = 40 exactly, but BCU's 32-bit factor is just under 0.4 (0.39999998),
     # so BCU gets 39. Same for Resistant (0.19999999). Nobody has checked the game (Q9).
@@ -158,3 +158,20 @@ def test_explain_lists_every_step_and_status():
     text = damage.dps(matchup()).explain()
     assert "status: single-source" in text
     assert "[dps]" in text and "[attack_interval]" in text
+
+
+def test_unknown_enemy_abilities_raise():
+    m = matchup(enemy=synthetic_enemy(abilities=None))
+    with pytest.raises(UnsupportedMechanic, match="Q23"):
+        damage.hit_damage(m)
+    with pytest.raises(UnsupportedMechanic, match="Q23"):
+        damage.damage_taken(m)
+
+
+def test_unknown_per_hit_flag_raises_only_for_critical():
+    unknown = (CatHit(10, 8, None),)
+    plain = matchup(synthetic_cat(hits=unknown))
+    assert damage.hit_damage(plain).value > 0  # no chance ability: the flag does not matter
+    crit = matchup(synthetic_cat(hits=unknown, abilities=(ability("critical", 50),)))
+    with pytest.raises(UnsupportedMechanic, match="Q21"):
+        damage.burst(crit)

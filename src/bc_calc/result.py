@@ -129,6 +129,7 @@ class Result:
     basis: Basis = Basis.DERIVED
     expected: Expected | None = None
     notes: tuple[str, ...] = field(default_factory=tuple)
+    input_source: Mapping[str, Any] | None = None
 
     @property
     def formula_ids(self) -> list[str]:
@@ -183,6 +184,7 @@ class Result:
             "steps": [s.to_dict() for s in self.steps],
             "expected": self.expected.to_dict() if self.expected else None,
             "notes": list(self.notes),
+            "input_source": dict(self.input_source) if self.input_source is not None else None,
             "bc_calc_version": __version__,
         }
 
@@ -204,4 +206,17 @@ class Result:
             )
         for note in self.notes:
             lines.append(f"note: {note}")
+        if self.input_source is not None:
+            lines.append(f"input: {source_line(self.input_source)}")
         return "\n".join(lines)
+
+
+def source_line(source: Mapping[str, Any]) -> str:
+    """One line naming the dataset, region, version and upstream commit of the inputs."""
+    commit = source.get("source_commit") or "unknown"
+    text = (f"{source['dataset']} {source['region']} {source['game_version']} "
+            f"(from {source['origin']}; upstream {source.get('source_name') or 'unknown'} "
+            f"at {commit[:12]})")
+    if source.get("partial"):
+        text += "; partial tables (a sample)"
+    return text

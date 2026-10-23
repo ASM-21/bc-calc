@@ -3,11 +3,11 @@
 t is the fruit treasure value (0 to 300) of the best shared trait (fruit_value).
 
 Offense (cat hits an enemy that has a trait the cat targets):
-- strong:          1.5 + t/1000
+- strong_against:  1.5 + t/1000
 - massive_damage:  3 + t/300
 - insane_damage:   5 + t/300
 Defense (enemy with a trait the cat targets hits the cat), share of damage taken:
-- strong:          0.5 - t/3000
+- strong_against:  0.5 - t/3000
 - resistant:       0.25 - t/6000       (battlecatsinfo: 1/(4 + t/300); equal only at t = 0 or 300)
 - insanely_tough:  1/6 - t/12600       (battlecatsinfo: 1/(6 + t/300); equal only at t = 0 or 300)
 
@@ -130,12 +130,12 @@ def insanely_tough_defense(t: int) -> Factor:
 # (unit.mjs lines 1515-1521 and 1672-1679). So a cat with more than one ability
 # from the same group raises ReadingsDisagree (docs/OPEN_QUESTIONS.md Q18).
 OFFENSE: tuple[tuple[str, Callable[[int], Factor]], ...] = (
-    ("strong", strong_attack),
+    ("strong_against", strong_attack),
     ("massive_damage", massive_attack),
     ("insane_damage", insane_attack),
 )
 DEFENSE: tuple[tuple[str, Callable[[int], Factor]], ...] = (
-    ("strong", strong_defense),
+    ("strong_against", strong_defense),
     ("resistant", resistant_defense),
     ("insanely_tough", insanely_tough_defense),
 )

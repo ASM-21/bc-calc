@@ -14,21 +14,23 @@ from typing import Any
 
 from bc_calc.errors import InputError
 
-# Battle Cats Ultimate's trait identifiers, lower case
-# (BCU_java_util_common util/Data.java lines 1139-1155 at 8920447e).
+# bc-dataset's trait names (enemies.trait_<name> and unit_form_stats.targets_<name>;
+# docs/DECISIONS.md I4). Each maps by raw index to a Battle Cats Ultimate trait
+# constant: floating = TB_FLOAT, traitless = TB_WHITE, aku = TB_DEMON,
+# colossus = TRAIT_BARON, behemoth = TRAIT_BEAST.
 KNOWN_TRAITS = frozenset({
-    "red", "float", "black", "metal", "angel", "alien", "zombie", "demon", "relic",
-    "white", "eva", "witch", "baron", "beast", "sage", "villain",
+    "red", "floating", "black", "metal", "traitless", "angel", "alien", "zombie", "relic",
+    "aku", "witch", "eva", "colossus", "behemoth", "sage",
 })
 # Traits that have a fruit treasure in BCU's Treasure.getFruit
-# (battle/Treasure.java lines 336-357 at 8920447e).
-FRUIT_TRAITS = ("red", "float", "black", "metal", "angel", "alien", "zombie")
+# (battle/Treasure.java lines 336-357 at 8920447e), under bc-dataset's names.
+FRUIT_TRAITS = ("red", "floating", "black", "metal", "angel", "alien", "zombie")
 
 # Abilities bc-calc models (formulas.json) and abilities it recognises but that
 # never enter the damage or attack-interval code it follows. Any other ability
 # name raises UnsupportedMechanic where it could matter.
 MODELED_CAT_ABILITIES = frozenset({
-    "strong", "massive_damage", "insane_damage", "resistant", "insanely_tough", "critical",
+    "strong_against", "massive_damage", "insane_damage", "resistant", "insanely_tough", "critical",
 })
 IGNORED_FOR_DAMAGE = frozenset({"knockback", "freeze", "slow"})
 CHANCE_ABILITIES = frozenset({"critical"})
@@ -117,15 +119,17 @@ class Ability:
 
 @dataclass(frozen=True)
 class CatHit:
+    """One hit. abilities_apply None means unknown (bc-dataset does not publish it, Q21)."""
+
     attack: int
     foreswing_frames: int
-    abilities_apply: bool = True
+    abilities_apply: bool | None = True
 
     def __post_init__(self) -> None:
         _require_int(self.attack, "hit attack", minimum=0)
         _require_int(self.foreswing_frames, "hit foreswing_frames", minimum=0)
-        if not isinstance(self.abilities_apply, bool):
-            raise InputError("hit abilities_apply must be true or false.")
+        if self.abilities_apply is not None and not isinstance(self.abilities_apply, bool):
+            raise InputError("hit abilities_apply must be true, false or null (unknown).")
 
 
 @dataclass(frozen=True)
@@ -136,11 +140,11 @@ class CatForm:
     hits: tuple[CatHit, ...]
     target_traits: frozenset[str] = frozenset()
     abilities: tuple[Ability, ...] = ()
-    growth: tuple[int, ...] | None = None
+    growth_pct: tuple[int, ...] | None = None
     time_between_attacks_frames: int | None = None
     attack_animation_frames: int | None = None
     attack_interval_frames: int | None = None
-    max_base_level: int | None = None
+    max_level: int | None = None
     max_plus_level: int | None = None
     name: str | None = None
     unit_id: int | None = None
@@ -162,20 +166,20 @@ class CatForm:
         if len(set(names)) != len(names):
             raise InputError(f"an ability is listed twice: {names}.")
         object.__setattr__(self, "abilities", abilities)
-        if self.growth is not None:
-            growth = tuple(self.growth)
+        if self.growth_pct is not None:
+            growth = tuple(self.growth_pct)
             if len(growth) != GROWTH_BLOCKS:
                 raise InputError(
-                    f"growth needs {GROWTH_BLOCKS} values (one unitlevel.csv row), "
+                    f"growth_pct needs {GROWTH_BLOCKS} values (one unitlevel.csv row), "
                     f"got {len(growth)}."
                 )
             for value in growth:
                 _require_int(value, "growth value", minimum=0)
-            object.__setattr__(self, "growth", growth)
+            object.__setattr__(self, "growth_pct", growth)
         for name in ("time_between_attacks_frames",):
             if getattr(self, name) is not None:
                 _require_int(getattr(self, name), name, minimum=0)
-        for name in ("attack_animation_frames", "attack_interval_frames", "max_base_level"):
+        for name in ("attack_animation_frames", "attack_interval_frames", "max_level"):
             if getattr(self, name) is not None:
                 _require_int(getattr(self, name), name, minimum=1)
         if self.max_plus_level is not None:
@@ -197,7 +201,7 @@ class CatForm:
 
     @classmethod
     def from_dict(cls, data: Mapping[str, Any]) -> CatForm:
-        growth = data.get("growth")
+        growth = data.get("growth_pct")
         return cls(
             hp=data["hp"],
             hits=tuple(
@@ -208,11 +212,11 @@ class CatForm:
             abilities=tuple(
                 Ability(a["name"], a.get("chance_pct")) for a in data.get("abilities", [])
             ),
-            growth=tuple(growth) if growth is not None else None,
+            growth_pct=tuple(growth) if growth is not None else None,
             time_between_attacks_frames=data.get("time_between_attacks_frames"),
             attack_animation_frames=data.get("attack_animation_frames"),
             attack_interval_frames=data.get("attack_interval_frames"),
-            max_base_level=data.get("max_base_level"),
+            max_level=data.get("max_level"),
             max_plus_level=data.get("max_plus_level"),
             name=data.get("name"),
             unit_id=data.get("unit_id"),
@@ -222,13 +226,17 @@ class CatForm:
 
 @dataclass(frozen=True)
 class Enemy:
-    """An enemy's base stats as plain data."""
+    """An enemy's base stats as plain data.
+
+    abilities None and star None mean unknown: bc-dataset does not publish them
+    (docs/OPEN_QUESTIONS.md Q22, Q23). Calculations that need them raise.
+    """
 
     hp: int
     hit_attacks: tuple[int, ...]
     traits: frozenset[str] = frozenset()
-    abilities: frozenset[str] = frozenset()
-    star: int = 0
+    abilities: frozenset[str] | None = frozenset()
+    star: int | None = 0
     name: str | None = None
     enemy_id: int | None = None
 
@@ -245,8 +253,10 @@ class Enemy:
         if unknown:
             raise InputError(f"unknown trait name(s) {unknown}; known: {sorted(KNOWN_TRAITS)}.")
         object.__setattr__(self, "traits", traits)
-        object.__setattr__(self, "abilities", frozenset(self.abilities))
-        _require_int(self.star, "enemy star", minimum=0)
+        if self.abilities is not None:
+            object.__setattr__(self, "abilities", frozenset(self.abilities))
+        if self.star is not None:
+            _require_int(self.star, "enemy star", minimum=0)
 
     @property
     def label(self) -> str:
@@ -261,8 +271,9 @@ class Enemy:
         return cls(
             hp=data["hp"],
             hit_attacks=tuple(h["attack"] for h in _seq(data["hits"], "enemy hits")),
-            traits=frozenset(data.get("traits", [])),
-            abilities=frozenset(data.get("abilities", [])),
+            traits=frozenset(data["traits"]),
+            abilities=(frozenset(data["abilities"]) if data.get("abilities", []) is not None
+                       else None),
             star=data.get("star", 0),
             name=data.get("name"),
             enemy_id=data.get("enemy_id"),

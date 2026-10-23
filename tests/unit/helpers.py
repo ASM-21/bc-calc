@@ -15,7 +15,7 @@ def synthetic_cat(**kw) -> CatForm:
     base = dict(
         hp=100,
         hits=(CatHit(10, 8),),
-        growth=SYNTHETIC_GROWTH,
+        growth_pct=SYNTHETIC_GROWTH,
         time_between_attacks_frames=30,
         attack_animation_frames=18,
         name="SYNTHETIC cat",

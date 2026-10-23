@@ -643,7 +643,7 @@
           "licence": "unverified",
           "lines": "336-357",
           "name": "Battle Cats Ultimate (BCU_java_util_common)",
-          "note": "Maximum over shared traits, for red, float, black, metal, angel, alien, zombie.",
+          "note": "Maximum over shared traits, for red, floating, black, metal, angel, alien, zombie (bc-dataset names; BCU calls floating float).",
           "path": "battle/Treasure.java",
           "tier": "S2",
           "url": "https://github.com/battlecatsultimate/BCU_java_util_common"

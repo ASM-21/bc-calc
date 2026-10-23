@@ -35,15 +35,17 @@ MAX_LEVEL_COVERED = GROWTH_BLOCKS * 10
 
 def check_levels(cat: CatForm, levels: Levels) -> None:
     """Refuse levels above the unit's maximum or beyond the growth data."""
-    if cat.max_base_level is not None and levels.base > cat.max_base_level:
+    if cat.max_level is not None and levels.base > cat.max_level:
         raise InputError(
-            f"base level {levels.base} is above the maximum of {cat.max_base_level} for "
-            f"{cat.label}; the maximum comes from the unit's unitbuy.csv row as supplied."
+            f"base level {levels.base} is above the maximum of {cat.max_level} for "
+            f"{cat.label}; the maximum comes from the unit's max_level (bc-dataset "
+            "units.max_level, unitbuy.csv) as supplied."
         )
     if cat.max_plus_level is not None and levels.plus > cat.max_plus_level:
         raise InputError(
             f"plus level {levels.plus} is above the maximum of {cat.max_plus_level} for "
-            f"{cat.label}; the maximum comes from the unit's unitbuy.csv row as supplied."
+            f"{cat.label}; the maximum comes from the unit's max_plus_level (bc-dataset "
+            "units.max_plus_level, unitbuy.csv) as supplied."
         )
     if levels.total > MAX_LEVEL_COVERED:
         raise InputError(
@@ -53,12 +55,12 @@ def check_levels(cat: CatForm, levels: Levels) -> None:
 
 
 def _growth(cat: CatForm) -> tuple[int, ...]:
-    if cat.growth is None:
+    if cat.growth_pct is None:
         raise InputError(
             f"{cat.label} has no growth values (one unitlevel.csv row of 20 numbers), "
-            "so its level multiplier cannot be computed. Supply cat.growth."
+            "so its level multiplier cannot be computed. Supply cat.growth_pct."
         )
-    return cat.growth
+    return cat.growth_pct
 
 
 # Level multiplier under each reading ------------------------------------------------
