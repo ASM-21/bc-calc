@@ -135,6 +135,42 @@ Everything one bc-calc calculation needs, as plain data. The same shape is used 
 | `treasures.fruit.zombie` | integer | no | no | treasure | Fruit treasure value for the zombie trait, 0 to 300. | `300` |
 | `treasures.health` | integer | yes | no | treasure | Health (defense) treasure value, 0 to 300. | `300` |
 
+## Readings scan summary
+
+File: `schemas/readings_scan.schema.json`
+
+Written by tools/readings_scan.py from one bc-dataset release: how often bc-calc answers and why it refuses. Stored in docs/scans/.
+
+| Field | Type | Required | Nullable | Unit | Description | Example |
+|---|---|---|---|---|---|---|
+| `bc_calc_version` | string | yes | no | none | bc-calc version that ran the scan. | `"0.1.0"` |
+| `counts` | object | yes | no | none | Counts from the scan. | `{}` |
+| `counts.burst_answered` | integer | yes | no | none | Forms whose burst damage bc-calc gives at max_level against a hypothetical enemy with the form's target traits. | `1201` |
+| `counts.burst_needs_ability_hits` | integer | yes | no | none | Forms that raise because they have critical and bc-dataset does not publish per-hit ability flags (Q21). | `111` |
+| `counts.burst_readings_disagree` | integer | yes | no | none | Forms whose burst raises ReadingsDisagree. | `0` |
+| `counts.burst_unmodeled_ability` | integer | yes | no | none | Forms that raise because they have an ability bc-calc does not model (docs/LIMITATIONS.md). | `750` |
+| `counts.forms` | integer | yes | no | none | Forms with stats in the release. | `2062` |
+| `counts.forms_with_a_disagreement` | integer | yes | no | none | Forms with at least one such calculation. | `556` |
+| `counts.stat_calculations` | integer | yes | no | none | Health and per-hit attack calculations made: every form, every level from 1 to max_level plus max_plus_level, treasures 0 and 300. | `896150` |
+| `counts.stat_readings_disagree` | integer | yes | no | none | Of those, how many raised ReadingsDisagree (the sourced readings give different whole numbers). | `7924` |
+| `input_source` | object | yes | no | none | Where the query's inputs were read from (CLAUDE.md A2). Set by the bc-dataset loader; null or absent for inputs typed by hand. | `null` |
+| `input_source.builder_version` | string or null | yes | yes | none | Version of the dataset builder, when known. | `"0.1.0"` |
+| `input_source.dataset` | string | yes | no | none | Name of the dataset the inputs were read from. | `"bc-dataset"` |
+| `input_source.dataset_repo` | string | yes | no | none | Repository of that dataset. | `"https://github.com/ASM-21/bc-dataset"` |
+| `input_source.dataset_schema_version` | string | yes | no | none | schema_version of the dataset's tables. | `"1.0.0"` |
+| `input_source.game_version` | string | yes | no | none | Game version of the data, as the dataset publishes it. | `"14.7.0"` |
+| `input_source.origin` | string | yes | no | none | File or folder name the tables were read from (no directories, so results stay comparable between machines). | `"bc-dataset-en-14.7.0.zip"` |
+| `input_source.partial` | boolean | yes | no | none | True when a table has fewer rows than the dataset's _versions table lists, for example a committed sample. | `false` |
+| `input_source.region` | string | yes | no | none | Region code of the data. | `"en"` |
+| `input_source.retrieved_utc` | string or null | yes | yes | utc | When the dataset fetched its upstream, ISO 8601 UTC. | `"2026-10-22T21:43:35Z"` |
+| `input_source.source_commit` | string or null | yes | yes | none | Upstream commit the dataset was built from. | `"ce139aac2d644ecca895e90fc1151f8f1729ae74"` |
+| `input_source.source_name` | string or null | yes | yes | none | The dataset's own upstream source. | `"BCData (fieryhenry), GitHub copy"` |
+| `input_source.source_repo` | string or null | yes | yes | none | Repository of that upstream source. | `"https://github.com/fieryhenry/BCData"` |
+| `input_source.tables` | object | yes | no | none | Each dataset table read, with the SHA-256 of its CSV file as read. | `{"units": "0000000000000000000000000000000000000000000000...` |
+| `scanned_utc` | string | yes | no | utc | When the scan ran, ISO 8601 UTC. | `"2026-10-23T13:40:00Z"` |
+| `schema_version` | string | yes | no | none | Version of this schema, SemVer. | `"1.0.0"` |
+| `treasures` | array | yes | no | treasure | Attack and health treasure values scanned. | `[0, 300]` |
+
 ## Reference case (independent implementation)
 
 File: `schemas/reference_case.schema.json`

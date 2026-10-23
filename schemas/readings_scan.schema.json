@@ -1,0 +1,311 @@
+{
+  "$id": "https://github.com/ASM-21/bc-calc/schemas/readings_scan.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Written by tools/readings_scan.py from one bc-dataset release: how often bc-calc answers and why it refuses. Stored in docs/scans/.",
+  "properties": {
+    "bc_calc_version": {
+      "description": "bc-calc version that ran the scan.",
+      "examples": [
+        "0.1.0"
+      ],
+      "type": "string",
+      "x-unit": null
+    },
+    "counts": {
+      "additionalProperties": false,
+      "description": "Counts from the scan.",
+      "examples": [
+        {}
+      ],
+      "properties": {
+        "burst_answered": {
+          "description": "Forms whose burst damage bc-calc gives at max_level against a hypothetical enemy with the form's target traits.",
+          "examples": [
+            1201
+          ],
+          "minimum": 0,
+          "type": "integer",
+          "x-unit": null
+        },
+        "burst_needs_ability_hits": {
+          "description": "Forms that raise because they have critical and bc-dataset does not publish per-hit ability flags (Q21).",
+          "examples": [
+            111
+          ],
+          "minimum": 0,
+          "type": "integer",
+          "x-unit": null
+        },
+        "burst_readings_disagree": {
+          "description": "Forms whose burst raises ReadingsDisagree.",
+          "examples": [
+            0
+          ],
+          "minimum": 0,
+          "type": "integer",
+          "x-unit": null
+        },
+        "burst_unmodeled_ability": {
+          "description": "Forms that raise because they have an ability bc-calc does not model (docs/LIMITATIONS.md).",
+          "examples": [
+            750
+          ],
+          "minimum": 0,
+          "type": "integer",
+          "x-unit": null
+        },
+        "forms": {
+          "description": "Forms with stats in the release.",
+          "examples": [
+            2062
+          ],
+          "minimum": 0,
+          "type": "integer",
+          "x-unit": null
+        },
+        "forms_with_a_disagreement": {
+          "description": "Forms with at least one such calculation.",
+          "examples": [
+            556
+          ],
+          "minimum": 0,
+          "type": "integer",
+          "x-unit": null
+        },
+        "stat_calculations": {
+          "description": "Health and per-hit attack calculations made: every form, every level from 1 to max_level plus max_plus_level, treasures 0 and 300.",
+          "examples": [
+            896150
+          ],
+          "minimum": 0,
+          "type": "integer",
+          "x-unit": null
+        },
+        "stat_readings_disagree": {
+          "description": "Of those, how many raised ReadingsDisagree (the sourced readings give different whole numbers).",
+          "examples": [
+            7924
+          ],
+          "minimum": 0,
+          "type": "integer",
+          "x-unit": null
+        }
+      },
+      "required": [
+        "forms",
+        "stat_calculations",
+        "stat_readings_disagree",
+        "forms_with_a_disagreement",
+        "burst_answered",
+        "burst_needs_ability_hits",
+        "burst_unmodeled_ability",
+        "burst_readings_disagree"
+      ],
+      "type": "object",
+      "x-unit": null
+    },
+    "input_source": {
+      "additionalProperties": false,
+      "description": "Where the query's inputs were read from (CLAUDE.md A2). Set by the bc-dataset loader; null or absent for inputs typed by hand.",
+      "examples": [
+        null
+      ],
+      "properties": {
+        "builder_version": {
+          "description": "Version of the dataset builder, when known.",
+          "examples": [
+            "0.1.0",
+            null
+          ],
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-unit": null
+        },
+        "dataset": {
+          "description": "Name of the dataset the inputs were read from.",
+          "examples": [
+            "bc-dataset"
+          ],
+          "type": "string",
+          "x-unit": null
+        },
+        "dataset_repo": {
+          "description": "Repository of that dataset.",
+          "examples": [
+            "https://github.com/ASM-21/bc-dataset"
+          ],
+          "type": "string",
+          "x-unit": null
+        },
+        "dataset_schema_version": {
+          "description": "schema_version of the dataset's tables.",
+          "examples": [
+            "1.0.0"
+          ],
+          "type": "string",
+          "x-unit": null
+        },
+        "game_version": {
+          "description": "Game version of the data, as the dataset publishes it.",
+          "examples": [
+            "14.7.0"
+          ],
+          "type": "string",
+          "x-unit": null
+        },
+        "origin": {
+          "description": "File or folder name the tables were read from (no directories, so results stay comparable between machines).",
+          "examples": [
+            "bc-dataset-en-14.7.0.zip",
+            "bc-dataset-sample-en"
+          ],
+          "type": "string",
+          "x-unit": null
+        },
+        "partial": {
+          "description": "True when a table has fewer rows than the dataset's _versions table lists, for example a committed sample.",
+          "examples": [
+            false,
+            true
+          ],
+          "type": "boolean",
+          "x-unit": null
+        },
+        "region": {
+          "description": "Region code of the data.",
+          "enum": [
+            "en",
+            "jp",
+            "kr",
+            "tw"
+          ],
+          "examples": [
+            "en"
+          ],
+          "type": "string",
+          "x-unit": null
+        },
+        "retrieved_utc": {
+          "description": "When the dataset fetched its upstream, ISO 8601 UTC.",
+          "examples": [
+            "2026-10-22T21:43:35Z",
+            null
+          ],
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-unit": "utc"
+        },
+        "source_commit": {
+          "description": "Upstream commit the dataset was built from.",
+          "examples": [
+            "ce139aac2d644ecca895e90fc1151f8f1729ae74"
+          ],
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-unit": null
+        },
+        "source_name": {
+          "description": "The dataset's own upstream source.",
+          "examples": [
+            "BCData (fieryhenry), GitHub copy"
+          ],
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-unit": null
+        },
+        "source_repo": {
+          "description": "Repository of that upstream source.",
+          "examples": [
+            "https://github.com/fieryhenry/BCData"
+          ],
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-unit": null
+        },
+        "tables": {
+          "additionalProperties": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string"
+          },
+          "description": "Each dataset table read, with the SHA-256 of its CSV file as read.",
+          "examples": [
+            {
+              "units": "0000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ],
+          "type": "object",
+          "x-unit": null
+        }
+      },
+      "required": [
+        "dataset",
+        "dataset_repo",
+        "region",
+        "game_version",
+        "dataset_schema_version",
+        "builder_version",
+        "source_name",
+        "source_repo",
+        "source_commit",
+        "retrieved_utc",
+        "origin",
+        "partial",
+        "tables"
+      ],
+      "type": "object",
+      "x-unit": null
+    },
+    "scanned_utc": {
+      "description": "When the scan ran, ISO 8601 UTC.",
+      "examples": [
+        "2026-10-23T13:40:00Z"
+      ],
+      "type": "string",
+      "x-unit": "utc"
+    },
+    "schema_version": {
+      "description": "Version of this schema, SemVer.",
+      "examples": [
+        "1.0.0"
+      ],
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "type": "string",
+      "x-unit": null
+    },
+    "treasures": {
+      "description": "Attack and health treasure values scanned.",
+      "examples": [
+        [
+          0,
+          300
+        ]
+      ],
+      "items": {
+        "type": "integer"
+      },
+      "type": "array",
+      "x-unit": "treasure"
+    }
+  },
+  "required": [
+    "schema_version",
+    "bc_calc_version",
+    "scanned_utc",
+    "treasures",
+    "input_source",
+    "counts"
+  ],
+  "title": "Readings scan summary",
+  "type": "object"
+}

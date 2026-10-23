@@ -1,0 +1,114 @@
+{
+  "bc_calc_version": "0.1.0",
+  "case_id": "X0156",
+  "query": {
+    "cat": {
+      "abilities": [
+        {
+          "chance_pct": 20,
+          "name": "weaken"
+        }
+      ],
+      "attack_animation_frames": null,
+      "attack_interval_frames": null,
+      "form": 2,
+      "growth_pct": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "hits": [
+        {
+          "abilities_apply": null,
+          "attack": 330,
+          "foreswing_frames": 18
+        }
+      ],
+      "hp": 600,
+      "max_level": 20,
+      "max_plus_level": 90,
+      "name": null,
+      "target_traits": [
+        "angel"
+      ],
+      "time_between_attacks_frames": 40,
+      "unit_id": 5
+    },
+    "input_source": {
+      "builder_version": "0.1.0",
+      "column_status": {
+        "units.growth_pct_lv001_010": "cross-checked",
+        "units.growth_pct_lv011_020": "cross-checked",
+        "units.growth_pct_lv021_030": "cross-checked",
+        "units.growth_pct_lv031_040": "cross-checked",
+        "units.growth_pct_lv041_050": "cross-checked",
+        "units.growth_pct_lv051_060": "cross-checked",
+        "units.growth_pct_lv061_070": "cross-checked",
+        "units.growth_pct_lv071_080": "cross-checked",
+        "units.growth_pct_lv081_090": "cross-checked",
+        "units.growth_pct_lv091_100": "cross-checked",
+        "units.growth_pct_lv101_110": "cross-checked",
+        "units.growth_pct_lv111_120": "cross-checked",
+        "units.growth_pct_lv121_130": "cross-checked",
+        "units.growth_pct_lv131_140": "cross-checked",
+        "units.max_level": "cross-checked",
+        "units.max_plus_level": "cross-checked"
+      },
+      "dataset": "bc-dataset",
+      "dataset_repo": "https://github.com/ASM-21/bc-dataset",
+      "dataset_schema_version": "1.0.0",
+      "game_version": "14.7.0",
+      "origin": "bc-dataset-sample-en",
+      "partial": true,
+      "region": "en",
+      "retrieved_utc": "2026-10-22T00:33:32Z",
+      "source_commit": "ce139aac2d644ecca895e90fc1151f8f1729ae74",
+      "source_name": "BCData (fieryhenry), GitHub copy",
+      "source_repo": "https://github.com/fieryhenry/BCData",
+      "tables": {
+        "_columns": "2f531a944cb80240a85272ca9d66ea259150db94f2e8de5434184ba920b972b9",
+        "_versions": "7d1cdfddb7ec3dcdedf7fca0bc2cb90a5a6647252b7868787a09b565d33f5c4a",
+        "enemies": "6dd42f660f7d443d71f68feef9e97d18889040f1f680e093f9faa5019601dc69",
+        "enemy_stats": "04d44ec41e80dc9b5856b1799d982f52ad628870725a5fc5e21de7098a343d6b",
+        "names": "133cfe26f6be6141af34bd5f4686700a64cffd3379c883afa823b4d3d67d7dc2",
+        "unit_form_abilities": "f66759511b586b785aa57cb32854626755d862cdcd6d0a88d6b350f3ea3547be",
+        "unit_form_stats": "a633865e2316d762d6585fc261b7c96e0c1737e9866feda2ca8a15d6676f8fc2",
+        "unit_forms": "3fa2be74d27ce89b36aa1470822a39dbd02079fd93550446ecbd9f25bc8255cb",
+        "units": "cd7ef7a210fdde7d136470a1f3a600fbfd0e7e867dc04a740b2d6b3f295abdd4"
+      }
+    },
+    "levels": {
+      "base": 10,
+      "plus": 0
+    },
+    "quantity": "cat_hp",
+    "schema_version": "1.0.0",
+    "treasures": {
+      "attack": 300,
+      "fruit": {},
+      "health": 300
+    }
+  },
+  "recorded_error": null,
+  "recorded_on": "2026-10-23",
+  "recorded_value": 4200,
+  "regression_only": true,
+  "schema_version": "1.0.0"
+}

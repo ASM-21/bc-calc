@@ -416,7 +416,43 @@ registry = {
     ),
 }
 
-SCHEMAS = [("query", query), ("result", result), ("golden_case", golden),
+count = lambda d, e: p("integer", d, None, [e], minimum=0)  # noqa: E731
+scan_counts = obj(
+    {
+        "forms": count("Forms with stats in the release.", 2062),
+        "stat_calculations": count("Health and per-hit attack calculations made: every form, every level from 1 to max_level plus max_plus_level, treasures 0 and 300.", 896150),
+        "stat_readings_disagree": count("Of those, how many raised ReadingsDisagree (the sourced readings give different whole numbers).", 7924),
+        "forms_with_a_disagreement": count("Forms with at least one such calculation.", 556),
+        "burst_answered": count("Forms whose burst damage bc-calc gives at max_level against a hypothetical enemy with the form's target traits.", 1201),
+        "burst_needs_ability_hits": count("Forms that raise because they have critical and bc-dataset does not publish per-hit ability flags (Q21).", 111),
+        "burst_unmodeled_ability": count("Forms that raise because they have an ability bc-calc does not model (docs/LIMITATIONS.md).", 750),
+        "burst_readings_disagree": count("Forms whose burst raises ReadingsDisagree.", 0),
+    },
+    ["forms", "stat_calculations", "stat_readings_disagree", "forms_with_a_disagreement", "burst_answered", "burst_needs_ability_hits", "burst_unmodeled_ability", "burst_readings_disagree"],
+)
+scan_counts.update({"description": "Counts from the scan.", "examples": [{}], "x-unit": None})
+scan_source = dict(input_source)
+scan_source["properties"] = {k: v for k, v in input_source["properties"].items() if k != "column_status"}
+scan_source["required"] = [k for k in input_source["required"] if k != "column_status"]
+readings_scan = {
+    "$id": BASE + "readings_scan.schema.json",
+    "$schema": DRAFT,
+    "title": "Readings scan summary",
+    "description": "Written by tools/readings_scan.py from one bc-dataset release: how often bc-calc answers and why it refuses. Stored in docs/scans/.",
+    **obj(
+        {
+            "schema_version": SV,
+            "bc_calc_version": p("string", "bc-calc version that ran the scan.", None, ["0.1.0"]),
+            "scanned_utc": p("string", "When the scan ran, ISO 8601 UTC.", "utc", ["2026-10-23T13:40:00Z"]),
+            "treasures": p("array", "Attack and health treasure values scanned.", "treasure", [[0, 300]], items={"type": "integer"}),
+            "input_source": scan_source,
+            "counts": scan_counts,
+        },
+        ["schema_version", "bc_calc_version", "scanned_utc", "treasures", "input_source", "counts"],
+    ),
+}
+
+SCHEMAS = [("query", query), ("readings_scan", readings_scan), ("result", result), ("golden_case", golden),
            ("reference_case", reference), ("regression_case", regression),
            ("vectors", vectors), ("formula_registry", registry)]
 

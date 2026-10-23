@@ -6,7 +6,7 @@
 
 PY ?= uv run --frozen python
 
-.PHONY: help verify lint test schemas schemas-gen schemas-gen-check dictionary dictionary-check claims claims-check \
+.PHONY: help verify lint test schemas schemas-gen schemas-gen-check regression regression-check vectors vectors-check dictionary dictionary-check claims claims-check \
 	examples site-check social-preview social-check ship-check
 
 help:
@@ -16,11 +16,13 @@ help:
 	@echo "make claims          rewrite claim markers from outputs, then list loose numbers"
 	@echo "make examples        run every console example in README.md and docs/"
 	@echo "make schemas-gen     regenerate schemas/*.schema.json from tools/gen_schemas.py"
+	@echo "make regression      re-record tests/regression/ (drift detection only)"
+	@echo "make vectors         re-export tests/vectors/vectors.json"
 	@echo "make dictionary      regenerate docs/DATA_DICTIONARY.md"
 	@echo "make social-preview  regenerate .github/social-preview.png"
 	@echo "make ship-check      final gate before shipping (fails on the untouched template)"
 
-verify: lint test schemas schemas-gen-check dictionary-check claims-check examples site-check social-check
+verify: lint test schemas schemas-gen-check regression-check vectors-check dictionary-check claims-check examples site-check social-check
 	@echo "verify: all checks passed"
 
 lint:
@@ -45,6 +47,20 @@ schemas-gen:
 
 schemas-gen-check:
 	$(PY) tools/gen_schemas.py --check
+
+# bc-calc: regression tier (bc-calc's own earlier outputs; proves nothing about the game).
+regression:
+	$(PY) tools/regression.py --write
+
+regression-check:
+	$(PY) tools/regression.py
+
+# bc-calc: language-neutral test vectors for ports (docs/PORTING.md).
+vectors:
+	$(PY) tools/export_vectors.py --write
+
+vectors-check:
+	$(PY) tools/export_vectors.py
 
 dictionary:
 	$(PY) tools/data_dictionary.py

@@ -23,7 +23,7 @@ Formulas in the registry: <!-- claim:formulas-total -->31<!-- /claim -->.
 |---|---|---|
 | golden (`tests/golden/`) | <!-- claim:cases-golden -->0<!-- /claim --> | A person saw this value in the game. The only tier that can make a formula verified-in-game. |
 | reference (`tests/reference/`) | <!-- claim:cases-reference -->37<!-- /claim --> | Another implementation gives the same value. Agreement between programs, not with the game. |
-| regression (`tests/regression/`) | <!-- claim:cases-regression -->0<!-- /claim --> | bc-calc gave this value before. Nothing more. |
+| regression (`tests/regression/`) | <!-- claim:cases-regression -->200<!-- /claim --> | bc-calc gave this value before. Nothing more. |
 
 <!-- caveat:regression-proves-nothing -->Regression cases are bc-calc's own earlier outputs. They catch accidental changes between versions. They prove nothing about the game, and a formula never gains status from them.
 

@@ -1,0 +1,44 @@
+{
+  "bc_calc_version": "0.1.0",
+  "counts": {
+    "burst_answered": 1201,
+    "burst_needs_ability_hits": 112,
+    "burst_readings_disagree": 0,
+    "burst_unmodeled_ability": 750,
+    "forms": 2063,
+    "forms_with_a_disagreement": 556,
+    "stat_calculations": 895890,
+    "stat_readings_disagree": 7918
+  },
+  "input_source": {
+    "builder_version": "0.1.0",
+    "dataset": "bc-dataset",
+    "dataset_repo": "https://github.com/ASM-21/bc-dataset",
+    "dataset_schema_version": "1.0.0",
+    "game_version": "14.7.0",
+    "origin": "bc-dataset-kr-14.7.0.zip",
+    "partial": false,
+    "region": "kr",
+    "retrieved_utc": "2026-10-22T21:43:35Z",
+    "source_commit": "ce139aac2d644ecca895e90fc1151f8f1729ae74",
+    "source_name": "BCData (fieryhenry), GitHub copy",
+    "source_repo": "https://github.com/fieryhenry/BCData",
+    "tables": {
+      "_columns": "72c231c7b922fea0bfa09330ed823405a6ff96147045626c887530d3dad7b358",
+      "_versions": "3c04c508253434a24200dfd2a54727cc9cd7943d1460950a7c24503bdb087b6a",
+      "enemies": "690647eed85f1969fc9962cca3bbccedeb1da5c6e3655fd7aa5f613980ddddda",
+      "enemy_stats": "a78850946cf874eca16d8170aaaa6ec7bcfdbc7ef0fa9120f094b5fae7ae61b5",
+      "names": "e120bc0dcd515dbaa74159e12f33d5398ad0291ef9ae5e794f0abb7ea521c352",
+      "unit_form_abilities": "cb20ecb1ec4563229525dfebde8d93565d3108c55f9da67650a0896a608fab68",
+      "unit_form_stats": "98a98b808528ae41ea5703a0e39dfca31a53664ec2128d01b711dc1e7d468335",
+      "unit_forms": "917328a9e368665ed574119d568592d8a0162b163f915f1fb88f05adf4e25f41",
+      "units": "7f4d42df9fb47a3aa229541cfe49802f3dc0f5f83cc731417eea4eef8bf38236"
+    }
+  },
+  "scanned_utc": "2026-10-23T13:38:31Z",
+  "schema_version": "1.0.0",
+  "treasures": [
+    0,
+    300
+  ]
+}

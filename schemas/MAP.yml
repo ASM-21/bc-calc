@@ -6,3 +6,4 @@
 "tests/regression/*.json": schemas/regression_case.schema.json
 "tests/vectors/*.json": schemas/vectors.schema.json
 "fixtures/SYNTHETIC_*.json": schemas/query.schema.json
+"docs/scans/*.json": schemas/readings_scan.schema.json

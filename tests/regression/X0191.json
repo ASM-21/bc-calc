@@ -1,0 +1,65 @@
+{
+  "bc_calc_version": "0.1.0",
+  "case_id": "X0191",
+  "query": {
+    "enemy": {
+      "abilities": null,
+      "enemy_id": 10,
+      "hits": [
+        {
+          "attack": 213
+        },
+        {
+          "attack": 12
+        },
+        {
+          "attack": 25
+        }
+      ],
+      "hp": 4000,
+      "name": "Kang Roo",
+      "star": null,
+      "traits": [
+        "traitless"
+      ]
+    },
+    "input_source": {
+      "builder_version": "0.1.0",
+      "column_status": {},
+      "dataset": "bc-dataset",
+      "dataset_repo": "https://github.com/ASM-21/bc-dataset",
+      "dataset_schema_version": "1.0.0",
+      "game_version": "14.7.0",
+      "origin": "bc-dataset-sample-en",
+      "partial": true,
+      "region": "en",
+      "retrieved_utc": "2026-10-22T00:33:32Z",
+      "source_commit": "ce139aac2d644ecca895e90fc1151f8f1729ae74",
+      "source_name": "BCData (fieryhenry), GitHub copy",
+      "source_repo": "https://github.com/fieryhenry/BCData",
+      "tables": {
+        "_columns": "2f531a944cb80240a85272ca9d66ea259150db94f2e8de5434184ba920b972b9",
+        "_versions": "7d1cdfddb7ec3dcdedf7fca0bc2cb90a5a6647252b7868787a09b565d33f5c4a",
+        "enemies": "6dd42f660f7d443d71f68feef9e97d18889040f1f680e093f9faa5019601dc69",
+        "enemy_stats": "04d44ec41e80dc9b5856b1799d982f52ad628870725a5fc5e21de7098a343d6b",
+        "names": "133cfe26f6be6141af34bd5f4686700a64cffd3379c883afa823b4d3d67d7dc2",
+        "unit_form_abilities": "f66759511b586b785aa57cb32854626755d862cdcd6d0a88d6b350f3ea3547be",
+        "unit_form_stats": "a633865e2316d762d6585fc261b7c96e0c1737e9866feda2ca8a15d6676f8fc2",
+        "unit_forms": "3fa2be74d27ce89b36aa1470822a39dbd02079fd93550446ecbd9f25bc8255cb",
+        "units": "cd7ef7a210fdde7d136470a1f3a600fbfd0e7e867dc04a740b2d6b3f295abdd4"
+      }
+    },
+    "magnification": {
+      "attack_pct": 100,
+      "crown_pct": 100,
+      "hp_pct": 100
+    },
+    "quantity": "enemy_hp",
+    "schema_version": "1.0.0"
+  },
+  "recorded_error": "UnsupportedMechanic",
+  "recorded_on": "2026-10-23",
+  "recorded_value": null,
+  "regression_only": true,
+  "schema_version": "1.0.0"
+}
