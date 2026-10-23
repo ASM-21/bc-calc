@@ -2,7 +2,7 @@
 
 What bc-calc does not model, and why. Anything on this page makes bc-calc raise `UnsupportedMechanic` (or its subclass `ReadingsDisagree`) instead of returning a number. A missing number is on purpose: bc-calc never returns a plausible value for something it does not model.
 
-Sources, statuses and open questions are in `src/bc_calc/formulas.json` and docs/OPEN_QUESTIONS.md. This page is written in milestone M2 and completed in M4.
+Sources, statuses and open questions are in `src/bc_calc/formulas.json` and docs/OPEN_QUESTIONS.md. On the command line, a refusal exits with code 4 and says what to do (docs/CLI.md).
 
 ## Not modeled in v1 (UnsupportedMechanic)
 
@@ -13,12 +13,26 @@ Sources, statuses and open questions are in `src/bc_calc/formulas.json` and docs
 | Orbs | Not an input. | Not v1 (spec section 4). |
 | Waves, mini-waves, surges, mini-surges, explosions | Any such ability on the cat raises. | Not v1 (spec section 4). |
 | Barriers, shields and other enemy defenses | Any enemy ability other than knockback, freeze or slow raises. | Not v1 (spec section 4). |
-| Witch, Eva, Baron, Behemoth, Sage and Villain killers | Any such ability raises. | Not v1. The two sources also disagree on Witch and Eva Killer defense (Q6, Q7). |
+| Witch, EVA Angel, Colossus, Behemoth and Sage killers or slayers | Any such ability raises. | Not v1. On Witch and EVA Angel Killer defense the wiki agrees with battlecatsinfo and not with BCU (Q6, Q7); they stay out of v1 (D38). |
 | Savage blow, base destroyer, other abilities | Any ability name bc-calc does not know raises. | Not sourced for v1. |
 | Crown multipliers other than 100% | Enemy stats raise. | The two sources combine crowns and magnification differently (Q5). |
 | Alien and starred-alien enemies | Their magnified stats raise. | Their treasure factor enters the two sources' rounding at different points (Q4, Q5). |
 | Attack interval without an animation length | DPS and attack interval raise unless the caller supplies the animation length or the interval. | No reachable data source has the attack animation length yet (Q3, Andrew's decision 3). |
 | Full battle simulation | Not attempted. | DPS assumes the cat attacks without interruption: no walking, knockback, waves, surges or other battle events. |
+| Plus levels in the level multiplier | Computed (base plus plus level), but only BCU and battlecatsinfo say so. | The wiki pages read did not cover plus levels. |
+| Talent orbs, combos and Cat Base upgrades on stats | Not inputs. | Not v1. |
+
+## Values bc-dataset does not publish (raise until you state them)
+
+| Value | What happens | What to do |
+|---|---|---|
+| Attack animation length | DPS and attack interval raise. | Pass `--interval` (an attack interval from another tool) or `--animation-frames`. Q3. |
+| Per-hit ability flags | Burst and DPS raise for a form with critical. | Pass `--ability-hits`, for example `0`, after checking which hits the form's abilities apply to. Q21. |
+| Enemy abilities | Every damage calculation against a dataset enemy raises. | Check the enemy on the wiki; if it has no ability bc-calc does not model, pass `--plain-enemy`. Q23. |
+| Enemy star value | Enemy health and attack raise for a dataset enemy. | The same `--plain-enemy`, if the enemy is not starred. Q22. |
+| Stage magnification | Not part of bc-dataset's v1. | Give it in a JSON query (`magnification`). |
+
+Anything you state is copied into the result's notes, so a reader can see what the number rests on.
 
 ## Answered only where the sources agree (ReadingsDisagree)
 
@@ -34,3 +48,9 @@ Sources, statuses and open questions are in `src/bc_calc/formulas.json` and docs
 ## Recognised but ignored for damage
 
 Knockback, freeze and slow, on a cat or an enemy, do not enter the damage or attack-interval code bc-calc follows (BCU `EEnemy.getDamage`, `Entity.critCalc`, `DefaultData.getItv`). bc-calc ignores them and adds a note to the result, because they still change how a real battle goes.
+
+The same holds for cat abilities that only protect the cat or give money: the immunities (wave, knockback, freeze, slow, weaken, warp, curse, toxic, surge, explosion, boss wave), wave block, extra money and survive (D33).
+
+## The data itself
+
+bc-calc's real data is bc-dataset's: en, kr and tw 14.7.0 and jp 15.0.0, built from BCData's GitHub copy, about a year behind the live game (Q14). A unit added or changed since then is missing or out of date. bc-calc does not check bc-dataset's values; bc-dataset's own column labels travel with each result.

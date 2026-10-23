@@ -2,7 +2,7 @@
 
 How far each output of bc-calc can be trusted (CLAUDE.md A3). The status of every formula is set in one place, `src/bc_calc/formulas.json`, and every number on this page comes from `make claims` or from `tools/formula_docs.py`.
 
-Short version: no formula has been checked against the game yet. Most agree between two programs, Battle Cats Ultimate and battlecatsinfo. The rest rest on Battle Cats Ultimate alone. Where the sources disagree, bc-calc gives no number.
+Short version: no formula has been checked against the game yet. The level, treasure, critical and Metal formulas agree between Battle Cats Ultimate and the Battle Cats Wiki. Most others agree between two programs, Battle Cats Ultimate and battlecatsinfo. The damage order and attack timing rest on Battle Cats Ultimate alone. Where the sources disagree, bc-calc gives no number.
 
 ## Status counts
 
@@ -11,14 +11,14 @@ Formulas in the registry: <!-- claim:formulas-total -->31<!-- /claim -->.
 | Status | Formulas | What it means |
 |---|---|---|
 | verified-in-game | <!-- claim:formulas-verified-in-game -->0<!-- /claim --> | Matches a value a person saw in the game, stored in tests/golden/. |
-| cross-checked | <!-- claim:formulas-cross-checked -->7<!-- /claim --> | Two independent sources agree. |
+| cross-checked | <!-- claim:formulas-cross-checked -->7<!-- /claim --> | Two independent sources agree: Battle Cats Ultimate and a wiki page revision. |
 | cross-checked* | <!-- claim:formulas-cross-checked-star -->14<!-- /claim --> | Battle Cats Ultimate and battlecatsinfo agree, but their independence is not proven. |
 | single-source | <!-- claim:formulas-single-source -->10<!-- /claim --> | Only one source supports it so far (Battle Cats Ultimate, or the caller's own number). |
 | unverified | <!-- claim:formulas-unverified -->0<!-- /claim --> | Plausible, no source. These would ship disabled; there are none. |
 
 <!-- caveat:cross-checked-asterisk -->`cross-checked*` means two implementations agree, Battle Cats Ultimate and battlecatsinfo, but nobody has shown that battlecatsinfo worked its formulas out independently of Battle Cats Ultimate (docs/OPEN_QUESTIONS.md Q2). If it did not, those formulas are really single-source. A Miraheze wiki read or an in-game golden case would settle each one.
 
-A result's status is the weakest status of the formulas its steps used. So health and attack are `cross-checked*`, while hit damage, burst damage and DPS are `single-source`: the order of the damage multipliers and the truncation after each one come from Battle Cats Ultimate only, and the attack interval uses its backswing rule.
+A result's status is the weakest status of the formulas its steps used. So health and attack show `cross-checked*`: their formulas are confirmed by the wiki, but the rule for a value ending in exactly .5 is not stated there. Hit damage, burst damage and DPS are `single-source`: the order of the damage multipliers and the truncation after each one come from Battle Cats Ultimate only, and the attack interval uses its backswing rule.
 
 Basis of each output:
 

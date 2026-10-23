@@ -39,13 +39,15 @@ def check_levels(cat: CatForm, levels: Levels) -> None:
         raise InputError(
             f"base level {levels.base} is above the maximum of {cat.max_level} for "
             f"{cat.label}; the maximum comes from the unit's max_level (bc-dataset "
-            "units.max_level, unitbuy.csv) as supplied."
+            f"units.max_level, unitbuy.csv) as supplied. What to do: use a base level from 1 to "
+            f"{cat.max_level}; plus levels go in the plus level."
         )
     if cat.max_plus_level is not None and levels.plus > cat.max_plus_level:
         raise InputError(
             f"plus level {levels.plus} is above the maximum of {cat.max_plus_level} for "
             f"{cat.label}; the maximum comes from the unit's max_plus_level (bc-dataset "
-            "units.max_plus_level, unitbuy.csv) as supplied."
+            "units.max_plus_level, unitbuy.csv) as supplied. What to do: use a plus level "
+            f"from 0 to {cat.max_plus_level}."
         )
     if levels.total > MAX_LEVEL_COVERED:
         raise InputError(
