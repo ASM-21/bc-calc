@@ -1,0 +1,23 @@
+{
+  "copied_from": "docs/inputs/bc-dataset/samples/en/ (orchestrator snapshot, PROVENANCE.json there)",
+  "copied_utc": "2026-10-23T03:17:25Z",
+  "files_sha256": {
+    "_columns.csv": "2f531a944cb80240a85272ca9d66ea259150db94f2e8de5434184ba920b972b9",
+    "_versions.csv": "7d1cdfddb7ec3dcdedf7fca0bc2cb90a5a6647252b7868787a09b565d33f5c4a",
+    "enemies.csv": "6dd42f660f7d443d71f68feef9e97d18889040f1f680e093f9faa5019601dc69",
+    "enemy_stats.csv": "04d44ec41e80dc9b5856b1799d982f52ad628870725a5fc5e21de7098a343d6b",
+    "names.csv": "133cfe26f6be6141af34bd5f4686700a64cffd3379c883afa823b4d3d67d7dc2",
+    "unit_form_abilities.csv": "f66759511b586b785aa57cb32854626755d862cdcd6d0a88d6b350f3ea3547be",
+    "unit_form_stats.csv": "a633865e2316d762d6585fc261b7c96e0c1737e9866feda2ca8a15d6676f8fc2",
+    "unit_forms.csv": "3fa2be74d27ce89b36aa1470822a39dbd02079fd93550446ecbd9f25bc8255cb",
+    "units.csv": "cd7ef7a210fdde7d136470a1f3a600fbfd0e7e867dc04a740b2d6b3f295abdd4"
+  },
+  "licence": "bc-dataset is Apache-2.0. The game data inside is the property of PONOS.",
+  "notice": "Unofficial fan project. Not affiliated with or endorsed by PONOS Corp. The Battle Cats, its names and its game data are the property of PONOS.",
+  "source_commit": "17e53266ed28a26d561f740e82436f2a8b1d763b",
+  "source_path": "samples/en/",
+  "source_published": false,
+  "source_repo": "https://github.com/ASM-21/bc-dataset",
+  "source_tag": null,
+  "what": "A vendored copy of bc-dataset's committed samples for region en: the first 20 rows of each table of the en 14.7.0 build. Real bc-dataset output, used by bc-calc's tests and README examples. Not a full table: bc-calc labels results from it partial."
+}

@@ -33,6 +33,17 @@ MODELED_CAT_ABILITIES = frozenset({
     "strong_against", "massive_damage", "insane_damage", "resistant", "insanely_tough", "critical",
 })
 IGNORED_FOR_DAMAGE = frozenset({"knockback", "freeze", "slow"})
+# Cat abilities that only protect the cat from enemy effects, or give money, or
+# let it survive a lethal hit. None appears in the hit-damage, critical or
+# attack-interval code bc-calc follows (BCU EEnemy.getDamage lines 86-157,
+# EUnit.getDamage lines 298-365, Entity.critCalc lines 2495-2517,
+# DefaultData.getItv at 8920447e), so they are ignored for damage with a note
+# (docs/DECISIONS.md D33). Names are bc-dataset's ability keys.
+IGNORED_CAT_ONLY = frozenset({
+    "wave_immune", "knockback_immune", "freeze_immune", "slow_immune", "weaken_immune",
+    "warp_immune", "curse_immune", "toxic_immune", "surge_immune", "explosion_immune",
+    "boss_wave_immune", "wave_block", "extra_money", "survive",
+})
 CHANCE_ABILITIES = frozenset({"critical"})
 
 MAX_TREASURE = 300  # BCU util/Data.java line 1183 default; single-source (Q11)

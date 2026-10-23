@@ -1,0 +1,257 @@
+"""The bc-dataset loader.
+
+Real data: fixtures/bc-dataset-sample-en/, a vendored copy of bc-dataset's committed
+samples (PROVENANCE.json there). The values asserted below are what that file holds;
+they test the loader's mapping, not the game.
+
+Tests marked dev_zip read a full bc-dataset release zip named by the environment
+variable BC_DATASET_RELEASE_ZIP and are skipped without it (docs/DECISIONS.md D32).
+"""
+
+from __future__ import annotations
+
+import csv
+import hashlib
+import io
+import json
+import os
+import shutil
+import zipfile
+from pathlib import Path
+
+import pytest
+
+from bc_calc.dataset import CAT_COLUMNS, ENEMY_COLUMNS, Dataset, DatasetError
+from bc_calc.errors import InputError, UnsupportedMechanic
+from bc_calc.model import CatForm, Enemy
+from bc_calc.query import QUERY_SCHEMA_VERSION, evaluate
+from tests.corpus import ROOT, validator
+
+SAMPLE = ROOT / "fixtures" / "bc-dataset-sample-en"
+
+
+def test_fixture_matches_its_provenance():
+    prov = json.loads((SAMPLE / "PROVENANCE.json").read_text(encoding="utf-8"))
+    files = {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+             for p in sorted(SAMPLE.glob("*.csv"))}
+    assert files == prov["files_sha256"]
+
+
+def test_open_sample_folder():
+    ds = Dataset.open(SAMPLE)
+    assert (ds.region, ds.game_version, ds.schema_version) == ("en", "14.7.0", "1.0.0")
+    assert ds.partial is True  # 20 rows, while _versions lists the full tables
+    assert ds.origin == "bc-dataset-sample-en"
+
+
+def test_cat_block_maps_columns():
+    cat = Dataset.open(SAMPLE).cat(0, 0)
+    assert cat["hp"] == 100
+    assert cat["hits"] == [{"attack": 8, "foreswing_frames": 8, "abilities_apply": None}]
+    assert cat["time_between_attacks_frames"] == 30
+    assert cat["growth_pct"][:7] == [20, 20, 20, 20, 20, 20, 10]
+    assert len(cat["growth_pct"]) == 20
+    assert (cat["max_level"], cat["max_plus_level"]) == (20, 90)
+    assert cat["attack_animation_frames"] is None  # not published (Q3)
+    CatForm.from_dict(cat)  # valid for the model
+
+
+def test_target_traits_and_abilities():
+    cat = Dataset.open(SAMPLE).cat(2, 0)
+    assert cat["target_traits"] == ["red"]
+    assert cat["abilities"] == [{"name": "strong_against", "chance_pct": None}]
+
+
+def test_enemy_block_leaves_unknowns_null():
+    enemy = Dataset.open(SAMPLE).enemy(0)
+    assert enemy["hp"] == 90 and enemy["hits"] == [{"attack": 8}]
+    assert enemy["traits"] == ["traitless"]
+    assert enemy["star"] is None and enemy["abilities"] is None  # Q22, Q23
+    assert Enemy.from_dict(enemy).abilities is None
+
+
+def test_missing_ids_are_input_errors():
+    ds = Dataset.open(SAMPLE)
+    with pytest.raises(InputError, match="partial sample"):
+        ds.cat(19, 0)  # unit 19 is in units but its stats rows are not in the sample
+    with pytest.raises(InputError, match="enemy_id 999"):
+        ds.enemy(999)
+
+
+def test_input_source_is_valid_and_labels_columns():
+    ds = Dataset.open(SAMPLE)
+    source = ds.input_source(CAT_COLUMNS + ENEMY_COLUMNS)
+    query = {"schema_version": QUERY_SCHEMA_VERSION, "quantity": "cat_hp",
+             "cat": ds.cat(0, 0), "levels": {"base": 10, "plus": 0},
+             "treasures": {"attack": 300, "health": 300}, "input_source": source}
+    errors = list(validator("query.schema.json").iter_errors(query))
+    assert not errors, errors[0].message
+    assert source["source_commit"] == "ce139aac2d644ecca895e90fc1151f8f1729ae74"
+    assert source["column_status"]["units.max_level"] == "cross-checked"
+    result = evaluate(query)
+    assert result.value == 700
+    assert result.input_source["partial"] is True
+    assert validator("result.schema.json").is_valid(result.to_dict())
+
+
+def test_dataset_cat_with_unknown_enemy_raises_until_stated():
+    ds = Dataset.open(SAMPLE)
+    query = {"schema_version": QUERY_SCHEMA_VERSION, "quantity": "hit_damage",
+             "cat": ds.cat(0, 0), "levels": {"base": 10, "plus": 0},
+             "treasures": {"attack": 300, "health": 300}, "enemy": ds.enemy(0)}
+    with pytest.raises(UnsupportedMechanic, match="Q23"):
+        evaluate(query)
+    query["enemy"].update(star=0, abilities=[])
+    query["assumptions"] = ["enemy 0 has no star and no unmodeled ability."]
+    result = evaluate(query)
+    assert result.value == 55
+    assert any(n.startswith("Stated by the caller") for n in result.notes)
+
+
+# Fail-closed checks on damaged or unexpected input ---------------------------------------
+
+
+def _copy(tmp_path: Path) -> Path:
+    dest = tmp_path / "ds"
+    shutil.copytree(SAMPLE, dest)
+    return dest
+
+
+def _rewrite(path: Path, fn) -> None:
+    with open(path, newline="", encoding="utf-8") as f:
+        rows = list(csv.reader(f))
+    rows = fn(rows)
+    out = io.StringIO()
+    csv.writer(out, lineterminator="\n").writerows(rows)
+    path.write_text(out.getvalue(), encoding="utf-8")
+
+
+def test_missing_table_fails(tmp_path):
+    ds = _copy(tmp_path)
+    (ds / "units.csv").unlink()
+    with pytest.raises(DatasetError, match="table units is missing"):
+        Dataset.open(ds)
+
+
+def test_missing_column_fails(tmp_path):
+    ds = _copy(tmp_path)
+    def drop_max_level(rows):
+        i = rows[0].index("max_level")
+        return [r[:i] + r[i + 1:] for r in rows]
+
+    _rewrite(ds / "units.csv", drop_max_level)
+    with pytest.raises(DatasetError, match="lacks column"):
+        Dataset.open(ds)
+
+
+def test_unsupported_schema_version_fails(tmp_path):
+    ds = _copy(tmp_path)
+    _rewrite(ds / "_versions.csv",
+             lambda rows: [rows[0]] + [r[:-1] + ["2.0.0"] for r in rows[1:]])
+    with pytest.raises(DatasetError, match="schema_version"):
+        Dataset.open(ds)
+
+
+def test_full_table_with_wrong_hash_fails(tmp_path):
+    ds = _copy(tmp_path)
+
+    def set_rows(rows):
+        head = rows[0]
+        i_table, i_rows = head.index("table"), head.index("rows")
+        for r in rows[1:]:
+            if r[i_table] == "units":
+                r[i_rows] = "20"  # claim the 20-row sample is the full table
+        return rows
+
+    _rewrite(ds / "_versions.csv", set_rows)
+    with pytest.raises(DatasetError, match="does not match its _versions hash"):
+        Dataset.open(ds)
+
+
+def test_more_rows_than_listed_fails(tmp_path):
+    ds = _copy(tmp_path)
+
+    def set_rows(rows):
+        head = rows[0]
+        for r in rows[1:]:
+            if r[head.index("table")] == "units":
+                r[head.index("rows")] = "3"
+        return rows
+
+    _rewrite(ds / "_versions.csv", set_rows)
+    with pytest.raises(DatasetError, match="has 20 rows but _versions lists 3"):
+        Dataset.open(ds)
+
+
+def test_mixed_region_fails(tmp_path):
+    ds = _copy(tmp_path)
+    _rewrite(ds / "units.csv", lambda rows: rows[:2] + [["jp"] + rows[2][1:]] + rows[3:])
+    with pytest.raises(DatasetError, match="mixes regions"):
+        Dataset.open(ds)
+
+
+def test_bad_number_fails(tmp_path):
+    ds = _copy(tmp_path)
+    _rewrite(ds / "unit_form_stats.csv",
+             lambda rows: [rows[0], ["en", "14.7.0", "0", "0", "lots"] + rows[1][5:]] + rows[2:])
+    with pytest.raises(DatasetError, match="not a whole number"):
+        Dataset.open(ds).cat(0, 0)
+
+
+def test_not_a_zip_and_missing_path(tmp_path):
+    bad = tmp_path / "bc-dataset-en.zip"
+    bad.write_text("not a zip", encoding="utf-8")
+    with pytest.raises(DatasetError, match="not a zip"):
+        Dataset.open(bad)
+    with pytest.raises(DatasetError, match="does not exist"):
+        Dataset.open(tmp_path / "nothing-here")
+
+
+def test_release_zip_layout(tmp_path):
+    zpath = tmp_path / "bc-dataset-en-14.7.0.zip"
+    with zipfile.ZipFile(zpath, "w") as zf:
+        for p in sorted(SAMPLE.glob("*.csv")):
+            zf.write(p, f"csv/{p.name}")
+        zf.writestr("PROVENANCE.json", json.dumps({"dataset_repo": "https://example.invalid"}))
+    ds = Dataset.open(zpath)
+    assert ds.origin == "bc-dataset-en-14.7.0.zip"
+    assert ds.input_source()["dataset_repo"] == "https://example.invalid"
+    assert ds.cat(0, 0)["hp"] == 100
+
+
+def test_hit_count_rule(tmp_path):
+    """A hit counts when its damage is not 0 (BCU DefaultData.getAtkCount)."""
+    ds = _copy(tmp_path)
+
+    def three_hits(rows):
+        head = rows[0]
+        r = rows[1]
+        r[head.index("attack_2_damage")] = "5"
+        r[head.index("attack_2_foreswing_frames")] = "10"
+        r[head.index("attack_3_damage")] = "6"
+        r[head.index("attack_3_foreswing_frames")] = "12"
+        return rows
+
+    _rewrite(ds / "unit_form_stats.csv", three_hits)
+    hits = Dataset.open(ds).cat(0, 0)["hits"]
+    assert [(h["attack"], h["foreswing_frames"]) for h in hits] == [(8, 8), (5, 10), (6, 12)]
+
+
+# Full release zip (dev only) ---------------------------------------------------------------
+
+
+def _release_zip() -> Path:
+    value = os.environ.get("BC_DATASET_RELEASE_ZIP")
+    if not value or not Path(value).is_file():
+        pytest.skip("set BC_DATASET_RELEASE_ZIP to a bc-dataset release zip to run this")
+    return Path(value)
+
+
+@pytest.mark.dev_zip
+def test_full_release_loads_every_form_and_enemy():
+    ds = Dataset.open(_release_zip())
+    assert ds.partial is False  # every table matched its _versions hash
+    for unit_id, form in ds.forms():
+        CatForm.from_dict(ds.cat(unit_id, form))
+    for enemy_id in ds.enemy_ids():
+        Enemy.from_dict(ds.enemy(enemy_id))

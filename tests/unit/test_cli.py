@@ -1,0 +1,144 @@
+"""The bc-calc command line: output, JSON, exit codes and error messages.
+
+Uses the vendored real sample (fixtures/bc-dataset-sample-en/) and SYNTHETIC queries.
+"""
+
+from __future__ import annotations
+
+import json
+
+import pytest
+
+from bc_calc import registry
+from bc_calc.cli import EXIT_DATASET, EXIT_INPUT, EXIT_OK, EXIT_UNSUPPORTED, main
+from tests.corpus import ROOT, validator
+
+SAMPLE = str(ROOT / "fixtures" / "bc-dataset-sample-en")
+CAT0 = ["--dataset", SAMPLE, "--unit", "0", "--form", "0", "--level", "10"]
+
+
+def run(capsys, *argv: str) -> tuple[int, str, str]:
+    code = main(list(argv))
+    out, err = capsys.readouterr()
+    return code, out, err
+
+
+def test_stats_table(capsys):
+    code, out, _ = run(capsys, "stats", *CAT0)
+    assert code == EXIT_OK
+    assert "health           700  hp" in out
+    assert "attack, hit 0     55  damage" in out
+    assert "cross-checked*" in out
+    assert "partial tables (a sample)" in out
+
+
+def test_stats_json_is_a_valid_result_list(capsys):
+    code, out, _ = run(capsys, "stats", *CAT0, "--json")
+    assert code == EXIT_OK
+    results = json.loads(out)
+    check = validator("result.schema.json")
+    for result in results:
+        assert check.is_valid(result)
+    assert [r["value"] for r in results] == [700, 55]
+    assert results[0]["input_source"]["region"] == "en"
+
+
+def test_print_query_is_a_valid_query(capsys):
+    code, out, _ = run(capsys, "dps", *CAT0, "--enemy", "0", "--plain-enemy",
+                       "--animation-frames", "18", "--print-query")
+    assert code == EXIT_OK
+    query = json.loads(out)
+    errors = list(validator("query.schema.json").iter_errors(query))
+    assert not errors, errors[0].message
+    assert query["enemy"]["star"] == 0 and query["enemy"]["abilities"] == []
+    assert query["assumptions"]
+
+
+def test_explain_shows_steps(capsys):
+    code, out, _ = run(capsys, "stats", *CAT0, "--explain")
+    assert code == EXIT_OK
+    assert "[level_multiplier]" in out and "[rule_truncate]" in out
+
+
+def test_dps_needs_a_stated_enemy(capsys):
+    code, _, err = run(capsys, "dps", *CAT0, "--enemy", "0", "--animation-frames", "18")
+    assert code == EXIT_UNSUPPORTED
+    assert "--plain-enemy" in err and "Traceback" not in err
+    code, out, _ = run(capsys, "dps", *CAT0, "--enemy", "0", "--plain-enemy",
+                       "--animation-frames", "18")
+    assert code == EXIT_OK
+    assert "Stated by the caller" in out
+
+
+def test_dps_needs_timing(capsys):
+    code, _, err = run(capsys, "dps", *CAT0, "--enemy-traits", "red")
+    assert code == EXIT_UNSUPPORTED
+    assert "animation" in err
+
+
+def test_burst_with_trait_enemy(capsys):
+    code, out, _ = run(capsys, "burst", "--dataset", SAMPLE, "--unit", "2", "--form", "0",
+                       "--level", "20", "--enemy-traits", "red", "--json")
+    assert code == EXIT_OK
+    result = json.loads(out)
+    assert any(s["formula_id"] == "strong_attack" for s in result["steps"])
+
+
+@pytest.mark.parametrize(
+    ("argv", "code", "text"),
+    [
+        (["stats", "--dataset", SAMPLE, "--unit", "0", "--form", "0", "--level", "21"],
+         EXIT_INPUT, "above the maximum of 20"),
+        (["stats", "--dataset", SAMPLE, "--unit", "0", "--form", "0"], EXIT_INPUT, "--level"),
+        (["stats", "--dataset", "no/such/path", "--unit", "0", "--form", "0", "--level", "1"],
+         EXIT_DATASET, "does not exist"),
+        (["stats", "--unit", "0"], EXIT_INPUT, "--dataset"),
+        (["stats", *CAT0, "--fruit", "red"], EXIT_INPUT, "TRAIT=N"),
+        (["stats", *CAT0, "--ability-hits", "3"], EXIT_INPUT, "hit(s) [3]"),
+        (["burst", *CAT0, "--enemy-traits", "villain"], EXIT_INPUT, "unknown trait"),
+        (["burst", *CAT0, "--plain-enemy"], EXIT_INPUT, "--plain-enemy goes with"),
+        (["dps", *CAT0, "--enemy-traits", "red", "--interval", "30",
+          "--animation-frames", "18"], EXIT_INPUT, "not both"),
+        (["explain", "--query", "no-such-file.json"], EXIT_INPUT, "cannot read"),
+    ],
+)
+def test_errors_are_plain(capsys, argv, code, text):
+    got, _, err = run(capsys, *argv)
+    assert got == code
+    assert text in err
+    assert err.startswith("bc-calc: ") and "Traceback" not in err
+
+
+def test_explain_reads_a_query_file(capsys):
+    code, out, _ = run(capsys, "explain", "--query",
+                       str(ROOT / "fixtures" / "SYNTHETIC_cat_hp_query.json"))
+    assert code == EXIT_OK
+    assert out.startswith("cat_hp: 700 hp")
+
+
+def test_query_option_on_stats(capsys, tmp_path):
+    path = tmp_path / "q.json"
+    path.write_text((ROOT / "fixtures" / "SYNTHETIC_cat_hp_query.json").read_text())
+    code, out, _ = run(capsys, "stats", "--query", str(path))
+    assert code == EXIT_OK and "700" in out
+
+
+def test_formulas_lists_every_formula(capsys):
+    code, out, _ = run(capsys, "formulas", "--json")
+    assert code == EXIT_OK
+    assert [f["id"] for f in json.loads(out)] == list(registry.formulas())
+
+
+def test_no_command_prints_help(capsys):
+    code, out, _ = run(capsys)
+    assert code == EXIT_INPUT and "usage: bc-calc" in out
+
+
+@pytest.mark.parametrize("command", ["stats", "dps", "burst", "explain", "formulas"])
+def test_help_has_two_examples(capsys, command):
+    with pytest.raises(SystemExit) as info:
+        main([command, "--help"])
+    out = capsys.readouterr().out
+    assert info.value.code == 0
+    examples = out.split("examples:", 1)[1]
+    assert sum(1 for line in examples.splitlines() if line.startswith("  bc-calc ")) >= 2

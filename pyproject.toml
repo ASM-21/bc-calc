@@ -9,6 +9,9 @@ authors = [{ name = "Andrew Morrissey" }]
 # The library has no runtime dependencies on purpose (CLAUDE.md section 2).
 dependencies = []
 
+[project.scripts]
+bc-calc = "bc_calc.cli:main"
+
 [build-system]
 requires = ["hatchling>=1.25"]
 build-backend = "hatchling.build"
@@ -57,3 +60,6 @@ ignore = [
 testpaths = ["tests"]
 pythonpath = [".", "src"]
 addopts = "-q --strict-markers"
+markers = [
+    "dev_zip: needs a bc-dataset release zip named by BC_DATASET_RELEASE_ZIP; skipped without it",
+]

@@ -20,7 +20,14 @@ from bc_calc.enemy import enemy_attack
 from bc_calc.errors import InputError, UnsupportedMechanic
 from bc_calc.frames import FRAMES_PER_SECOND
 from bc_calc.labels import Basis
-from bc_calc.model import IGNORED_FOR_DAMAGE, MODELED_CAT_ABILITIES, CatForm, Enemy, Matchup
+from bc_calc.model import (
+    IGNORED_CAT_ONLY,
+    IGNORED_FOR_DAMAGE,
+    MODELED_CAT_ABILITIES,
+    CatForm,
+    Enemy,
+    Matchup,
+)
 from bc_calc.result import Expected, Result, Step
 from bc_calc.rounding import agree, f32_mul, readings_note, truncate
 from bc_calc.stats import cat_attack
@@ -43,11 +50,11 @@ def check_cat_abilities(cat: CatForm) -> list[str]:
     for ability in cat.abilities:
         if ability.name in MODELED_CAT_ABILITIES:
             continue
-        if ability.name in IGNORED_FOR_DAMAGE:
+        if ability.name in IGNORED_FOR_DAMAGE or ability.name in IGNORED_CAT_ONLY:
             notes.append(
                 f"{ability.name} is ignored: it does not enter the damage or attack-interval code "
-                "bc-calc follows (BCU EEnemy.getDamage, Entity.critCalc, DefaultData.getItv). "
-                "It still changes how a real battle goes."
+                "bc-calc follows (BCU EEnemy.getDamage, EUnit.getDamage, Entity.critCalc, "
+                "DefaultData.getItv). It still changes how a real battle goes."
             )
             continue
         raise UnsupportedMechanic(
