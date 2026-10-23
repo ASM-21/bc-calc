@@ -6,7 +6,7 @@
 
 PY ?= uv run --frozen python
 
-.PHONY: help verify lint test schemas schemas-gen schemas-gen-check regression regression-check vectors vectors-check dictionary dictionary-check claims claims-check \
+.PHONY: help verify lint test schemas schemas-gen schemas-gen-check regression regression-check vectors vectors-check formula-docs formula-docs-check dictionary dictionary-check claims claims-check \
 	examples site-check social-preview social-check ship-check
 
 help:
@@ -18,11 +18,12 @@ help:
 	@echo "make schemas-gen     regenerate schemas/*.schema.json from tools/gen_schemas.py"
 	@echo "make regression      re-record tests/regression/ (drift detection only)"
 	@echo "make vectors         re-export tests/vectors/vectors.json"
+	@echo "make formula-docs    regenerate the formula pages"
 	@echo "make dictionary      regenerate docs/DATA_DICTIONARY.md"
 	@echo "make social-preview  regenerate .github/social-preview.png"
 	@echo "make ship-check      final gate before shipping (fails on the untouched template)"
 
-verify: lint test schemas schemas-gen-check regression-check vectors-check dictionary-check claims-check examples site-check social-check
+verify: lint test schemas schemas-gen-check regression-check vectors-check formula-docs-check dictionary-check claims-check examples site-check social-check
 	@echo "verify: all checks passed"
 
 lint:
@@ -61,6 +62,13 @@ vectors:
 
 vectors-check:
 	$(PY) tools/export_vectors.py
+
+# bc-calc: docs/FORMULAS.md, docs/formulas/*.md and the table in docs/ACCURACY.md.
+formula-docs:
+	$(PY) tools/formula_docs.py --write
+
+formula-docs-check:
+	$(PY) tools/formula_docs.py
 
 dictionary:
 	$(PY) tools/data_dictionary.py

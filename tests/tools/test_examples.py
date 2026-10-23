@@ -110,3 +110,13 @@ def test_modifying_a_tracked_file_fails(tmp_path, capsys):
     subprocess.run([*git, "commit", "-q", "--no-gpg-sign", "-m", "x"], cwd=tmp_path, check=True)
     assert run(tmp_path) == 1
     assert "modified tracked files" in capsys.readouterr().err
+
+
+def test_backslash_continues_a_command(tmp_path):
+    write_doc(tmp_path, "$ printf '%s %s\\n' \\\n> one \\\n> two\none two\n")
+    assert run(tmp_path) == 0
+
+
+def test_backslash_without_continuation_is_malformed(tmp_path):
+    write_doc(tmp_path, "$ echo a \\\nb\n")
+    assert run(tmp_path) == 2

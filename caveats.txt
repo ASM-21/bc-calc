@@ -3,3 +3,5 @@
 # paragraph cannot be deleted by accident.
 regression-proves-nothing
 cross-checked-asterisk
+no-golden-cases
+dps-is-uninterrupted

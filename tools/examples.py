@@ -8,7 +8,8 @@ A console example is a fenced block whose info string starts with
     ok: 1 file(s) already canonical
     ```
 
-Lines starting with "$ " are commands. They run through the shell from the
+Lines starting with "$ " are commands. A command ending in a backslash
+continues on the next line, which starts with "> " (bc-calc addition). They run through the shell from the
 repo root, one at a time, with a timeout. The lines after a command, up to the
 next command, are its expected output (stdout and stderr together). Trailing
 spaces and trailing blank lines are ignored. A line that is exactly "..."
@@ -124,9 +125,21 @@ def parse_examples(path: Path, text: str) -> list[Example]:
                     "(allowed: exit=N, timeout=SECONDS)"
                 ) from exc
         steps: list[Step] = []
+        continued = False
         for number, line in body:
+            if continued and line.startswith("> "):
+                # A command line ending in a backslash continues on lines starting "> ".
+                steps[-1].command = steps[-1].command[:-1].rstrip() + " " + line[2:].strip()
+                continued = steps[-1].command.endswith("\\")
+                continue
+            if continued:
+                raise MalformedExample(
+                    f"{path}:{number}: a command ending in a backslash must continue on a "
+                    "line starting with '> '"
+                )
             if line.startswith("$ "):
                 steps.append(Step(line[2:].strip(), number))
+                continued = steps[-1].command.endswith("\\")
             elif steps:
                 steps[-1].expected.append(line)
             elif line.strip():
