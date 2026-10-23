@@ -5,7 +5,8 @@ Status: STAGE 2 IN PROGRESS
 - Stage: 2 (build). Andrew's decisions on the Stage 1 report arrived 2026-10-21 (docs/DECISIONS.md D10). Verdict: GO WITH CHANGES.
 - 2026-10-22: M1 and M2 done. 2026-10-23: Andrew said to finish Stage 2 (M3 and M4).
 - 2026-10-23: top-up recon after the bc-dataset inputs done (commit 65faa14): verdict still GO WITH CHANGES (docs/RECON.md section 8, DECISIONS D27 to D35, I1 to I14).
-- M3 in progress: contract uses bc-dataset names (ba1a3f2); loader, CLI and tests (21bbe87). Still to do in M3: regression tier tooling, tests/vectors export, readings scan on the dev zips with claims.
+- M3 done (commits ba1a3f2, 21bbe87, b54129a): contract uses bc-dataset names; bc-dataset loader (zip, folder, sample) with hash checks; CLI stats, dps, burst, explain, formulas; vendored real sample fixtures/bc-dataset-sample-en/; regression tier (200 cases); tests/vectors/vectors.json; readings scans of all four dev releases in docs/scans/. make verify passes.
+- Next: M4 docs and handoff.
 
 ## Done
 
