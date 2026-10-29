@@ -1,0 +1,4 @@
+unit_id,form,base_level,plus_level,attack_treasure,health_treasure,stat,bcu_value,bcu_version,observer,read_on
+0,0,10,0,300,300,hp,700,SYNTHETIC,SYNTHETIC test row,2026-10-23
+0,0,10,0,300,300,attack_hit_0,54,SYNTHETIC,SYNTHETIC test row (deliberately different),2026-10-23
+0,0,21,0,300,300,hp,1,SYNTHETIC,SYNTHETIC test row (level above the maximum),2026-10-23
