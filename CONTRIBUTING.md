@@ -31,6 +31,8 @@ pull request should leave it passing.
 - Fix a typo or an unclear sentence in the README or docs/.
 - Add a FAQ entry, in the words players actually use, to the README.
 - Add a test for a case that is not covered yet.
+- Submit a golden case for one row of tests/golden/CANDIDATES.md
+  (docs/CONTRIBUTING_GOLDEN.md).
 
 ## How a wrong-value report becomes a fix
 
@@ -43,9 +45,8 @@ pull request should leave it passing.
    - a golden case in `tests/golden/` when it is something the player saw in
      the game (status `verified-in-game`), with the game version, region,
      date and a link to the issue; or
-   - a registry correction (the tool's own registry file, named in its README)
-     when it fixes how the tool reads or names upstream data, with the source
-     and a link to the issue.
+   - a registry correction in `src/bc_calc/formulas.json` when it fixes a
+     formula or its sources, with the source and a link to the issue.
 4. The golden case or correction lands first, so the test fails. Then the fix
    lands and the test passes. Both go in the same pull request.
 5. docs/ACCURACY.md and the CHANGELOG are updated, and the issue is closed

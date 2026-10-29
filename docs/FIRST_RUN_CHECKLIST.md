@@ -1,7 +1,6 @@
-<!-- skeleton -->
 # First run checklist
 
-What a human checks after the first real run in GitHub Actions (CLAUDE.md A10). The first part comes from the template and applies to every repo. Add this repo's own checks in the second part, then remove the skeleton marker.
+What a human checks after the first real run in GitHub Actions (CLAUDE.md A10). The first part comes from the template and applies to every repo; the second is bc-calc's own.
 
 ## From the template
 
@@ -16,4 +15,9 @@ What a human checks after the first real run in GitHub Actions (CLAUDE.md A10). 
 
 ## This repo
 
-Checks specific to this repo's pipelines and outputs: what the first real output should contain, which counts to compare against the source, and what to do if the first run fails.
+bc-calc has no scheduled pipeline and fetches nothing in CI: its only workflow input is the committed sample in `fixtures/bc-dataset-sample-en/`. A failed run changes nothing.
+
+9. CI on the first push: `make verify` and `make ship-check` both pass. The test run reports a few skipped tests: the ones marked `dev_zip` need a bc-dataset release zip and are skipped in CI by design, plus the template's two tests that only run in bc-template.
+10. Install from the tag: after Andrew tags v0.1.0, run `pip install git+https://github.com/ASM-21/bc-calc@v0.1.0` in a fresh virtual environment, then `bc-calc --help` and `bc-calc formulas`. Both should print without errors. This checks that `src/bc_calc/formulas.json` is packaged.
+11. With a real bc-dataset release (once published): run `BC_DATASET_RELEASE_ZIP=<zip> make test`; the `dev_zip` test must pass (every table matches its `_versions` hash, every form and enemy loads). Then rerun `python tools/readings_scan.py <zip>` and `make claims`, and compare the counts in docs/ACCURACY.md with the ones from the dry-run build. A large change means bc-dataset's tables changed; read its CHANGELOG before committing.
+12. If the dataset's table schema moved past 1.x, bc-calc stops with exit code 3 and says so. Do not edit the loader to accept it without reading bc-dataset's DATA_DICTIONARY and logging the differences in docs/DECISIONS.md.

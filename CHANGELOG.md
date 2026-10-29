@@ -38,6 +38,33 @@ Breaking changes to outputs or schemas happen only in major versions.
   the arithmetic gives the same number.
 - Reference tier: 37 cases from battlecatsinfo (MIT).
 - docs/LIMITATIONS.md.
+- bc-dataset loader (`bc_calc.dataset`): reads a release zip, an extracted
+  release or a folder of table CSVs, checks every table against its
+  `_versions` row count and SHA-256, and records where each input came from
+  (`input_source` in queries and results).
+- Command line `bc-calc` with `stats`, `dps`, `burst`, `explain` and
+  `formulas`, `--json`, `--explain`, `--print-query`, documented exit codes
+  (docs/CLI.md).
+- A vendored real sample of bc-dataset (`fixtures/bc-dataset-sample-en/`).
+- Regression tier (200 cases from the real sample), a wiki tier (21 worked
+  examples from the Miraheze Level-up page) and `tests/vectors/vectors.json`
+  for ports.
+- The Battle Cats Wiki as an S3 source for level scaling, treasures, trait
+  factors, critical and Metal.
+- Readings scans of the four bc-dataset releases (`docs/scans/`).
+- Formula pages generated from the registry (docs/FORMULAS.md,
+  docs/formulas/), BCU cross-check and golden-case tools, 30 golden-case
+  candidates, and the Stage 2 self-check.
+
+### Changed
+
+- The query contract uses bc-dataset's names: traits (floating, traitless,
+  aku, colossus, behemoth), `strong_against`, `growth_pct`, `max_level`.
+- Values bc-dataset does not publish (per-hit ability flags, enemy star and
+  abilities, attack animation length) are unknown, and calculations that need
+  them raise until the caller states them.
+- Cat abilities that only protect the cat (immunities, wave block), extra
+  money and survive are ignored for damage, with a note.
 
 ### Removed
 

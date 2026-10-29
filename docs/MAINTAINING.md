@@ -1,7 +1,6 @@
-<!-- skeleton -->
 # Maintaining
 
-How the shared machinery from bc-template works, and how to keep it working with almost no effort. The sections up to "Removing the template demo" come from the template and stay true in every repo. Add this repo's own pipelines in the last section, then remove the skeleton marker at the top.
+How the shared machinery from bc-template works, and how to keep it working with almost no effort. The sections up to "Removing the template demo" come from the template and stay true in every repo. bc-calc's own machinery is in the last section.
 
 ## Make targets
 
@@ -110,4 +109,25 @@ In M1, once the repo has its first real schema, output, claim and console exampl
 
 ## This repo's pipelines
 
-Each workflow this repo adds: what it fetches, its schedule, its sanity gates, its failure keys, and how to rerun it by hand.
+bc-calc adds no workflow: it is a library and command line, and CI only runs `make verify` and `make ship-check`. The keepalive workflow from the template stays, although bc-calc has no scheduled pipeline of its own.
+
+Generated files and their checks (all part of `make verify`):
+
+| What | Regenerate with | Checked by |
+|---|---|---|
+| `schemas/*.schema.json` | `make schemas-gen` (tools/gen_schemas.py; never edit the schema files by hand) | `schemas-gen-check` |
+| docs/DATA_DICTIONARY.md | `make dictionary` | `dictionary-check` |
+| docs/FORMULAS.md, docs/formulas/*.md, the table in docs/ACCURACY.md | `make formula-docs` (tools/formula_docs.py) | `formula-docs-check` |
+| `tests/regression/` | `make regression` (tools/regression.py) | `regression-check` |
+| `tests/vectors/vectors.json` | `make vectors` (tools/export_vectors.py) | `vectors-check` |
+| Claim markers | `make claims` | `claims-check` |
+
+Order after a change to a formula or the registry: `make regression` (only if the change is intended, with a CHANGELOG line), `make vectors`, `make formula-docs`, `make claims`, then `make verify`.
+
+Other maintenance:
+
+- New bc-dataset release: see docs/FIRST_RUN_CHECKLIST.md items 11 and 12, then `python tools/readings_scan.py <zip>` per region and `make claims`. The vendored sample in `fixtures/bc-dataset-sample-en/` changes only on purpose; update its PROVENANCE.json with the new hashes.
+- A golden case: docs/CONTRIBUTING_GOLDEN.md (`tools/new_golden.py`).
+- BCU values: docs/CROSSCHECK_BCU.md (`tools/compare_reference.py`).
+- A new wiki read: add an S3 source to `src/bc_calc/formulas.json` with the permanent revision link, then `python tools/stable_json.py --write src/bc_calc/formulas.json` and `make formula-docs claims`. Change a status only as docs/DECISIONS.md D36 allows.
+- Tests marked `dev_zip` run only with `BC_DATASET_RELEASE_ZIP` set to a release zip.

@@ -1,20 +1,33 @@
-<!-- skeleton -->
 # Launch checklist
 
 What Andrew does by hand when the repo is ready to go public (CLAUDE.md section 6). Draft only: nothing here is posted by an AI session.
 
+## Before anything
+
+- The Stage 3 audit has run and its fixes are in. It has not run yet.
+- Name check by hand: search GitHub for "bc-calc", "bc-math" and "bc-mechanics" with "battle cats". The Stage 1 search was partial (docs/STAGE1_REPORT.md).
+
 ## Repo settings
 
-The repo description (160 characters or fewer), the topics (up to 20, starting with battle-cats, the-battle-cats, nyanko-daisensou, ponos), the social preview image upload, and the labels the issue forms use (wrong-value).
+- Description (157 characters): "Open, tested Battle Cats stat, damage and DPS calculator library and CLI. Every step explained, every formula sourced and labeled by how well it is verified."
+- Topics: battle-cats, the-battle-cats, nyanko-daisensou, ponos, calculator, dps, damage-calculator, python-library, game-mechanics.
+- Upload `.github/social-preview.png` as the social preview.
+- Labels used by the issue forms: `wrong-value` and `golden-case` (an issue form does not create missing labels).
+- Tag v0.1.0 only after bc-dataset has published a release, so the README's install line and data link both work.
 
 ## Before announcing
 
-Who to coordinate with first: the maintainers of the upstream projects this tool depends on.
+Coordinate first with:
+
+- the battlecatsinfo maintainers (github.com/battlecatsinfo/battlecatsinfo.github.io): bc-calc uses a small sample of their numbers as reference cases under their MIT licence, and asks whether their formulas are independent of Battle Cats Ultimate (Q2);
+- the Battle Cats Ultimate maintainers (github.com/battlecatsultimate): bc-calc learned its formulas from their code (read only, no licence found, nothing copied) and cites it file by file;
+- the Battle Cats Wiki editors on Miraheze: bc-calc cites three page revisions and asks players to submit in-game values;
+- fieryhenry, whose BCData is bc-dataset's raw source.
 
 ## Where to announce
 
-The places to post, such as r/battlecats, the Miraheze wiki community pages and Battle Cats Discord servers.
+r/battlecats; the Miraheze wiki's community pages; Battle Cats Discord servers whose rules allow tool posts.
 
 ## Draft announcement
 
-One draft of 120 words or fewer, in a plain and non-salesy tone.
+> bc-calc is a free, open Battle Cats calculator for cat stats, damage and DPS, as a Python library and command line. Every answer shows its steps, and every formula lists its sources (Battle Cats Ultimate, battlecatsinfo, the Miraheze wiki) and how well it is verified. Where sources disagree, it refuses instead of guessing. Nothing has been checked against the game yet, so we need players: tests/golden/CANDIDATES.md lists 30 stats worth a screenshot. It never asks for account data. Unofficial fan project, not affiliated with PONOS. https://github.com/ASM-21/bc-calc
