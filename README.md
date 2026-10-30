@@ -143,7 +143,7 @@ Every query and result field, with units: [docs/DATA_DICTIONARY.md](docs/DATA_DI
 
 **Is the treasure setting maxed?** For attack and health, yes by default: <!-- claim:cli-default-treasure -->300<!-- /claim -->, and the output always prints it. Use `--attack-treasure` and `--health-treasure` to change it. Fruit treasures, which raise Strong Against and the other trait abilities, default to <!-- claim:cli-default-fruit -->0<!-- /claim -->; the output prints them whenever an enemy is involved. Set them with `--fruit`, for example `--fruit red=300`.
 
-**Why does it disagree with another calculator by one point?** Often because of rounding at a .5 boundary. bc-calc refuses there (`ReadingsDisagree`) instead of picking a reading. If you can check the value in the game, please submit a golden case.
+**Why does it disagree with another calculator by one point?** Often because of rounding at a .5 boundary. Where the sourced readings of the arithmetic give different whole numbers there, bc-calc refuses (`ReadingsDisagree`) instead of picking one. Where they agree, it rounds a .5 up, as both programs it follows do; nobody has checked that rule in the game yet, so another calculator that rounds differently can be one point apart. If you can check such a value in the game, please submit a golden case.
 
 ## Report a wrong value or contribute
 

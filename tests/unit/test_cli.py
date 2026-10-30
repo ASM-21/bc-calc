@@ -211,3 +211,14 @@ def test_missing_unit_in_a_sample_says_so_once(capsys):
     assert code == EXIT_INPUT
     assert err.count("partial sample") == 1
     assert "may exist in the full release" in err
+
+
+def test_an_exact_half_is_answered_by_rounding_up_when_readings_agree(capsys):
+    # The README FAQ: bc-calc refuses at a .5 boundary only where the readings
+    # disagree. Unit 2 form 0 at level 61: 25 x 12.9 = 322.5 exactly, all three
+    # readings round it to 323, so bc-calc answers 807 (323 x 2.5 = 807.5, truncated).
+    code, out, _ = run(capsys, "stats", "--dataset", SAMPLE, "--unit", "2", "--form", "0",
+                       "--level", "20", "--plus", "41", "--explain")
+    assert code == EXIT_OK
+    assert "product = 322.5 -> 323" in out
+    assert "cat_attack: 807 damage" in out

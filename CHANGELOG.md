@@ -85,3 +85,6 @@ Breaking changes to outputs or schemas happen only in major versions.
 - Stage 3 audit: the README now says bc-dataset has not published a release,
   so only the shipped sample works (a new caveat marker), and its attack
   interval and treasure defaults sit in claim markers.
+- Stage 3 audit: the README FAQ said bc-calc refuses at every .5 rounding
+  boundary. It refuses only where the readings disagree; elsewhere it rounds
+  half up (about 3% of answered level-scaled stats in en sit exactly on .5).
