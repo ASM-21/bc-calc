@@ -203,3 +203,11 @@ def test_stats_header_names_the_unit_by_id_and_form(capsys):
     code, out, _ = run(capsys, "stats", *CAT0)
     assert code == EXIT_OK
     assert out.splitlines()[0].startswith("unit 0 form 0: level 10")
+
+
+def test_missing_unit_in_a_sample_says_so_once(capsys):
+    code, _, err = run(capsys, "stats", "--dataset", SAMPLE, "--unit", "999", "--form", "0",
+                       "--level", "1")
+    assert code == EXIT_INPUT
+    assert err.count("partial sample") == 1
+    assert "may exist in the full release" in err

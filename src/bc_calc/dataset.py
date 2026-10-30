@@ -290,7 +290,8 @@ class Dataset:
     def _one(self, table: str, what: str, **key: int) -> dict[str, str]:
         rows = self._rows(table, **key)
         if not rows:
-            hint = (" This is a partial sample with only some rows." if self.partial else "")
+            hint = (" It holds only some rows, so the id may exist in the full release."
+                    if self.partial else "")
             raise InputError(
                 f"{what} is not in {self.label}.{hint} What to do: check the id against "
                 "bc-dataset's ID scheme (unit_id 0 is the Cat; forms count from 0)."
