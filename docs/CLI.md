@@ -46,7 +46,7 @@ mechanic, unpublished value, or sources disagree). Docs: docs/CLI.md.
 | `--unit ID`, `--form N` | bc-dataset `unit_id` (0 is the Cat) and form (0 normal, 1 evolved, 2 true, 3 ultra). |
 | `--level N`, `--plus N` | Base level and plus level. Checked against the unit's `max_level` and `max_plus_level`. |
 | `--attack-treasure N`, `--health-treasure N` | 0 to 300. Default 300, always printed in the output. |
-| `--fruit TRAIT=N` | Fruit treasure for a trait, 0 to 300, repeatable: `--fruit red=300`. |
+| `--fruit TRAIT=N` | Fruit treasure for a trait, 0 to 300, repeatable: `--fruit red=300`. Default 0 for every trait; printed in the output whenever an enemy is involved. |
 | `--ability-hits LIST` | Hits (from 0) the form's abilities apply to. bc-dataset does not publish this; needed for critical. |
 | `--enemy ID` | An enemy from the dataset. Its abilities and star are unknown, so add `--plain-enemy` after checking it on the wiki. |
 | `--enemy-traits LIST` | A hypothetical enemy with only these traits (burst and DPS do not use enemy health). |
@@ -65,7 +65,7 @@ Trait names are bc-dataset's: red, floating, black, metal, traitless, angel, ali
 ```console example
 $ bc-calc burst --dataset fixtures/bc-dataset-sample-en --unit 2 --form 0 --level 20 \
 >     --enemy 4 --plain-enemy
-unit 2 form 0: level 20 (base 20, plus 0); treasures attack 300, health 300
+unit 2 form 0: level 20 (base 20, plus 0); treasures attack 300, health 300, fruit 0 for every trait
 against Pigge (traits: red)
 input: bc-dataset en 14.7.0 (from bc-dataset-sample-en; upstream BCData (fieryhenry), GitHub copy at ce139aac2d64); partial tables (a sample)
 

@@ -144,6 +144,23 @@ def test_help_has_two_examples(capsys, command):
     assert sum(1 for line in examples.splitlines() if line.startswith("  bc-calc ")) >= 2
 
 
+def test_fruit_treasure_is_shown_when_an_enemy_is_involved(capsys):
+    """Fruit changes Strong Against damage (x1.5 to x1.8), and its default (0) differs
+    from the attack and health default (300), so the header must show it."""
+    unit6 = ["--dataset", SAMPLE, "--unit", "6", "--form", "0", "--level", "20",
+             "--enemy-traits", "red"]
+    code, out, _ = run(capsys, "burst", *unit6)
+    assert code == EXIT_OK
+    assert "treasures attack 300, health 300, fruit 0 for every trait" in out
+    assert "3240" in out
+    code, out, _ = run(capsys, "burst", *unit6, "--fruit", "red=300")
+    assert code == EXIT_OK
+    assert "treasures attack 300, health 300, fruit red 300" in out
+    assert "3888" in out
+    code, out, _ = run(capsys, "stats", *CAT0)
+    assert "fruit" not in out.splitlines()[0]
+
+
 def _help_examples() -> list[str]:
     """Every example command from every --help text, continuation lines joined."""
     from bc_calc import cli

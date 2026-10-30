@@ -68,7 +68,8 @@ def _add_common(p: argparse.ArgumentParser, needs_enemy: bool, needs_timing: boo
     src.add_argument("--health-treasure", type=int, default=300, metavar="N",
                      help="health treasure, 0 to 300 (default 300, shown in the output)")
     src.add_argument("--fruit", action="append", default=[], metavar="TRAIT=N",
-                     help="fruit treasure for a trait, for example red=300 (repeatable)")
+                     help="fruit treasure for a trait, for example red=300 (repeatable; "
+                          "default 0, shown in the output when an enemy is involved)")
     src.add_argument("--ability-hits", metavar="LIST",
                      help="hits (from 0) the form's abilities apply to, for example 0 or "
                           "0,2; bc-dataset does not publish this (needed for critical)")
@@ -276,9 +277,15 @@ def _header(query: dict[str, Any]) -> list[str]:
                                    if cat.get("unit_id") is not None else "cat")
         lv = query["levels"]
         tr = query.get("treasures", {})
+        treasures = f"treasures attack {tr.get('attack')}, health {tr.get('health')}"
+        if query.get("enemy") is not None:
+            # Fruit treasures change trait damage (Strong Against up to x1.8 instead of
+            # x1.5), so show them whenever an enemy is involved, including the default 0.
+            fruit = tr.get("fruit") or {}
+            treasures += ", fruit " + (", ".join(f"{k} {v}" for k, v in sorted(fruit.items()))
+                                       or "0 for every trait")
         lines.append(f"{name}: level {lv['base'] + lv.get('plus', 0)} (base {lv['base']}, "
-                     f"plus {lv.get('plus', 0)}); treasures attack {tr.get('attack')}, "
-                     f"health {tr.get('health')}")
+                     f"plus {lv.get('plus', 0)}); {treasures}")
     enemy = query.get("enemy")
     if enemy is not None:
         name = enemy.get("name") or f"enemy {enemy.get('enemy_id')}"

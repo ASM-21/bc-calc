@@ -22,7 +22,7 @@ DPS of unit 0 (the Cat, in bc-dataset's ID scheme) at level 10 against a traitle
 $ bc-calc dps --dataset fixtures/bc-dataset-sample-en \
 >     --unit 0 --form 0 --level 10 \
 >     --enemy-traits traitless --interval 37
-unit 0 form 0: level 10 (base 10, plus 0); treasures attack 300, health 300
+unit 0 form 0: level 10 (base 10, plus 0); treasures attack 300, health 300, fruit 0 for every trait
 against a hypothetical enemy with traitless trait(s) (traits: traitless)
 input: bc-dataset en 14.7.0 (from bc-dataset-sample-en; upstream BCData (fieryhenry), GitHub copy at ce139aac2d64); partial tables (a sample)
 
@@ -139,7 +139,7 @@ Every query and result field, with units: [docs/DATA_DICTIONARY.md](docs/DATA_DI
 
 **What is `--plain-enemy`?** bc-dataset does not publish enemy abilities or the star value of an enemy. With `--plain-enemy` you state that you checked the enemy on the wiki and it has none that bc-calc does not model. The result records that you said so.
 
-**Is the treasure setting maxed?** By default yes, 300 for attack and health, and the output always prints it. Use `--attack-treasure` and `--health-treasure` to change it.
+**Is the treasure setting maxed?** For attack and health, yes by default: 300, and the output always prints it. Use `--attack-treasure` and `--health-treasure` to change it. Fruit treasures, which raise Strong Against and the other trait abilities, default to 0; the output prints them whenever an enemy is involved. Set them with `--fruit`, for example `--fruit red=300`.
 
 **Why does it disagree with another calculator by one point?** Often because of rounding at a .5 boundary. bc-calc refuses there (`ReadingsDisagree`) instead of picking a reading. If you can check the value in the game, please submit a golden case.
 

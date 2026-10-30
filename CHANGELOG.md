@@ -69,3 +69,11 @@ Breaking changes to outputs or schemas happen only in major versions.
 ### Removed
 
 - The template demo.
+
+### Fixed
+
+- Stage 3 audit: two `--help` examples used a level above the unit's
+  maximum and exited 2; every `--help` example is now run by a test.
+- Stage 3 audit: the output header now prints the fruit treasure whenever an
+  enemy is involved. It defaults to 0 while attack and health default to 300,
+  and it changes Strong Against damage (x1.5 at 0, x1.8 at 300).
