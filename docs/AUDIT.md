@@ -202,3 +202,6 @@ Andrew's decisions:
 
 After the audit commits, from a new clone of this repo (results recorded below the line when the run finishes):
 
+---
+
+At 59ecfa8, from a new clone: `make verify` passed (ruff clean; pytest 610 passed, 3 skipped; 9 schemas and 265 data files valid; regression 200 cases; 31 formula pages; claims 49 markers and 8 caveats; examples 10 commands), and `make ship-check` printed "ship-check: ok, ready to ship". The only commit after 59ecfa8 adds this paragraph.
