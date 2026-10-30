@@ -32,7 +32,7 @@ SAFETY = ("bc-calc never asks for, stores or sends transfer codes, confirmation 
 
 STATS_EXAMPLES = f"""examples:
   bc-calc stats --dataset {SAMPLE} --unit 0 --form 0 --level 10
-  bc-calc stats --dataset {SAMPLE} --unit 2 --form 2 --level 30 --plus 10 --json
+  bc-calc stats --dataset {SAMPLE} --unit 2 --form 2 --level 20 --plus 10 --json
 """
 DPS_EXAMPLES = f"""examples:
   bc-calc dps --dataset {SAMPLE} --unit 2 --form 0 --level 20 --enemy-traits black --interval 40
@@ -40,7 +40,7 @@ DPS_EXAMPLES = f"""examples:
       --animation-frames 18 --explain
 """
 BURST_EXAMPLES = f"""examples:
-  bc-calc burst --dataset {SAMPLE} --unit 6 --form 0 --level 30 --enemy-traits red
+  bc-calc burst --dataset {SAMPLE} --unit 6 --form 0 --level 20 --enemy-traits red
   bc-calc burst --dataset {SAMPLE} --unit 3 --form 2 --level 20 --print-query > my-query.json
 """
 EXPLAIN_EXAMPLES = """examples:

@@ -142,3 +142,40 @@ def test_help_has_two_examples(capsys, command):
     assert info.value.code == 0
     examples = out.split("examples:", 1)[1]
     assert sum(1 for line in examples.splitlines() if line.startswith("  bc-calc ")) >= 2
+
+
+def _help_examples() -> list[str]:
+    """Every example command from every --help text, continuation lines joined."""
+    from bc_calc import cli
+
+    commands = []
+    for text in (cli.STATS_EXAMPLES, cli.DPS_EXAMPLES, cli.BURST_EXAMPLES,
+                 cli.EXPLAIN_EXAMPLES, cli.FORMULAS_EXAMPLES):
+        joined = text.replace("\\\n", " ")
+        commands += [line.strip() for line in joined.splitlines()
+                     if line.strip().startswith("bc-calc ")]
+    return commands
+
+
+def test_every_help_example_runs(capsys, monkeypatch, tmp_path):
+    """The --help examples are meant to be copied and pasted, so each must exit 0.
+
+    Run from the repo root, in order, so that the burst --print-query example
+    writes the my-query.json that the explain example reads.
+    """
+    import shlex
+
+    monkeypatch.chdir(ROOT)
+    commands = _help_examples()
+    assert len(commands) >= 10
+    for command in commands:
+        words = shlex.split(command)[1:]
+        target = None
+        if ">" in words:
+            target = tmp_path / words[words.index(">") + 1]
+            words = words[: words.index(">")]
+        words = [str(tmp_path / w) if w == "my-query.json" else w for w in words]
+        code, out, err = run(capsys, *words)
+        assert code == EXIT_OK, f"--help example failed: {command}\n{err}"
+        if target is not None:
+            target.write_text(out, encoding="utf-8")
