@@ -109,7 +109,7 @@ bc-calc computes from bc-dataset's tables; it does not check them. bc-dataset la
 
 No formula is `unverified`. Things the sources do not settle are not shipped as numbers at all; bc-calc raises instead:
 
-- Witch and Eva Killer damage taken: the two sources disagree (Q6). Not modeled.
+- Witch and EVA Angel Killer: not modeled in v1 by decision (D38). The sources now agree once a BCU regression is accounted for (Q6, D39).
 - Enemy stats with crowns, aliens or starred enemies (Q4, Q5, Q22).
 - Resistant and Insanely Tough at partial fruit treasure (Q17).
 - Any rounding boundary where the readings disagree (Q9).

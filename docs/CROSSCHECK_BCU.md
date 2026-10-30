@@ -30,6 +30,8 @@ bc-calc's authors have not run BCU (it is a desktop Java program), so the steps 
 
 6. To keep the results as reference cases, run it again with `--write-cases`. Every answered row becomes a file in `tests/reference/`; a difference becomes a failing test to investigate, not something to delete.
 
+<!-- caveat:bcu-witch-eva-regression -->Do not cross-check Witch Killer or EVA Angel Killer against BCU built from commit cd980f2 (2026-03-31) or later, which includes the version bc-calc cites (8920447e) and BCU's default branch as of 2026-10-28. That commit swapped their damage-taken values and set their attack factor to 0 without a combo (docs/RECON.md section 10, docs/DECISIONS.md D39). bc-calc does not model either ability in v1 anyway; the rows would be refused.
+
 Aim for at least 10 units, mixing rarities, forms, single and multi-hit attacks, and high levels with plus levels. Rows at a rounding boundary (bc-calc refuses with `ReadingsDisagree`) are worth reporting even though they are not saved: they show which reading BCU's build actually uses.
 
 ## Example with test data

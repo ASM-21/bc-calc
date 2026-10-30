@@ -180,7 +180,7 @@ Seeds for other tools (piggecutlet/battlecats-events, game-event-calendar, bcpla
 
 | Item | BCU (8920447e) | battlecatsinfo (4baf8c1) | Effect |
 |---|---|---|---|
-| Witch Killer defense | damage times 20/100 (Treasure.java 291-293) | effective HP times 10 (damage 1/10) | Disagree. Values look swapped with Eva Killer. |
+| Witch Killer defense | damage times 20/100 (Treasure.java 291-293) | effective HP times 10 (damage 1/10) | Disagree. Values look swapped with Eva Killer. Explained in section 10: a BCU regression from 2026-03-31; older BCU gives 1/10. |
 | Eva Killer defense | damage times 10/100 (Treasure.java 277-279) | effective HP times 5 (damage 1/5) | Disagree. |
 | Enemy magnification rounding | one trunc of base * (mag% * crown% / 100) * treasure factor (Entity.java 1491) | round(base * alien * hpM), then trunc times stageM | Can differ by one or more HP when crowns or alien treasure apply. |
 | Combo attack step | Math.round (AtkModelEntity.java 81) | trunc (unit.mjs 1478) | Combos are not v1. |
@@ -257,3 +257,14 @@ What the pages say, against BCU (section 2) and battlecatsinfo (section 4):
 | Frame rate | not covered by the pages read | open (Q10) |
 
 Effect on statuses (D36): where BCU and the wiki agree on a whole formula, the formula is `cross-checked` without the asterisk, because the spec names the wiki as the independent second source. That applies to level_multiplier, rule_truncate, treasure_factor, cat_hp, cat_attack, critical_hit and metal_hit. The fruit-treasure factors keep the asterisk, because the wiki gives only their end values. rule_round_half_up keeps it, because the wiki does not state a .5 rule. Nothing became verified-in-game: the wiki is S3, not an in-game observation.
+
+## 10. BCU history for Witch and EVA Angel Killer (2026-10-30)
+
+Read with git in the partial clone of BCU_java_util_common, after a fetch of `slow_kotlin` (head 633dcc24bd7327b8d0bf6e5da4a52d6ffb6a568b, 2026-10-28). The lead came from the suite orchestrator; every line below was checked here.
+
+- Commit cd980f256752daf682fe3b346cbd95d2c5c55d82 (2026-03-31, "restructure combo calculations", an ancestor of the pin 8920447e) rewrote the Witch Killer and EVA Killer functions in `battle/Treasure.java` and added constants in `util/Data.java` (lines 1825-1828 in that commit, 1914-1917 at 8920447e): WITCH_KILLER_ATTACK 5, WITCH_KILLER_RESIST 20, EVA_KILLER_ATTACK 5, EVA_KILLER_RESIST 10.
+- At its parent b9ef4f7a7ffecda577a34ccf1b74df8f0d958f52 (2026-03-30): getEKAtk = 0.05 x (100 + inc) and getEKDef = 20 / (100 + inc) (lines 271-280); getWKAtk = 0.05 x (100 + inc) and getWKDef = 10 / (100 + inc) (lines 451-460). With no combo (inc 0): x5 attack for both, damage taken 1/5 for EVA Angel Killer and 1/10 for Witch Killer.
+- At cd980f2, at 8920447e and at 633dcc2: getEKAtk = 5 x inc / 100, getEKDef = 10 / (100 + inc), getWKAtk = 5 x inc / 100, getWKDef = 20 / (100 + inc). With no combo the attack factor is 0 and the two damage-taken values are swapped. Callers pass inc 0 when there is no combo or combos are banned (`BasisLU.getInc` sums over the line-up's combos, so 0 with none).
+- So the disagreement in section 7 was a BCU regression introduced on 2026-03-31. Pre-March BCU, the wiki (Special Abilities revision 512855) and battlecatsinfo agree: x5, 1/10 (Witch) and 1/5 (EVA Angel).
+
+Did cd980f2 change anything bc-calc cites? Its full diff (`git show cd980f2 -- battle/ util/`) was read. Every other change replaces a `boolean noCombo` argument with an `int comboInc` that is 0 without a combo, or touches mechanics bc-calc does not model (money drop, recharge, movement, orbs, the combo lookup itself). At zero combo it leaves unchanged: getGOODATK, getGOODDEF, getMASSIVEATK, getRESISTDEF (getMASSIVESATK, getRESISTSDEF and getFruit are not in the diff), cat health in `Entity.java`, the attack step in `AtkModelEntity.java`, and the order of steps in `EEnemy.getDamage` and `EUnit.getDamage`. No v1 citation or status changes.

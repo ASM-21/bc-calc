@@ -4,6 +4,7 @@ Status: STAGE 2 COMPLETE
 
 - Stage: 2 (build), complete on 2026-10-29. M1 to M4 done. `make verify` and `make ship-check` pass from a fresh clone (commit d4168cd and later).
 - Verdict carried from Stage 1: GO WITH CHANGES (D10), rechecked after the bc-dataset inputs (docs/RECON.md section 8, D27) and after the wiki pass (section 9, D36 to D38).
+- 2026-10-30 docs top-up: BCU's Witch and EVA Angel Killer values are a regression from BCU commit cd980f2; recorded in Q6, Q7, D39, RECON section 10 and CROSSCHECK_BCU. No v1 formula changed. Witch and EVA Killer stay out of v1.
 - Next: Stage 3, an independent audit by a fresh session. It has not been run.
 
 ## Done

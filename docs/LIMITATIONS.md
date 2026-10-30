@@ -13,7 +13,7 @@ Sources, statuses and open questions are in `src/bc_calc/formulas.json` and docs
 | Orbs | Not an input. | Not v1 (spec section 4). |
 | Waves, mini-waves, surges, mini-surges, explosions | Any such ability on the cat raises. | Not v1 (spec section 4). |
 | Barriers, shields and other enemy defenses | Any enemy ability other than knockback, freeze or slow raises. | Not v1 (spec section 4). |
-| Witch, EVA Angel, Colossus, Behemoth and Sage killers or slayers | Any such ability raises. | Not v1. On Witch and EVA Angel Killer defense the wiki agrees with battlecatsinfo and not with BCU (Q6, Q7); they stay out of v1 (D38). |
+| Witch, EVA Angel, Colossus, Behemoth and Sage killers or slayers | Any such ability raises. | Not v1. The sources now agree on Witch and EVA Angel Killer (x5; 1/10 and 1/5 damage taken): BCU's different values are a regression from 2026-03-31 (Q6, Q7, D39). They stay out of v1 by decision (D38). |
 | Savage blow, base destroyer, other abilities | Any ability name bc-calc does not know raises. | Not sourced for v1. |
 | Crown multipliers other than 100% | Enemy stats raise. | The two sources combine crowns and magnification differently (Q5). |
 | Alien and starred-alien enemies | Their magnified stats raise. | Their treasure factor enters the two sources' rounding at different points (Q4, Q5). |
