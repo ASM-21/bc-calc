@@ -82,3 +82,6 @@ Breaking changes to outputs or schemas happen only in major versions.
   about 2% of damage values, and bc-calc raises ReadingsDisagree there.
 - Stage 3 audit: docs/CROSSCHECK_BCU.md said `bc-calc stats` prints the unit
   name; it prints the unit_id and form only.
+- Stage 3 audit: the README now says bc-dataset has not published a release,
+  so only the shipped sample works (a new caveat marker), and its attack
+  interval and treasure defaults sit in claim markers.

@@ -49,7 +49,42 @@ def _scan_share(region: str):
     return share
 
 
+def _readme_interval() -> str:
+    """The attack interval README's DPS example uses: battlecatsinfo's value for unit 0 form 0."""
+    case = json.loads((ROOT / "tests" / "reference" / "R0026.json").read_text(encoding="utf-8"))
+    cat = case["query"]["cat"]
+    if (case["query"]["quantity"], cat["unit_id"], cat["form"]) != ("attack_interval", 0, 0):
+        raise ValueError("tests/reference/R0026.json is no longer unit 0 form 0's interval")
+    return str(case["reference_value"])
+
+
+def _cli_default_treasure() -> str:
+    from bc_calc.cli import build_parser
+
+    defaults = set()
+    for action in build_parser()._subparsers._group_actions[0].choices["stats"]._actions:
+        if action.dest in ("attack_treasure", "health_treasure"):
+            defaults.add(action.default)
+    if len(defaults) != 1:
+        raise ValueError(f"attack and health treasure defaults differ: {sorted(defaults)}")
+    return str(defaults.pop())
+
+
+def _cli_default_fruit() -> str:
+    from bc_calc.cli import build_parser
+    from bc_calc.model import Treasures
+
+    stats = build_parser()._subparsers._group_actions[0].choices["burst"]
+    fruit_args = [a for a in stats._actions if a.dest == "fruit"]
+    if len(fruit_args) != 1 or fruit_args[0].default != []:
+        raise ValueError("the --fruit default is no longer empty")
+    return str(Treasures(0, 0).fruit_for("red"))
+
+
 CLAIMS = {
+    "cli-default-fruit": _cli_default_fruit,
+    "readme-dps-interval-frames": _readme_interval,
+    "cli-default-treasure": _cli_default_treasure,
     "formulas-total": lambda: str(len(registry.formulas())),
     "formulas-verified-in-game": _status("verified-in-game"),
     "formulas-cross-checked": _status("cross-checked"),

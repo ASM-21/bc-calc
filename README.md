@@ -14,9 +14,11 @@ Install from a git tag (no PyPI; Python 3.12 or later):
 pip install git+https://github.com/ASM-21/bc-calc@v0.1.0
 ```
 
-From a clone of this repo, the commands below run against a small real sample of bc-dataset that ships with the repo. For every unit and enemy, download a bc-dataset release zip and pass its path to `--dataset` (docs/DATASET.md).
+From a clone of this repo, the commands below run against a small real sample of bc-dataset that ships with the repo. For every unit and enemy you need a bc-dataset release zip, passed to `--dataset` (docs/DATASET.md).
 
-DPS of unit 0 (the Cat, in bc-dataset's ID scheme) at level 10 against a traitless enemy, with the attack interval of 37 frames that battlecatsinfo gives for this form:
+<!-- caveat:readme-no-dataset-release -->bc-dataset has not published a release yet, so for now only the shipped sample (the first few units and enemies of en 14.7.0) works. Until it does, bc-calc is useful for the formulas and their sources, not for looking up arbitrary units.
+
+DPS of unit 0 (the Cat, in bc-dataset's ID scheme) at level 10 against a traitless enemy, with the attack interval of <!-- claim:readme-dps-interval-frames -->37<!-- /claim --> frames that battlecatsinfo gives for this form (tests/reference/R0026.json):
 
 ```console example
 $ bc-calc dps --dataset fixtures/bc-dataset-sample-en \
@@ -139,7 +141,7 @@ Every query and result field, with units: [docs/DATA_DICTIONARY.md](docs/DATA_DI
 
 **What is `--plain-enemy`?** bc-dataset does not publish enemy abilities or the star value of an enemy. With `--plain-enemy` you state that you checked the enemy on the wiki and it has none that bc-calc does not model. The result records that you said so.
 
-**Is the treasure setting maxed?** For attack and health, yes by default: 300, and the output always prints it. Use `--attack-treasure` and `--health-treasure` to change it. Fruit treasures, which raise Strong Against and the other trait abilities, default to 0; the output prints them whenever an enemy is involved. Set them with `--fruit`, for example `--fruit red=300`.
+**Is the treasure setting maxed?** For attack and health, yes by default: <!-- claim:cli-default-treasure -->300<!-- /claim -->, and the output always prints it. Use `--attack-treasure` and `--health-treasure` to change it. Fruit treasures, which raise Strong Against and the other trait abilities, default to <!-- claim:cli-default-fruit -->0<!-- /claim -->; the output prints them whenever an enemy is involved. Set them with `--fruit`, for example `--fruit red=300`.
 
 **Why does it disagree with another calculator by one point?** Often because of rounding at a .5 boundary. bc-calc refuses there (`ReadingsDisagree`) instead of picking a reading. If you can check the value in the game, please submit a golden case.
 
