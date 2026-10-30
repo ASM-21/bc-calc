@@ -1,6 +1,16 @@
-Status: STAGE 2 COMPLETE
+Status: STAGE 3 COMPLETE
 
 # Progress
+
+## Stage 3 (audit), 2026-10-30
+
+- Independent audit by a fresh session: docs/AUDIT.md. Verdict: ship after the listed fixes. Blockers 0, major 5, minor 11.
+- 20 of 20 seeded outputs (seed 20261030) and 5,000 random stat calculations re-derived from raw BCData match; `make verify` and `make ship-check` pass from a fresh clone before and after the audit fixes.
+- Fixed with tests: 92b2bc8, d0b605c, 4cca90a, b4cc5ad, 03af806, e8bdcd8, d72a28c.
+- Open, for Andrew: MA1 (JSON `status` drops the `cross-checked*` flag; must fix before release), MA3 (D36: is the wiki independent of BCU), MA4 (publish bc-dataset), MA5 (an in-game look at an answered .5 point). Browser and in-game tasks are listed in docs/AUDIT.md, "Needs a browser or a human".
+- The Stage 2 notes below are kept as written. Its acceptance items 2, 5 and 6 were partly met when audited (docs/AUDIT.md step 2).
+
+## Stage 2 record
 
 - Stage: 2 (build), complete on 2026-10-29. M1 to M4 done. `make verify` and `make ship-check` pass from a fresh clone (commit d4168cd and later).
 - Verdict carried from Stage 1: GO WITH CHANGES (D10), rechecked after the bc-dataset inputs (docs/RECON.md section 8, D27) and after the wiki pass (section 9, D36 to D38).
