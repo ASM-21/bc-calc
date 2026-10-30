@@ -196,3 +196,10 @@ def test_every_help_example_runs(capsys, monkeypatch, tmp_path):
         assert code == EXIT_OK, f"--help example failed: {command}\n{err}"
         if target is not None:
             target.write_text(out, encoding="utf-8")
+
+
+def test_stats_header_names_the_unit_by_id_and_form(capsys):
+    # docs/CROSSCHECK_BCU.md tells BCU cross-checkers what the header shows.
+    code, out, _ = run(capsys, "stats", *CAT0)
+    assert code == EXIT_OK
+    assert out.splitlines()[0].startswith("unit 0 form 0: level 10")

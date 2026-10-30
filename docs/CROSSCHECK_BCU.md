@@ -13,7 +13,7 @@ bc-calc's authors have not run BCU (it is a desktop Java program), so the steps 
 
    | Column | Meaning |
    |---|---|
-   | `unit_id`, `form` | bc-dataset's ids (unit_id 0 is the Cat; form 0 normal, 1 evolved, 2 true, 3 ultra). `bc-calc stats --dataset ... --unit ID --form N --level 1` prints the name, so you can check you have the right unit. |
+   | `unit_id`, `form` | bc-dataset's ids (unit_id 0 is the Cat; form 0 normal, 1 evolved, 2 true, 3 ultra). `bc-calc stats` prints only the unit_id and form, not the name, so check the name in bc-dataset's `names` table or in tests/golden/CANDIDATES.md. |
    | `base_level`, `plus_level` | The level you set in BCU. |
    | `attack_treasure`, `health_treasure` | 0 to 300, as set in BCU. |
    | `stat` | `hp`, `attack_hit_0`, `attack_hit_1` or `attack_hit_2`. |

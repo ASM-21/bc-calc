@@ -80,3 +80,5 @@ Breaking changes to outputs or schemas happen only in major versions.
 - Stage 3 audit: docs/LIMITATIONS.md and the critical_hit page now list the
   critical-hit refusal: BCU's double arithmetic gives one less than double for
   about 2% of damage values, and bc-calc raises ReadingsDisagree there.
+- Stage 3 audit: docs/CROSSCHECK_BCU.md said `bc-calc stats` prints the unit
+  name; it prints the unit_id and form only.
