@@ -41,6 +41,7 @@ No worked example: no example query reaches this formula.
 ## Known limits
 
 - Critical immunity and other enemy abilities raise UnsupportedMechanic.
+- BCU computes the critical step in doubles as (int)(damage * 0.01 * 200), which gives one less than double for some damage values (29, 58, 116, 205 and others; about 2% of values from 1 to 2,000,000). bc-calc raises ReadingsDisagree there (Q9).
 
 ## Open questions
 

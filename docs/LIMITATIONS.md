@@ -41,6 +41,7 @@ Anything you state is copied into the result's notes, so a reader can see what t
 | Level multiplier when the first growth value is not 20 | Always, for such a unit. | Q8 |
 | A level-scaled or treasure-scaled stat at a rounding boundary | When 32-bit (BCU), 64-bit (battlecatsinfo) and exact arithmetic give different whole numbers. In a scratch scan of real base stats at levels 1 to 130 this was about one calculation in a hundred. | Q9 |
 | Enemy health under magnification | When base health times magnification has a fractional part of one half or more (BCU truncates, battlecatsinfo rounds). | Q4 |
+| A critical hit (and a critical hit on a Metal enemy) | When BCU's double arithmetic, (int)(damage x 0.01 x 200), gives one less than exactly double: damage values such as 29, 58, 116 and 205, about 2% of values from 1 to 2,000,000. The wiki only says "2x damage". | Q9 |
 | Strong Against and Resistant damage taken at full fruit treasure | When the exact product is a whole number: BCU's 32-bit factors are just under 0.4 and 0.2, so BCU gets one less. That is every enemy hit divisible by 5. | Q9 |
 | Resistant and Insanely Tough with fruit treasure other than 0 or 300 | Always. | Q17 |
 | A cat with more than one of Strong, Massive and Insane Damage (or of Strong, Resistant and Insanely Tough) | When a trait is shared. | Q18 |

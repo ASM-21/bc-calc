@@ -77,3 +77,6 @@ Breaking changes to outputs or schemas happen only in major versions.
 - Stage 3 audit: the output header now prints the fruit treasure whenever an
   enemy is involved. It defaults to 0 while attack and health default to 300,
   and it changes Strong Against damage (x1.5 at 0, x1.8 at 300).
+- Stage 3 audit: docs/LIMITATIONS.md and the critical_hit page now list the
+  critical-hit refusal: BCU's double arithmetic gives one less than double for
+  about 2% of damage values, and bc-calc raises ReadingsDisagree there.

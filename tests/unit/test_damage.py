@@ -13,7 +13,7 @@ import pytest
 from bc_calc import damage
 from bc_calc.errors import InputError, ReadingsDisagree, UnsupportedMechanic
 from bc_calc.labels import Basis, Status
-from bc_calc.model import CatHit, Magnification
+from bc_calc.model import CatHit, Levels, Magnification, Matchup, Treasures
 from tests.unit.helpers import ability, matchup, synthetic_cat, synthetic_enemy
 
 RED_ENEMY = synthetic_enemy(traits=frozenset({"red"}))
@@ -175,3 +175,18 @@ def test_unknown_per_hit_flag_raises_only_for_critical():
     crit = matchup(synthetic_cat(hits=unknown, abilities=(ability("critical", 50),)))
     with pytest.raises(UnsupportedMechanic, match="Q21"):
         damage.burst(crit)
+
+
+@pytest.mark.parametrize(("attack", "raises"), [(29, True), (58, True), (30, False)])
+def test_critical_raises_where_bcu_double_arithmetic_is_not_exactly_double(attack, raises):
+    # BCU Entity.critCalc: (int)(ans * 0.01 * 200) in doubles. 29 * 0.01 * 200 is
+    # 57.99999999999999, so BCU gives 57 where exact doubling gives 58. bc-calc must
+    # refuse there (docs/LIMITATIONS.md), not pick one.
+    hit = (CatHit(attack, 8, True),)
+    cat = synthetic_cat(hits=hit, abilities=(ability("critical", 50),))
+    m = Matchup(cat=cat, levels=Levels(1), treasures=Treasures(0, 0), enemy=synthetic_enemy())
+    if raises:
+        with pytest.raises(ReadingsDisagree, match="Q9"):
+            damage.hit_damage(m, critical=True)
+    else:
+        assert damage.hit_damage(m, critical=True).value == 2 * attack
