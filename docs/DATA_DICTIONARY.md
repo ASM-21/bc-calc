@@ -228,6 +228,7 @@ What bc-calc returns for one calculation: the value, how it was obtained, how we
 | `expected.steps[].note` | string or null | yes | yes | none | Optional remark, for example which reading was used. | `null` |
 | `expected.steps[].output` | number or string or boolean or null | yes | yes | none | The step's result. | `6.8` |
 | `expected.value` | number | yes | no | see unit | Expected (average) value. | `11.5` |
+| `independence_unproven` | boolean | yes | no | none | True when status is cross-checked but the agreeing sources are not shown to be independent of each other (shown to people as cross-checked*). Always false for other statuses. Added in result schema 1.1.0. | `true` |
 | `input_source` | object or null | yes | yes | none | Where the query's inputs were read from (CLAUDE.md A2). Set by the bc-dataset loader; null or absent for inputs typed by hand. | `null` |
 | `input_source.builder_version` | string or null | yes | yes | none | Version of the dataset builder, when known. | `"0.1.0"` |
 | `input_source.column_status` | object | yes | no | none | Each dataset column used, as table.column, with the suite verification label bc-dataset gives it in its _columns table. | `{"unit_form_stats.hp": "cross-checked"}` |
@@ -246,7 +247,7 @@ What bc-calc returns for one calculation: the value, how it was obtained, how we
 | `notes` | array | yes | no | none | Plain remarks, such as abilities that were ignored and why, and anything the caller stated. | `[]` |
 | `quantity` | string | yes | no | none | What was computed. | `"cat_hp"` |
 | `schema_version` | string | yes | no | none | Version of this schema, SemVer. | `"1.0.0"` |
-| `status` | string | yes | no | none | Weakest verification status among the formulas used (CLAUDE.md A3). | `"cross-checked"` |
+| `status` | string | yes | no | none | Weakest verification status among the formulas used (CLAUDE.md A3). Always one of the four A3 values; see independence_unproven for the asterisk. | `"cross-checked"` |
 | `status_note` | string | yes | no | none | One-line plain explanation of the status. | `"Two independent sources agree; their independence is not...` |
 | `steps` | array | yes | no | none | Ordered steps. | `[]` |
 | `steps[].formula_id` | string | yes | no | none | Formula registry id (see docs/FORMULAS.md). | `"level_multiplier"` |

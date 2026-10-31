@@ -40,6 +40,7 @@ def test_stats_json_is_a_valid_result_list(capsys):
     for result in results:
         assert check.is_valid(result)
     assert [r["value"] for r in results] == [700, 55]
+    assert all(r["status"] == "cross-checked" and r["independence_unproven"] for r in results)
     assert results[0]["input_source"]["region"] == "en"
 
 
@@ -126,7 +127,11 @@ def test_query_option_on_stats(capsys, tmp_path):
 def test_formulas_lists_every_formula(capsys):
     code, out, _ = run(capsys, "formulas", "--json")
     assert code == EXIT_OK
-    assert [f["id"] for f in json.loads(out)] == list(registry.formulas())
+    rows = json.loads(out)
+    assert [f["id"] for f in rows] == list(registry.formulas())
+    for f in rows:
+        assert f["status"] in ("verified-in-game", "cross-checked", "single-source", "unverified")
+        assert f["independence_unproven"] == (f["status_label"] == "cross-checked*")
 
 
 def test_no_command_prints_help(capsys):

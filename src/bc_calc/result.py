@@ -15,7 +15,7 @@ from typing import Any
 from bc_calc import registry
 from bc_calc.labels import Basis, Status, weakest_status
 
-RESULT_SCHEMA_VERSION = "1.0.0"
+RESULT_SCHEMA_VERSION = "1.1.0"
 Number = int | Fraction
 
 
@@ -145,16 +145,19 @@ class Result:
         return weakest_status([registry.get(fid).status for fid in self.formula_ids])
 
     @property
-    def status_label(self) -> str:
-        """cross-checked* when any cross-checked formula used rests on unproven independence."""
-        status = self.status
-        if status is Status.CROSS_CHECKED and any(
+    def independence_unproven(self) -> bool:
+        """True when the status is cross-checked and a cross-checked formula used rests on
+        sources whose independence is not shown (shown to people as cross-checked*)."""
+        return self.status is Status.CROSS_CHECKED and any(
             registry.get(fid).independence_unproven
             for fid in self.formula_ids
             if registry.get(fid).status is Status.CROSS_CHECKED
-        ):
-            return "cross-checked*"
-        return str(status)
+        )
+
+    @property
+    def status_label(self) -> str:
+        """cross-checked* when any cross-checked formula used rests on unproven independence."""
+        return "cross-checked*" if self.independence_unproven else str(self.status)
 
     @property
     def status_note(self) -> str:
@@ -180,6 +183,7 @@ class Result:
             "unit": self.unit,
             "basis": str(self.basis),
             "status": str(self.status),
+            "independence_unproven": self.independence_unproven,
             "status_note": self.status_note,
             "steps": [s.to_dict() for s in self.steps],
             "expected": self.expected.to_dict() if self.expected else None,

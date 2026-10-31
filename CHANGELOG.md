@@ -58,6 +58,12 @@ Breaking changes to outputs or schemas happen only in major versions.
 
 ### Changed
 
+- Result schema 1.1.0: every JSON result has `independence_unproven`, true
+  when `status` is `cross-checked` but the agreeing sources are not shown to be
+  independent (the text output's `cross-checked*`). `status` keeps the four
+  A3 values. `bc-calc formulas --json` carries the same field. Audit finding
+  MA1.
+
 - The query contract uses bc-dataset's names: traits (floating, traitless,
   aku, colossus, behemoth), `strong_against`, `growth_pct`, `max_level`.
 - Values bc-dataset does not publish (per-hit ability flags, enemy star and

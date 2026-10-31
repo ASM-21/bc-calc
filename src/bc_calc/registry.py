@@ -26,6 +26,11 @@ class Formula:
     raw: dict[str, Any]
 
     @property
+    def independence_shown_unproven(self) -> bool:
+        """True when the status is cross-checked on sources whose independence is not shown."""
+        return self.status is Status.CROSS_CHECKED and self.independence_unproven
+
+    @property
     def status_label(self) -> str:
         """The status as shown to people: cross-checked* when independence is unproven."""
         if self.status is Status.CROSS_CHECKED and self.independence_unproven:

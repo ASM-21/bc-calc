@@ -62,3 +62,24 @@ def test_synthetic_fixtures_match_the_query_schema():
     for path in paths:
         data = json.loads(path.read_text(encoding="utf-8"))
         assert not list(check.iter_errors(data)), path.name
+
+
+def test_json_carries_unproven_independence():
+    """MA1 (docs/AUDIT.md): status keeps the four A3 values; the asterisk is its own field."""
+    query = json.loads((ROOT / "fixtures" / "SYNTHETIC_cat_hp_query.json").read_text())
+    result = evaluate(query)
+    data = result.to_dict()
+    assert data["status"] == "cross-checked"
+    assert data["independence_unproven"] is True
+    assert result.status_label == "cross-checked*"
+    assert data["schema_version"] == "1.1.0"
+    assert validator("result.schema.json").is_valid(data)
+
+
+def test_independence_flag_is_false_below_cross_checked():
+    query = json.loads((ROOT / "fixtures" / "SYNTHETIC_cat_hp_query.json").read_text())
+    query.update(quantity="dps", enemy={"hp": 1, "hits": [{"attack": 0}], "traits": [],
+                                        "abilities": []})
+    query["cat"]["attack_interval_frames"] = 37
+    data = evaluate(query).to_dict()
+    assert data["status"] == "single-source" and data["independence_unproven"] is False

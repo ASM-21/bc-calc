@@ -389,6 +389,7 @@ def cmd_formulas(args: argparse.Namespace) -> int:
     formulas = registry.formulas().values()
     if args.json:
         print(json.dumps([{"id": f.id, "title": f.title, "status": str(f.status),
+                           "independence_unproven": f.independence_shown_unproven,
                            "status_label": f.status_label, "basis": str(f.basis)}
                           for f in formulas], indent=2))
         return EXIT_OK

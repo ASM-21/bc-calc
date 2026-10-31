@@ -166,6 +166,15 @@
       ],
       "x-unit": null
     },
+    "independence_unproven": {
+      "description": "True when status is cross-checked but the agreeing sources are not shown to be independent of each other (shown to people as cross-checked*). Always false for other statuses. Added in result schema 1.1.0.",
+      "examples": [
+        true,
+        false
+      ],
+      "type": "boolean",
+      "x-unit": null
+    },
     "input_source": {
       "anyOf": [
         {
@@ -400,7 +409,7 @@
       "x-unit": null
     },
     "status": {
-      "description": "Weakest verification status among the formulas used (CLAUDE.md A3).",
+      "description": "Weakest verification status among the formulas used (CLAUDE.md A3). Always one of the four A3 values; see independence_unproven for the asterisk.",
       "enum": [
         "verified-in-game",
         "cross-checked",
@@ -535,6 +544,7 @@
     "unit",
     "basis",
     "status",
+    "independence_unproven",
     "status_note",
     "steps",
     "expected",

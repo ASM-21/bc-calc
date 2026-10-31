@@ -249,7 +249,8 @@ result = {
             "value": p("number", "The result. For probabilistic abilities this is the guaranteed value (no proc).", "see unit", [700, 25.3]),
             "unit": p("string", "Unit of value.", None, ["hp", "damage", "frames", "damage_per_sec", "multiplier"]),
             "basis": p("string", "source: read directly from an input; derived: computed from sources; modeled: an expectation or heuristic.", None, ["derived"], enum=BASIS),
-            "status": p("string", "Weakest verification status among the formulas used (CLAUDE.md A3).", None, ["cross-checked"], enum=STATUS),
+            "status": p("string", "Weakest verification status among the formulas used (CLAUDE.md A3). Always one of the four A3 values; see independence_unproven for the asterisk.", None, ["cross-checked"], enum=STATUS),
+            "independence_unproven": p("boolean", "True when status is cross-checked but the agreeing sources are not shown to be independent of each other (shown to people as cross-checked*). Always false for other statuses. Added in result schema 1.1.0.", None, [True, False]),
             "status_note": p("string", "One-line plain explanation of the status.", None, ["Two independent sources agree; their independence is not proven (open question Q2)."]),
             "steps": p("array", "Ordered steps.", None, [[]], items=STEP),
             "expected": expected,
@@ -257,7 +258,7 @@ result = {
             "input_source": input_source_or_null,
             "bc_calc_version": p("string", "Version of bc-calc that produced the result.", None, ["0.1.0"]),
         },
-        ["schema_version", "quantity", "value", "unit", "basis", "status", "status_note", "steps", "expected", "notes", "input_source", "bc_calc_version"],
+        ["schema_version", "quantity", "value", "unit", "basis", "status", "independence_unproven", "status_note", "steps", "expected", "notes", "input_source", "bc_calc_version"],
     ),
 }
 
