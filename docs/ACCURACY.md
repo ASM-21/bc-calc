@@ -103,7 +103,7 @@ Burst damage at the form's maximum level, against an enemy with the form's own t
 
 ## The input data
 
-bc-calc computes from bc-dataset's tables; it does not check them. bc-dataset labels its own columns: the stat columns bc-calc reads are `cross-checked` there, the unit target-trait columns `single-source`. Every result from a dataset carries those labels in `input_source.column_status`. The data is from BCData's GitHub copy at en, kr and tw 14.7.0 and jp 15.0.0, about a year behind the live game (docs/OPEN_QUESTIONS.md Q14). bc-dataset's own audit had not finished when bc-calc's inputs were copied.
+bc-calc computes from bc-dataset's tables; it does not check them. bc-dataset labels its own columns: the stat columns bc-calc reads are labeled `cross-checked` there, on the agreement of Battle Cats Ultimate and battlecatsinfo, whose independence is not shown, so bc-calc treats them as `cross-checked*` (D41); the unit target-trait columns are `single-source`. Every result from a dataset carries those labels in `input_source.column_status`, with `input_source.column_independence_unproven` true for each `cross-checked` column. The data is from BCData's GitHub copy at en, kr and tw 14.7.0 and jp 15.0.0, about a year behind the live game (docs/OPEN_QUESTIONS.md Q14). bc-dataset's own audit had not finished when bc-calc's inputs were copied.
 
 ## Unverified items
 

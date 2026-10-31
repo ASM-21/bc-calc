@@ -196,6 +196,19 @@
               ],
               "x-unit": null
             },
+            "column_independence_unproven": {
+              "additionalProperties": {
+                "type": "boolean"
+              },
+              "description": "The same columns as column_status. True when bc-dataset labels the column cross-checked but its sources are not shown to be independent of each other (shown to people as cross-checked*). bc-dataset 1.0.0 cross-checks its columns with BCU and battlecatsinfo, so every cross-checked column is true unless a later release says otherwise in a per-column independence_unproven field (docs/DECISIONS.md D41). Added in query and result schema 1.1.0.",
+              "examples": [
+                {
+                  "unit_form_stats.hp": true
+                }
+              ],
+              "type": "object",
+              "x-unit": null
+            },
             "column_status": {
               "additionalProperties": {
                 "enum": [

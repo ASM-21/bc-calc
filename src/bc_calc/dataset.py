@@ -246,12 +246,16 @@ class Dataset:
         """The query's input_source block (schemas/query.schema.json)."""
         units = self.versions.get("units", next(iter(self.versions.values())))
         status: dict[str, str] = {}
-        labels = {(r["table"], r["name"]): r.get("verification", "")
-                  for r in self.tables["_columns"].rows} if "_columns" in self.tables else {}
+        unproven: dict[str, bool] = {}
+        rows = {(r["table"], r["name"]): r
+                for r in self.tables["_columns"].rows} if "_columns" in self.tables else {}
         for key in columns:
-            label = labels.get(key)
+            row = rows.get(key, {})
+            label = row.get("verification", "")
             if label in ("verified-in-game", "cross-checked", "single-source", "unverified"):
-                status[f"{key[0]}.{key[1]}"] = label
+                name = f"{key[0]}.{key[1]}"
+                status[name] = label
+                unproven[name] = label == "cross-checked" and _independence_unproven(row)
         return {
             "dataset": DATASET_NAME,
             "dataset_repo": self.provenance.get("dataset_repo", DATASET_REPO),
@@ -267,6 +271,7 @@ class Dataset:
             "partial": self.partial,
             "tables": {name: tab.sha256 for name, tab in sorted(self.tables.items())},
             "column_status": dict(sorted(status.items())),
+            "column_independence_unproven": dict(sorted(unproven.items())),
         }
 
     @property
@@ -384,6 +389,17 @@ class Dataset:
             "star": None,
             "abilities": None,
         }
+
+
+def _independence_unproven(row: Mapping[str, str]) -> bool:
+    """For a column bc-dataset labels cross-checked: are its sources shown to be independent?
+
+    bc-dataset 1.0.0 has no field for this, and its cross-checked columns rest on BCU and
+    battlecatsinfo, whose independence is not shown (docs/DECISIONS.md D41), so the answer
+    is True. A later release may carry a per-column independence_unproven field
+    (true or false); bc-calc reads it when present and treats anything else as True.
+    """
+    return row.get("independence_unproven", "true").strip().lower() != "false"
 
 
 def _int(row: Mapping[str, str], column: str) -> int:

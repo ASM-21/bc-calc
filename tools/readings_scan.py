@@ -103,6 +103,7 @@ def main(argv: list[str] | None = None) -> int:
             return 2
         source = ds.input_source()
         source.pop("column_status")
+        source.pop("column_independence_unproven")
         summary = {
             "schema_version": "1.0.0",
             "bc_calc_version": __version__,

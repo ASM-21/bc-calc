@@ -67,6 +67,10 @@ Breaking changes to outputs or schemas happen only in major versions.
   Wiki are now `cross-checked*`: nothing shows the wiki worked independently
   of Battle Cats Ultimate (Andrew's decision of 2026-10-31, D40; audit finding
   MA3). No formula is plain `cross-checked` now.
+- Query schema 1.1.0 (1.0.0 queries are still read): `input_source` has
+  `column_independence_unproven`, true for each bc-dataset column labeled
+  `cross-checked` on sources not shown to be independent (D41). Regression
+  cases were re-recorded for the new query version; no value changed.
 
 - The query contract uses bc-dataset's names: traits (floating, traitless,
   aku, colossus, behemoth), `strong_against`, `growth_pct`, `max_level`.

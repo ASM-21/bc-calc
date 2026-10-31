@@ -20,6 +20,7 @@
     },
     "input_source": {
       "builder_version": "0.1.0",
+      "column_independence_unproven": {},
       "column_status": {},
       "dataset": "bc-dataset",
       "dataset_repo": "https://github.com/ASM-21/bc-dataset",
@@ -50,10 +51,10 @@
       "hp_pct": 100
     },
     "quantity": "enemy_hp",
-    "schema_version": "1.0.0"
+    "schema_version": "1.1.0"
   },
   "recorded_error": "UnsupportedMechanic",
-  "recorded_on": "2026-10-23",
+  "recorded_on": "2026-10-31",
   "recorded_value": null,
   "regression_only": true,
   "schema_version": "1.0.0"

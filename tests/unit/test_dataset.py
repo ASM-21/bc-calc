@@ -88,6 +88,11 @@ def test_input_source_is_valid_and_labels_columns():
     assert not errors, errors[0].message
     assert source["source_commit"] == "ce139aac2d644ecca895e90fc1151f8f1729ae74"
     assert source["column_status"]["units.max_level"] == "cross-checked"
+    # D41: bc-dataset's cross-checked columns rest on BCU plus battlecatsinfo.
+    assert source["column_independence_unproven"]["units.max_level"] is True
+    assert set(source["column_independence_unproven"]) == set(source["column_status"])
+    for name, label in source["column_status"].items():
+        assert source["column_independence_unproven"][name] == (label == "cross-checked")
     result = evaluate(query)
     assert result.value == 700
     assert result.input_source["partial"] is True
@@ -255,3 +260,19 @@ def test_full_release_loads_every_form_and_enemy():
         CatForm.from_dict(ds.cat(unit_id, form))
     for enemy_id in ds.enemy_ids():
         Enemy.from_dict(ds.enemy(enemy_id))
+
+
+def test_a_per_column_independence_field_is_read(tmp_path):
+    ds = _copy(tmp_path)
+
+    def add_field(rows):
+        head = rows[0] + ["independence_unproven"]
+        i_t, i_n = head.index("table"), head.index("name")
+        body = [r + ["false" if (r[i_t], r[i_n]) == ("units", "max_level") else "true"]
+                for r in rows[1:]]
+        return [head] + body
+
+    _rewrite(ds / "_columns.csv", add_field)  # the sample is partial: no hash check
+    source = Dataset.open(ds).input_source(CAT_COLUMNS)
+    assert source["column_independence_unproven"]["units.max_level"] is False
+    assert source["column_independence_unproven"]["units.max_plus_level"] is True

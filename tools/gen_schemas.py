@@ -157,6 +157,13 @@ column_status = {
     "examples": [{"unit_form_stats.hp": "cross-checked"}],
     "x-unit": None,
 }
+column_unproven = {
+    "type": "object",
+    "additionalProperties": {"type": "boolean"},
+    "description": "The same columns as column_status. True when bc-dataset labels the column cross-checked but its sources are not shown to be independent of each other (shown to people as cross-checked*). bc-dataset 1.0.0 cross-checks its columns with BCU and battlecatsinfo, so every cross-checked column is true unless a later release says otherwise in a per-column independence_unproven field (docs/DECISIONS.md D41). Added in query and result schema 1.1.0.",
+    "examples": [{"unit_form_stats.hp": True}],
+    "x-unit": None,
+}
 tables = {
     "type": "object",
     "additionalProperties": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
@@ -180,6 +187,7 @@ input_source = obj(
         "partial": p("boolean", "True when a table has fewer rows than the dataset's _versions table lists, for example a committed sample.", None, [False, True]),
         "tables": tables,
         "column_status": column_status,
+        "column_independence_unproven": column_unproven,
     },
     ["dataset", "dataset_repo", "region", "game_version", "dataset_schema_version", "builder_version", "source_name", "source_repo", "source_commit", "retrieved_utc", "origin", "partial", "tables", "column_status"],
 )
@@ -458,7 +466,7 @@ scan_counts = obj(
 )
 scan_counts.update({"description": "Counts from the scan.", "examples": [{}], "x-unit": None})
 scan_source = dict(input_source)
-scan_source["properties"] = {k: v for k, v in input_source["properties"].items() if k != "column_status"}
+scan_source["properties"] = {k: v for k, v in input_source["properties"].items() if k not in ("column_status", "column_independence_unproven")}
 scan_source["required"] = [k for k in input_source["required"] if k != "column_status"]
 readings_scan = {
     "$id": BASE + "readings_scan.schema.json",

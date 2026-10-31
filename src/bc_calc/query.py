@@ -15,7 +15,9 @@ from bc_calc.errors import InputError
 from bc_calc.model import CatForm, Enemy, Levels, Magnification, Matchup, Treasures
 from bc_calc.result import Result
 
-QUERY_SCHEMA_VERSION = "1.0.0"
+QUERY_SCHEMA_VERSION = "1.1.0"
+# Earlier minor versions of the same major version are still read (additive changes only).
+READABLE_QUERY_VERSIONS = ("1.0.0", "1.1.0")
 QUANTITIES = (
     "level_multiplier",
     "cat_hp",
@@ -39,10 +41,10 @@ def evaluate(query: Mapping[str, Any]) -> Result:
     if not isinstance(query, Mapping):
         raise InputError("a query must be a JSON object; see schemas/query.schema.json")
     version = query.get("schema_version")
-    if version != QUERY_SCHEMA_VERSION:
+    if version not in READABLE_QUERY_VERSIONS:
         raise InputError(
             f"query schema_version is {version!r}, but this bc-calc reads "
-            f"{QUERY_SCHEMA_VERSION!r}. "
+            f"{', '.join(repr(v) for v in READABLE_QUERY_VERSIONS)}. "
             "What to do: set schema_version to the value above (schemas/query.schema.json)."
         )
     quantity = query.get("quantity")

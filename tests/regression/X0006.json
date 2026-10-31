@@ -47,6 +47,24 @@
     "hit_index": 0,
     "input_source": {
       "builder_version": "0.1.0",
+      "column_independence_unproven": {
+        "units.growth_pct_lv001_010": true,
+        "units.growth_pct_lv011_020": true,
+        "units.growth_pct_lv021_030": true,
+        "units.growth_pct_lv031_040": true,
+        "units.growth_pct_lv041_050": true,
+        "units.growth_pct_lv051_060": true,
+        "units.growth_pct_lv061_070": true,
+        "units.growth_pct_lv071_080": true,
+        "units.growth_pct_lv081_090": true,
+        "units.growth_pct_lv091_100": true,
+        "units.growth_pct_lv101_110": true,
+        "units.growth_pct_lv111_120": true,
+        "units.growth_pct_lv121_130": true,
+        "units.growth_pct_lv131_140": true,
+        "units.max_level": true,
+        "units.max_plus_level": true
+      },
       "column_status": {
         "units.growth_pct_lv001_010": "cross-checked",
         "units.growth_pct_lv011_020": "cross-checked",
@@ -93,7 +111,7 @@
       "plus": 0
     },
     "quantity": "cat_attack",
-    "schema_version": "1.0.0",
+    "schema_version": "1.1.0",
     "treasures": {
       "attack": 300,
       "fruit": {},
@@ -101,7 +119,7 @@
     }
   },
   "recorded_error": null,
-  "recorded_on": "2026-10-23",
+  "recorded_on": "2026-10-31",
   "recorded_value": 95,
   "regression_only": true,
   "schema_version": "1.0.0"
