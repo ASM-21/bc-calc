@@ -12,7 +12,7 @@ import json
 from pathlib import Path
 
 from bc_calc import registry
-from tests.corpus import counts
+from tests.corpus import counts, load_tier
 
 ROOT = Path(__file__).resolve().parent.parent
 SCANS = ROOT / "docs" / "scans"
@@ -95,6 +95,8 @@ CLAIMS = {
     "cases-reference": _tier("reference"),
     "cases-regression": _tier("regression"),
     "cases-wiki": _tier("wiki"),
+    "cases-reference-attack-interval": lambda: str(sum(
+        1 for c in load_tier("reference") if c.query["quantity"] == "attack_interval")),
     "cases-vectors": lambda: str(sum(counts().values())),
 }
 for _region in ("en", "jp", "kr", "tw"):

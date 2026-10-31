@@ -75,6 +75,8 @@ Status and the number of test cases in each tier that use the formula. Formula p
 | wiki (`tests/wiki/`) | <!-- claim:cases-wiki -->21<!-- /claim --> | A worked example on a Battle Cats Wiki page revision gives the same value. Agreement with the wiki's own arithmetic, not with the game. |
 | regression (`tests/regression/`) | <!-- claim:cases-regression -->200<!-- /claim --> | bc-calc gave this value before. Nothing more. |
 
+<!-- caveat:reference-partly-circular -->Of the reference cases, the <!-- claim:cases-reference-attack-interval -->12<!-- /claim --> for the attack interval (R0026 to R0037) are partly circular: their attack animation length is worked back from battlecatsinfo's own backswing column, and their inputs come from its current-version table, so they check the rule last foreswing + max(time between attacks - 1, backswing) on battlecatsinfo's data, not an independent interval. Each file says so in `inputs_from` (audit finding mi8).
+
 <!-- caveat:regression-proves-nothing -->Regression cases are bc-calc's own earlier outputs. They catch accidental changes between versions. They prove nothing about the game, and a formula never gains status from them.
 
 All <!-- claim:cases-vectors -->258<!-- /claim --> cases are also exported, with their tier, to `tests/vectors/vectors.json` for ports to other languages (docs/PORTING.md).

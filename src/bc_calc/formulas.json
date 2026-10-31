@@ -617,6 +617,16 @@
           "path": "template/js/unit.mjs",
           "tier": "S2",
           "url": "https://github.com/battlecatsinfo/battlecatsinfo.github.io"
+        },
+        {
+          "commit": "4baf8c1b468230a14f9350d646f60d888e3fe75d",
+          "licence": "MIT",
+          "lines": "140-142",
+          "name": "battlecatsinfo",
+          "note": "hpM, atkM and stageM are the stage percents divided by 100 (Q19, closed).",
+          "path": "template/js/enemy_stat_table.mjs",
+          "tier": "S2",
+          "url": "https://github.com/battlecatsinfo/battlecatsinfo.github.io"
         }
       ],
       "statement": "Enemy health on a stage: base health times the magnification. BCU truncates; battlecatsinfo rounds half up. bc-calc answers only when both give the same number.",
@@ -678,6 +688,16 @@
           "name": "battlecatsinfo",
           "note": null,
           "path": "template/js/unit.mjs",
+          "tier": "S2",
+          "url": "https://github.com/battlecatsinfo/battlecatsinfo.github.io"
+        },
+        {
+          "commit": "4baf8c1b468230a14f9350d646f60d888e3fe75d",
+          "licence": "MIT",
+          "lines": "140-142",
+          "name": "battlecatsinfo",
+          "note": "hpM, atkM and stageM are the stage percents divided by 100 (Q19, closed).",
+          "path": "template/js/enemy_stat_table.mjs",
           "tier": "S2",
           "url": "https://github.com/battlecatsinfo/battlecatsinfo.github.io"
         }
@@ -1546,7 +1566,7 @@
         }
       ],
       "limits": [
-        "bc-calc cannot check a supplied interval; its quality is the caller's source."
+        "bc-calc cannot check a supplied interval; it is only as good as the caller's own source (for example another tool), which the result's notes say."
       ],
       "open_questions": [
         "Q3"
@@ -1554,7 +1574,7 @@
       "output_unit": "frames",
       "rounding": "none",
       "sources": [],
-      "statement": "When the caller gives the attack interval in frames, bc-calc uses it as given.",
+      "statement": "When the caller gives the attack interval in frames, bc-calc uses it as given. The caller is the source of this number, so the formula has no upstream source of its own: its basis is source and its status single-source.",
       "status": "single-source",
       "title": "Attack interval supplied by the caller",
       "wiki_check": null

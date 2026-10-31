@@ -46,6 +46,7 @@ Query: `enemy_attack` (enemy_attack). Steps up to this formula, as `bc-calc expl
 - S2, Battle Cats Ultimate (BCU_java_util_common) (licence unverified): [`battle/attack/AtkModelEntity.java` lines 51](https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/attack/AtkModelEntity.java#L51) at `8920447e`
 - S2, Battle Cats Ultimate (BCU_java_util_common) (licence unverified): [`battle/attack/AtkModelEnemy.java` lines 20-21](https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/attack/AtkModelEnemy.java#L20-L21) at `8920447e`
 - S2, battlecatsinfo (licence MIT): [`template/js/unit.mjs` lines 775-786](https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/unit.mjs#L775-L786) at `4baf8c1b`
+- S2, battlecatsinfo (licence MIT): [`template/js/enemy_stat_table.mjs` lines 140-142](https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/enemy_stat_table.mjs#L140-L142) at `4baf8c1b`. hpM, atkM and stageM are the stage percents divided by 100 (Q19, closed).
 
 ## Known limits
 

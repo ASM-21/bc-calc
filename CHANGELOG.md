@@ -71,6 +71,10 @@ Breaking changes to outputs or schemas happen only in major versions.
   `column_independence_unproven`, true for each bc-dataset column labeled
   `cross-checked` on sources not shown to be independent (D41). Regression
   cases were re-recorded for the new query version; no value changed.
+- Q19 closed with battlecatsinfo's `enemy_stat_table.mjs` lines 140-142; the
+  `attack_interval_supplied` page says the caller is the source; ACCURACY.md
+  says the 12 attack-interval reference cases are partly circular (audit
+  minor findings mi7, mi8).
 
 - The query contract uses bc-dataset's names: traits (floating, traitless,
   aku, colossus, behemoth), `strong_against`, `growth_pct`, `max_level`.
