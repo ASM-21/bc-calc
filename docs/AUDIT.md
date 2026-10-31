@@ -205,3 +205,20 @@ After the audit commits, from a new clone of this repo (results recorded below t
 ---
 
 At 59ecfa8, from a new clone: `make verify` passed (ruff clean; pytest 610 passed, 3 skipped; 9 schemas and 265 data files valid; regression 200 cases; 31 formula pages; claims 49 markers and 8 caveats; examples 10 commands), and `make ship-check` printed "ship-check: ok, ready to ship". The only commit after 59ecfa8 adds this paragraph.
+
+## Post-audit changes
+
+Made by the build session on 2026-10-31, after this audit, at the orchestrator's request and on Andrew's decision of 2026-10-31 (suite-wide: agreement without shown independence is labeled `cross-checked*` everywhere). Not re-audited.
+
+| Finding | Change | Commit |
+|---|---|---|
+| MA1 | JSON results carry `independence_unproven` (true for `cross-checked*`); `status` keeps the four A3 values. Same field in `bc-calc formulas --json`. Result schema 1.1.0. | b10af37 |
+| MA3 | The seven formulas sourced from BCU plus the wiki get `independence_unproven: true`; all 21 cross-checked formulas now show `cross-checked*`, none plain `cross-checked`. D40 supersedes D36 and says what would restore plain `cross-checked` (HUMAN_VERIFICATION step 10). | 0cc258a |
+| bc-dataset columns | `input_source.column_independence_unproven`, true for every column bc-dataset labels `cross-checked` (they rest on BCU plus battlecatsinfo); a per-column field in a later bc-dataset release is read if present. Query schema 1.1.0, still reading 1.0.0 queries. Regression cases re-recorded; no value changed. ACCURACY.md sentence on dataset columns corrected (D41). | ac041a9 |
+| Q19 | Closed with `template/js/enemy_stat_table.mjs` lines 140-142 at 4baf8c1 (rechecked from raw.githubusercontent.com), added as a source of `enemy_hp` and `enemy_attack`. | e28bae1 |
+| mi7 | The `attack_interval_supplied` page says the caller is the source. | e28bae1 |
+| mi8 | ACCURACY.md says the 12 attack-interval reference cases are partly circular (caveat `reference-partly-circular`). | e28bae1 |
+
+Status counts after these changes: verified-in-game 0, cross-checked 0, cross-checked* 21, single-source 10, unverified 0.
+
+At e28bae1, from a new clone: `make verify` passed (pytest 614 passed, 3 skipped) and `make ship-check` printed "ship-check: ok, ready to ship". The only commit after e28bae1 adds this section and updates docs/PROGRESS.md.
