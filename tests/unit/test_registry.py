@@ -49,13 +49,18 @@ def test_no_unverified_formula_ships():
 
 def test_status_label_marks_unproven_independence():
     assert registry.get("strong_attack").status_label == "cross-checked*"
-    assert registry.get("cat_hp").status_label == "cross-checked"  # BCU and the wiki (D36)
+    assert registry.get("cat_hp").status_label == "cross-checked*"  # BCU and the wiki (D40)
     assert registry.get("dps").status_label == "single-source"
 
 
-def test_cross_checked_without_asterisk_needs_a_wiki_or_game_source():
-    """D36: independence is accepted only for the wiki (S3) or an in-game case (S4)."""
+def test_plain_cross_checked_needs_an_in_game_source():
+    """D40 (Andrew, 2026-10-31): agreement without shown independence is cross-checked*.
+    Today only an in-game golden case (S4) shows independence, so plain cross-checked needs one."""
     for formula in registry.formulas().values():
         if formula.status is Status.CROSS_CHECKED and not formula.independence_unproven:
-            tiers = {s["tier"] for s in formula.raw["sources"]}
-            assert tiers & {"S3", "S4"}, formula.id
+            assert "S4" in {s["tier"] for s in formula.raw["sources"]}, formula.id
+
+
+def test_wiki_formulas_say_so_in_their_note():
+    assert "Battle Cats Wiki" in registry.get("cat_hp").status_note
+    assert "battlecatsinfo" in registry.get("strong_attack").status_note

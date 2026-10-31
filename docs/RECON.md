@@ -256,7 +256,7 @@ What the pages say, against BCU (section 2) and battlecatsinfo (section 4):
 | Enemy magnification rounding | no statement found; there is no Magnification page | open (Q4, Q5) |
 | Frame rate | not covered by the pages read | open (Q10) |
 
-Effect on statuses (D36): where BCU and the wiki agree on a whole formula, the formula is `cross-checked` without the asterisk, because the spec names the wiki as the independent second source. That applies to level_multiplier, rule_truncate, treasure_factor, cat_hp, cat_attack, critical_hit and metal_hit. The fruit-treasure factors keep the asterisk, because the wiki gives only their end values. rule_round_half_up keeps it, because the wiki does not state a .5 rule. Nothing became verified-in-game: the wiki is S3, not an in-game observation.
+Effect on statuses (D36, superseded on 2026-10-31 by D40, which shows these seven as `cross-checked*` until the wiki is shown to be independent of BCU): where BCU and the wiki agree on a whole formula, the formula is `cross-checked` without the asterisk, because the spec names the wiki as the independent second source. That applies to level_multiplier, rule_truncate, treasure_factor, cat_hp, cat_attack, critical_hit and metal_hit. The fruit-treasure factors keep the asterisk, because the wiki gives only their end values. rule_round_half_up keeps it, because the wiki does not state a .5 rule. Nothing became verified-in-game: the wiki is S3, not an in-game observation.
 
 ## 10. BCU history for Witch and EVA Angel Killer (2026-10-30)
 

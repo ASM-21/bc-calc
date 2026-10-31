@@ -13,7 +13,13 @@ from functools import cache
 from importlib import resources
 from typing import Any
 
-from bc_calc.labels import CROSS_CHECKED_UNPROVEN, STATUS_EXPLANATION, Basis, Status
+from bc_calc.labels import (
+    CROSS_CHECKED_UNPROVEN,
+    CROSS_CHECKED_UNPROVEN_WIKI,
+    STATUS_EXPLANATION,
+    Basis,
+    Status,
+)
 
 
 @dataclass(frozen=True)
@@ -40,6 +46,8 @@ class Formula:
     @property
     def status_note(self) -> str:
         if self.status is Status.CROSS_CHECKED and self.independence_unproven:
+            if any(s["tier"] == "S3" for s in self.raw["sources"]):
+                return CROSS_CHECKED_UNPROVEN_WIKI
             return CROSS_CHECKED_UNPROVEN
         return STATUS_EXPLANATION[self.status]
 

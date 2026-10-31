@@ -228,7 +228,8 @@ def build() -> dict[Path, str]:
         "",
     ]
     index += [f"- `{s}`: {STATUS_EXPLANATION[s]}" for s in Status]
-    index += [f"- `cross-checked*`: {registry.CROSS_CHECKED_UNPROVEN}", "",
+    index += [f"- `cross-checked*`: {registry.CROSS_CHECKED_UNPROVEN}",
+              f"- `cross-checked*` with a wiki source: {registry.CROSS_CHECKED_UNPROVEN_WIKI}", "",
               "| Formula | Title | Status | Basis | Golden | Reference | Wiki | Regression |",
               "|---|---|---|---|---|---|---|---|"]
     acc = ["| Formula | Status | Golden | Reference | Wiki | Regression |",

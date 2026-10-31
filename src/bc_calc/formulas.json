@@ -95,7 +95,7 @@
       "basis": "derived",
       "equation": "m(L) = 1 - g[0]/100 + sum over blocks k of g[k] * (levels of L in block k) / 100",
       "id": "level_multiplier",
-      "independence_unproven": false,
+      "independence_unproven": true,
       "inputs": [
         {
           "description": "Base plus plus level.",
@@ -161,7 +161,7 @@
       "statement": "Each level adds the unit's growth percentage for its block of 10 levels; level 1 gives 1 when the first growth value is 20.",
       "status": "cross-checked",
       "title": "Level multiplier",
-      "wiki_check": "Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). The Level-up page agrees with BCU, including the start: level 1 gives the initial stat. That makes this cross-checked with the wiki as the independent second source. Its reduction-point table could not be captured."
+      "wiki_check": "Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). The Level-up page agrees with BCU, including the start: level 1 gives the initial stat. Its reduction-point table could not be captured. Shown as cross-checked* (D40): nothing yet shows that the wiki's text was worked out independently of Battle Cats Ultimate's code; evidence from the page history that it was would restore plain cross-checked."
     },
     {
       "basis": "derived",
@@ -234,7 +234,7 @@
       "basis": "derived",
       "equation": "truncate(x) = whole part of x, toward zero",
       "id": "rule_truncate",
-      "independence_unproven": false,
+      "independence_unproven": true,
       "inputs": [
         {
           "description": "level-scaled stat times treasure factor",
@@ -305,13 +305,13 @@
       "statement": "The level-scaled stat times the treasure factor is cut down to a whole number (the fraction is dropped).",
       "status": "cross-checked",
       "title": "Rule: truncate after the treasure factor",
-      "wiki_check": "Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). Confirmed by the Level-up page for the treasure step."
+      "wiki_check": "Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). Confirmed by the Level-up page for the treasure step. Shown as cross-checked* (D40): nothing yet shows that the wiki's text was worked out independently of Battle Cats Ultimate's code; evidence from the page history that it was would restore plain cross-checked."
     },
     {
       "basis": "derived",
       "equation": "f(t) = 1 + 0.005 * t = 1 + t/200",
       "id": "treasure_factor",
-      "independence_unproven": false,
+      "independence_unproven": true,
       "inputs": [
         {
           "description": "Treasure value, 0 to 300.",
@@ -382,13 +382,13 @@
       "statement": "Each treasure point adds 0.5% attack (attack treasure) or health (health treasure); 300 points give 2.5 times.",
       "status": "cross-checked",
       "title": "Attack and health treasure factor",
-      "wiki_check": "Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). Confirmed by the Level-up and Treasure pages at 100%, 200% and 300%; a treasure value of t percent gives 1 + t/200."
+      "wiki_check": "Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). Confirmed by the Level-up and Treasure pages at 100%, 200% and 300%; a treasure value of t percent gives 1 + t/200. Shown as cross-checked* (D40): nothing yet shows that the wiki's text was worked out independently of Battle Cats Ultimate's code; evidence from the page history that it was would restore plain cross-checked."
     },
     {
       "basis": "derived",
       "equation": "hp = truncate(round_half_up(base_hp * m(L)) * f(health_treasure))",
       "id": "cat_hp",
-      "independence_unproven": false,
+      "independence_unproven": true,
       "inputs": [
         {
           "description": "Health in the stat file.",
@@ -451,13 +451,13 @@
       "statement": "Cat health at a level: base health times the level multiplier, rounded half up, then times the health treasure factor, truncated.",
       "status": "cross-checked",
       "title": "Cat health",
-      "wiki_check": "Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). Confirmed by the Level-up page and its HP worked examples."
+      "wiki_check": "Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). Confirmed by the Level-up page and its HP worked examples. Shown as cross-checked* (D40): nothing yet shows that the wiki's text was worked out independently of Battle Cats Ultimate's code; evidence from the page history that it was would restore plain cross-checked."
     },
     {
       "basis": "derived",
       "equation": "atk = truncate(round_half_up(base_atk * m(L)) * f(attack_treasure))",
       "id": "cat_attack",
-      "independence_unproven": false,
+      "independence_unproven": true,
       "inputs": [
         {
           "description": "Attack of the hit in the stat file.",
@@ -520,7 +520,7 @@
       "statement": "Attack of each hit at a level: base attack times the level multiplier, rounded half up, then times the attack treasure factor, truncated.",
       "status": "cross-checked",
       "title": "Cat attack per hit",
-      "wiki_check": "Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). Confirmed by the Level-up page and its attack (AP) worked examples."
+      "wiki_check": "Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). Confirmed by the Level-up page and its attack (AP) worked examples. Shown as cross-checked* (D40): nothing yet shows that the wiki's text was worked out independently of Battle Cats Ultimate's code; evidence from the page history that it was would restore plain cross-checked."
     },
     {
       "basis": "derived",
@@ -1254,7 +1254,7 @@
       "basis": "derived",
       "equation": "damage = truncate(damage * 200/100)",
       "id": "critical_hit",
-      "independence_unproven": false,
+      "independence_unproven": true,
       "inputs": [
         {
           "description": "Damage before the critical step.",
@@ -1314,13 +1314,13 @@
       "statement": "A critical hit does double damage.",
       "status": "cross-checked",
       "title": "Critical hit",
-      "wiki_check": "Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). Confirmed by the Special Abilities page."
+      "wiki_check": "Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). Confirmed by the Special Abilities page. Shown as cross-checked* (D40): nothing yet shows that the wiki's text was worked out independently of Battle Cats Ultimate's code; evidence from the page history that it was would restore plain cross-checked."
     },
     {
       "basis": "derived",
       "equation": "damage = 1 if damage > 0",
       "id": "metal_hit",
-      "independence_unproven": false,
+      "independence_unproven": true,
       "inputs": [
         {
           "description": "Damage before the step.",
@@ -1369,7 +1369,7 @@
       "statement": "Against a Metal enemy, a hit that is not critical does 1 damage.",
       "status": "cross-checked",
       "title": "Metal enemies: hits that are not critical",
-      "wiki_check": "Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). Confirmed by the Special Abilities page."
+      "wiki_check": "Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). Confirmed by the Special Abilities page. Shown as cross-checked* (D40): nothing yet shows that the wiki's text was worked out independently of Battle Cats Ultimate's code; evidence from the page history that it was would restore plain cross-checked."
     },
     {
       "basis": "derived",

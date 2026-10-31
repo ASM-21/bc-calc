@@ -9,17 +9,18 @@ Statuses (CLAUDE.md A3):
 - `single-source`: Only one source supports it so far.
 - `unverified`: Plausible, but no source supports it yet; disabled.
 - `cross-checked*`: Two sources agree (Battle Cats Ultimate and battlecatsinfo), but their independence is not proven (docs/OPEN_QUESTIONS.md Q2).
+- `cross-checked*` with a wiki source: Battle Cats Ultimate and the Battle Cats Wiki agree (and battlecatsinfo, where listed), but nothing shows the wiki worked its formulas out independently of Battle Cats Ultimate (docs/DECISIONS.md D40).
 
 | Formula | Title | Status | Basis | Golden | Reference | Wiki | Regression |
 |---|---|---|---|---|---|---|---|
 | [`frame_rate`](formulas/frame_rate.md) | Frame rate | `cross-checked*` | `derived` | 0 | 0 | 0 | 0 |
 | [`level_total`](formulas/level_total.md) | Level used for scaling | `cross-checked*` | `derived` | 0 | 25 | 21 | 179 |
-| [`level_multiplier`](formulas/level_multiplier.md) | Level multiplier | `cross-checked` | `derived` | 0 | 25 | 21 | 179 |
+| [`level_multiplier`](formulas/level_multiplier.md) | Level multiplier | `cross-checked*` | `derived` | 0 | 25 | 21 | 179 |
 | [`rule_round_half_up`](formulas/rule_round_half_up.md) | Rule: round half up | `cross-checked*` | `derived` | 0 | 21 | 21 | 179 |
-| [`rule_truncate`](formulas/rule_truncate.md) | Rule: truncate after the treasure factor | `cross-checked` | `derived` | 0 | 21 | 21 | 179 |
-| [`treasure_factor`](formulas/treasure_factor.md) | Attack and health treasure factor | `cross-checked` | `derived` | 0 | 21 | 21 | 179 |
-| [`cat_hp`](formulas/cat_hp.md) | Cat health | `cross-checked` | `derived` | 0 | 7 | 16 | 80 |
-| [`cat_attack`](formulas/cat_attack.md) | Cat attack per hit | `cross-checked` | `derived` | 0 | 14 | 5 | 99 |
+| [`rule_truncate`](formulas/rule_truncate.md) | Rule: truncate after the treasure factor | `cross-checked*` | `derived` | 0 | 21 | 21 | 179 |
+| [`treasure_factor`](formulas/treasure_factor.md) | Attack and health treasure factor | `cross-checked*` | `derived` | 0 | 21 | 21 | 179 |
+| [`cat_hp`](formulas/cat_hp.md) | Cat health | `cross-checked*` | `derived` | 0 | 7 | 16 | 80 |
+| [`cat_attack`](formulas/cat_attack.md) | Cat attack per hit | `cross-checked*` | `derived` | 0 | 14 | 5 | 99 |
 | [`enemy_magnification`](formulas/enemy_magnification.md) | Stage magnification as a multiplier | `single-source` | `derived` | 0 | 0 | 0 | 0 |
 | [`enemy_hp`](formulas/enemy_hp.md) | Enemy health under magnification | `cross-checked*` | `derived` | 0 | 0 | 0 | 0 |
 | [`enemy_attack`](formulas/enemy_attack.md) | Enemy attack under magnification | `cross-checked*` | `derived` | 0 | 0 | 0 | 0 |
@@ -31,8 +32,8 @@ Statuses (CLAUDE.md A3):
 | [`resistant_defense`](formulas/resistant_defense.md) | Resistant: share of damage taken | `cross-checked*` | `derived` | 0 | 0 | 0 | 0 |
 | [`insanely_tough_defense`](formulas/insanely_tough_defense.md) | Insanely Tough: share of damage taken | `cross-checked*` | `derived` | 0 | 0 | 0 | 0 |
 | [`damage_multiplier_step`](formulas/damage_multiplier_step.md) | Rule: truncate after each damage multiplier | `single-source` | `derived` | 0 | 0 | 0 | 6 |
-| [`critical_hit`](formulas/critical_hit.md) | Critical hit | `cross-checked` | `derived` | 0 | 0 | 0 | 0 |
-| [`metal_hit`](formulas/metal_hit.md) | Metal enemies: hits that are not critical | `cross-checked` | `derived` | 0 | 0 | 0 | 0 |
+| [`critical_hit`](formulas/critical_hit.md) | Critical hit | `cross-checked*` | `derived` | 0 | 0 | 0 | 0 |
+| [`metal_hit`](formulas/metal_hit.md) | Metal enemies: hits that are not critical | `cross-checked*` | `derived` | 0 | 0 | 0 | 0 |
 | [`hit_damage`](formulas/hit_damage.md) | Damage of one hit | `single-source` | `derived` | 0 | 0 | 0 | 19 |
 | [`hit_timing`](formulas/hit_timing.md) | When each hit lands | `single-source` | `derived` | 0 | 12 | 0 | 19 |
 | [`burst_damage`](formulas/burst_damage.md) | Burst damage of one attack | `single-source` | `derived` | 0 | 0 | 0 | 19 |

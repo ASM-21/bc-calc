@@ -2,7 +2,7 @@
 
 How far each output of bc-calc can be trusted (CLAUDE.md A3). The status of every formula is set in one place, `src/bc_calc/formulas.json`, and every number on this page comes from `make claims` or from `tools/formula_docs.py`.
 
-Short version: no formula has been checked against the game yet. The level, treasure, critical and Metal formulas agree between Battle Cats Ultimate and the Battle Cats Wiki. Most others agree between two programs, Battle Cats Ultimate and battlecatsinfo. The damage order and attack timing rest on Battle Cats Ultimate alone. Where the sources disagree, bc-calc gives no number.
+Short version: no formula has been checked against the game yet. The level, treasure, critical and Metal formulas agree between Battle Cats Ultimate and the Battle Cats Wiki; most others agree between two programs, Battle Cats Ultimate and battlecatsinfo. In neither case is the second source shown to be independent of Battle Cats Ultimate, so all of them are `cross-checked*` (Andrew's decision of 2026-10-31, docs/DECISIONS.md D40). The damage order and attack timing rest on Battle Cats Ultimate alone. Where the sources disagree, bc-calc gives no number.
 
 ## Status counts
 
@@ -11,14 +11,14 @@ Formulas in the registry: <!-- claim:formulas-total -->31<!-- /claim -->.
 | Status | Formulas | What it means |
 |---|---|---|
 | verified-in-game | <!-- claim:formulas-verified-in-game -->0<!-- /claim --> | Matches a value a person saw in the game, stored in tests/golden/. |
-| cross-checked | <!-- claim:formulas-cross-checked -->7<!-- /claim --> | Two independent sources agree: Battle Cats Ultimate and a wiki page revision. |
-| cross-checked* | <!-- claim:formulas-cross-checked-star -->14<!-- /claim --> | Battle Cats Ultimate and battlecatsinfo agree, but their independence is not proven. |
+| cross-checked | <!-- claim:formulas-cross-checked -->0<!-- /claim --> | Two sources agree and are shown to be independent. None is, yet. |
+| cross-checked* | <!-- claim:formulas-cross-checked-star -->21<!-- /claim --> | Two sources agree (Battle Cats Ultimate with battlecatsinfo, or with the Battle Cats Wiki), but the second is not shown to be independent of Battle Cats Ultimate. |
 | single-source | <!-- claim:formulas-single-source -->10<!-- /claim --> | Only one source supports it so far (Battle Cats Ultimate, or the caller's own number). |
 | unverified | <!-- claim:formulas-unverified -->0<!-- /claim --> | Plausible, no source. These would ship disabled; there are none. |
 
-<!-- caveat:cross-checked-asterisk -->`cross-checked*` means two implementations agree, Battle Cats Ultimate and battlecatsinfo, but nobody has shown that battlecatsinfo worked its formulas out independently of Battle Cats Ultimate (docs/OPEN_QUESTIONS.md Q2). If it did not, those formulas are really single-source. A Miraheze wiki read or an in-game golden case would settle each one.
+<!-- caveat:cross-checked-asterisk -->`cross-checked*` means two sources agree, Battle Cats Ultimate and either battlecatsinfo or the Battle Cats Wiki, but nobody has shown that the second source worked its formulas out independently of Battle Cats Ultimate (docs/OPEN_QUESTIONS.md Q2, docs/DECISIONS.md D40). If it did not, those formulas are really single-source. An in-game golden case, or evidence that the source worked independently, would settle each one. JSON results say this with `"status": "cross-checked"` and `"independence_unproven": true`.
 
-A result's status is the weakest status of the formulas its steps used. So health and attack show `cross-checked*`: their formulas are confirmed by the wiki, but the rule for a value ending in exactly .5 is not stated there. Hit damage, burst damage and DPS are `single-source`: the order of the damage multipliers and the truncation after each one come from Battle Cats Ultimate only, and the attack interval uses its backswing rule.
+A result's status is the weakest status of the formulas its steps used. So health and attack show `cross-checked*`: the wiki and battlecatsinfo agree with Battle Cats Ultimate on them, but neither is shown to be independent of it. Hit damage, burst damage and DPS are `single-source`: the order of the damage multipliers and the truncation after each one come from Battle Cats Ultimate only, and the attack interval uses its backswing rule.
 
 Basis of each output:
 
@@ -35,12 +35,12 @@ Status and the number of test cases in each tier that use the formula. Formula p
 |---|---|---|---|---|---|
 | [`frame_rate`](formulas/frame_rate.md) | `cross-checked*` | 0 | 0 | 0 | 0 |
 | [`level_total`](formulas/level_total.md) | `cross-checked*` | 0 | 25 | 21 | 179 |
-| [`level_multiplier`](formulas/level_multiplier.md) | `cross-checked` | 0 | 25 | 21 | 179 |
+| [`level_multiplier`](formulas/level_multiplier.md) | `cross-checked*` | 0 | 25 | 21 | 179 |
 | [`rule_round_half_up`](formulas/rule_round_half_up.md) | `cross-checked*` | 0 | 21 | 21 | 179 |
-| [`rule_truncate`](formulas/rule_truncate.md) | `cross-checked` | 0 | 21 | 21 | 179 |
-| [`treasure_factor`](formulas/treasure_factor.md) | `cross-checked` | 0 | 21 | 21 | 179 |
-| [`cat_hp`](formulas/cat_hp.md) | `cross-checked` | 0 | 7 | 16 | 80 |
-| [`cat_attack`](formulas/cat_attack.md) | `cross-checked` | 0 | 14 | 5 | 99 |
+| [`rule_truncate`](formulas/rule_truncate.md) | `cross-checked*` | 0 | 21 | 21 | 179 |
+| [`treasure_factor`](formulas/treasure_factor.md) | `cross-checked*` | 0 | 21 | 21 | 179 |
+| [`cat_hp`](formulas/cat_hp.md) | `cross-checked*` | 0 | 7 | 16 | 80 |
+| [`cat_attack`](formulas/cat_attack.md) | `cross-checked*` | 0 | 14 | 5 | 99 |
 | [`enemy_magnification`](formulas/enemy_magnification.md) | `single-source` | 0 | 0 | 0 | 0 |
 | [`enemy_hp`](formulas/enemy_hp.md) | `cross-checked*` | 0 | 0 | 0 | 0 |
 | [`enemy_attack`](formulas/enemy_attack.md) | `cross-checked*` | 0 | 0 | 0 | 0 |
@@ -52,8 +52,8 @@ Status and the number of test cases in each tier that use the formula. Formula p
 | [`resistant_defense`](formulas/resistant_defense.md) | `cross-checked*` | 0 | 0 | 0 | 0 |
 | [`insanely_tough_defense`](formulas/insanely_tough_defense.md) | `cross-checked*` | 0 | 0 | 0 | 0 |
 | [`damage_multiplier_step`](formulas/damage_multiplier_step.md) | `single-source` | 0 | 0 | 0 | 6 |
-| [`critical_hit`](formulas/critical_hit.md) | `cross-checked` | 0 | 0 | 0 | 0 |
-| [`metal_hit`](formulas/metal_hit.md) | `cross-checked` | 0 | 0 | 0 | 0 |
+| [`critical_hit`](formulas/critical_hit.md) | `cross-checked*` | 0 | 0 | 0 | 0 |
+| [`metal_hit`](formulas/metal_hit.md) | `cross-checked*` | 0 | 0 | 0 | 0 |
 | [`hit_damage`](formulas/hit_damage.md) | `single-source` | 0 | 0 | 0 | 19 |
 | [`hit_timing`](formulas/hit_timing.md) | `single-source` | 0 | 12 | 0 | 19 |
 | [`burst_damage`](formulas/burst_damage.md) | `single-source` | 0 | 0 | 0 | 19 |

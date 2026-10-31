@@ -39,6 +39,12 @@ STATUS_EXPLANATION = {
     Status.UNVERIFIED: "Plausible, but no source supports it yet; disabled.",
 }
 
+CROSS_CHECKED_UNPROVEN_WIKI = (
+    "Battle Cats Ultimate and the Battle Cats Wiki agree (and battlecatsinfo, where listed), "
+    "but nothing shows the wiki worked its formulas out independently of Battle Cats Ultimate "
+    "(docs/DECISIONS.md D40)."
+)
+
 CROSS_CHECKED_UNPROVEN = (
     "Two sources agree (Battle Cats Ultimate and battlecatsinfo), but their independence "
     "is not proven (docs/OPEN_QUESTIONS.md Q2)."

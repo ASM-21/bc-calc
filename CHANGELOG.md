@@ -63,6 +63,10 @@ Breaking changes to outputs or schemas happen only in major versions.
   independent (the text output's `cross-checked*`). `status` keeps the four
   A3 values. `bc-calc formulas --json` carries the same field. Audit finding
   MA1.
+- The seven formulas sourced from Battle Cats Ultimate and the Battle Cats
+  Wiki are now `cross-checked*`: nothing shows the wiki worked independently
+  of Battle Cats Ultimate (Andrew's decision of 2026-10-31, D40; audit finding
+  MA3). No formula is plain `cross-checked` now.
 
 - The query contract uses bc-dataset's names: traits (floating, traitless,
   aku, colossus, behemoth), `strong_against`, `growth_pct`, `max_level`.

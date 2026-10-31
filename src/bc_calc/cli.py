@@ -21,7 +21,12 @@ from typing import Any
 from bc_calc import __version__, registry
 from bc_calc.dataset import CAT_COLUMNS, ENEMY_COLUMNS, Dataset, DatasetError
 from bc_calc.errors import BcCalcError, InputError, UnsupportedMechanic
-from bc_calc.labels import CROSS_CHECKED_UNPROVEN, STATUS_EXPLANATION, Status
+from bc_calc.labels import (
+    CROSS_CHECKED_UNPROVEN,
+    CROSS_CHECKED_UNPROVEN_WIKI,
+    STATUS_EXPLANATION,
+    Status,
+)
 from bc_calc.query import QUERY_SCHEMA_VERSION, evaluate
 from bc_calc.result import Result, exact_text, source_line
 
@@ -402,6 +407,7 @@ def cmd_formulas(args: argparse.Namespace) -> int:
     for status in Status:
         print(f"{status}: {STATUS_EXPLANATION[status]}")
     print(f"cross-checked*: {CROSS_CHECKED_UNPROVEN}")
+    print(f"cross-checked* (with a wiki source): {CROSS_CHECKED_UNPROVEN_WIKI}")
     print("Formula pages: docs/FORMULAS.md")
     return EXIT_OK
 
