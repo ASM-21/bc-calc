@@ -1,10 +1,10 @@
 {
   "dataset_repo": "https://github.com/ASM-21/bc-dataset",
-  "note": "asset_url is null while releases are not published (decision D-3). The sha256 is what the published zip will have, since builds are deterministic.",
+  "note": "asset_url is null while releases are not published (decision D-3). The sha256 is that of the zip built in the same run; the zip includes the retrieval time, so a later rebuild of the same source has a different hash. A published release is never replaced, and its entry is kept.",
   "regions": {
     "en": {
       "asset_name": "bc-dataset-en-14.7.0.zip",
-      "asset_sha256": "f1e5b808899c01f662db5b7f92fcdd94ced92af5503af3c16ffdd65fedd1c982",
+      "asset_sha256": "db84b61b243109f35602c2099bb3b89084cd262b31de4a2c8ad2727e27c5cfe9",
       "asset_url": null,
       "game_version": "14.7.0",
       "published": false,
@@ -14,7 +14,7 @@
     },
     "jp": {
       "asset_name": "bc-dataset-jp-15.0.0.zip",
-      "asset_sha256": "f17c5b4b2dcbc1439a9cd5348b4156dc39f7f6d12680ee4bfcf537d144822787",
+      "asset_sha256": "fefd314217ccac5a47499f7fe4e34aaa9779e8cf733fad590684c4700357de2d",
       "asset_url": null,
       "game_version": "15.0.0",
       "published": false,
@@ -24,7 +24,7 @@
     },
     "kr": {
       "asset_name": "bc-dataset-kr-14.7.0.zip",
-      "asset_sha256": "5e32ae1df13794adb7407b3b2b81e2b2230b09123fc7702acf17e856a6879227",
+      "asset_sha256": "166ba44850978c862718e1711a2eb5d9bda706a4b1f3b7642015c2773e9009c0",
       "asset_url": null,
       "game_version": "14.7.0",
       "published": false,
@@ -34,7 +34,7 @@
     },
     "tw": {
       "asset_name": "bc-dataset-tw-14.7.0.zip",
-      "asset_sha256": "e08a323e9b0d3aa378fb124ccf28e066c08bb623f7660b5b5715203f633efa3f",
+      "asset_sha256": "f51e7b8cfe0f304c556d10ac42861935ec5f55275f0d0dea79e853c936acba99",
       "asset_url": null,
       "game_version": "14.7.0",
       "published": false,
@@ -43,5 +43,5 @@
       "tag": "tw-14.7.0"
     }
   },
-  "schema_version": "1.0.0"
+  "schema_version": "1.2.0"
 }
