@@ -71,6 +71,12 @@ Breaking changes to outputs or schemas happen only in major versions.
   `column_independence_unproven`, true for each bc-dataset column labeled
   `cross-checked` on sources not shown to be independent (D41). Regression
   cases were re-recorded for the new query version; no value changed.
+- bc-dataset inputs refreshed to 04eb5bc (table schema 1.2.0): bc-calc reads
+  its per-column `independence_unproven` field; the vendored sample is
+  refreshed; growth, ability and enemy trait columns now come labeled
+  `single-source`. Regression cases re-recorded for the new input labels and
+  table hashes; no value changed. Readings scans rerun on the new dev-only
+  builds and now record the zip's SHA-256 (scan schema 1.1.0).
 - Q19 closed with battlecatsinfo's `enemy_stat_table.mjs` lines 140-142; the
   `attack_interval_supplied` page says the caller is the source; ACCURACY.md
   says the 12 attack-interval reference cases are partly circular (audit

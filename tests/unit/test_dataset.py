@@ -39,7 +39,7 @@ def test_fixture_matches_its_provenance():
 
 def test_open_sample_folder():
     ds = Dataset.open(SAMPLE)
-    assert (ds.region, ds.game_version, ds.schema_version) == ("en", "14.7.0", "1.0.0")
+    assert (ds.region, ds.game_version, ds.schema_version) == ("en", "14.7.0", "1.2.0")
     assert ds.partial is True  # 20 rows, while _versions lists the full tables
     assert ds.origin == "bc-dataset-sample-en"
 
@@ -262,17 +262,33 @@ def test_full_release_loads_every_form_and_enemy():
         Enemy.from_dict(ds.enemy(enemy_id))
 
 
-def test_a_per_column_independence_field_is_read(tmp_path):
+def test_the_per_column_independence_field_is_read(tmp_path):
+    """bc-dataset 1.2.0 publishes independence_unproven per column (its D-41)."""
     ds = _copy(tmp_path)
 
-    def add_field(rows):
-        head = rows[0] + ["independence_unproven"]
-        i_t, i_n = head.index("table"), head.index("name")
-        body = [r + ["false" if (r[i_t], r[i_n]) == ("units", "max_level") else "true"]
-                for r in rows[1:]]
-        return [head] + body
+    def clear_max_level(rows):
+        head = rows[0]
+        i_t, i_n, i_f = head.index("table"), head.index("name"), head.index("independence_unproven")
+        for r in rows[1:]:
+            if (r[i_t], r[i_n]) == ("units", "max_level"):
+                r[i_f] = "false"
+        return rows
 
-    _rewrite(ds / "_columns.csv", add_field)  # the sample is partial: no hash check
+    _rewrite(ds / "_columns.csv", clear_max_level)  # the sample is partial: no hash check
     source = Dataset.open(ds).input_source(CAT_COLUMNS)
+    assert source["column_status"]["units.max_level"] == "cross-checked"
     assert source["column_independence_unproven"]["units.max_level"] is False
     assert source["column_independence_unproven"]["units.max_plus_level"] is True
+
+
+def test_without_the_field_cross_checked_columns_fall_back_to_unproven(tmp_path):
+    """Inputs older than bc-dataset 1.2.0 have no per-column field (D41 fallback)."""
+    ds = _copy(tmp_path)
+
+    def drop_field(rows):
+        i = rows[0].index("independence_unproven")
+        return [r[:i] + r[i + 1:] for r in rows]
+
+    _rewrite(ds / "_columns.csv", drop_field)
+    source = Dataset.open(ds).input_source(CAT_COLUMNS)
+    assert source["column_independence_unproven"]["units.max_level"] is True

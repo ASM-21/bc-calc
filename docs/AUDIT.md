@@ -222,3 +222,16 @@ Made by the build session on 2026-10-31, after this audit, at the orchestrator's
 Status counts after these changes: verified-in-game 0, cross-checked 0, cross-checked* 21, single-source 10, unverified 0.
 
 At e28bae1, from a new clone: `make verify` passed (pytest 614 passed, 3 skipped) and `make ship-check` printed "ship-check: ok, ready to ship". The only commit after e28bae1 adds this section and updates docs/PROGRESS.md.
+
+### New bc-dataset inputs (2026-11-01)
+
+The orchestrator copied bc-dataset 04eb5bc into docs/inputs/bc-dataset/ (db4f8ad): table schema 1.2.0, a per-column `independence_unproven` field, nyanko no longer counted as a source, new `stages` and `stage_spawns` tables.
+
+| Item | Change | Commit |
+|---|---|---|
+| Per-column independence | `input_source.column_independence_unproven` now comes from bc-dataset's own `independence_unproven` field; the D41 blanket rule is only the fallback for older inputs. Tests for both paths. | see below |
+| Status changes in the columns bc-calc reads | 14 stat columns `cross-checked*`; 37 moved from `cross-checked` to `single-source` (growth values, ability rows, enemy traits); 10 target-trait columns unchanged `single-source`. ACCURACY.md and DATASET.md say so, with the counts as claims from the committed registry copy (D42). No formula status in bc-calc changes. | see below |
+| Vendored sample | `fixtures/bc-dataset-sample-en/` refreshed from the new samples, with its PROVENANCE.json. Re-recorded because of it: the 200 regression cases (their `input_source` labels, table hashes and retrieval time; no recorded value or error changed) and one test's expected table schema version (1.0.0 to 1.2.0). No test was weakened. | see below |
+| MA4 reproducibility | `docs/scans/` rerun on the new dev-only zips; each summary now records the zip's name and SHA-256 (scan schema 1.1.0). tests/golden/CANDIDATES.md rechecked against the new en zip (SHA-256 b94acba2...d29a): all 30 rows unchanged. The zips are still not published, so a reader can check a hash but not yet download the file. | see below |
+
+All of these are in the commit that adds this subsection; `git log -1 -- docs/AUDIT.md` names it.

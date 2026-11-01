@@ -9,6 +9,7 @@ Status: STAGE 3 COMPLETE
 - Fixed with tests: 92b2bc8, d0b605c, 4cca90a, b4cc5ad, 03af806, e8bdcd8, d72a28c.
 - Open, for Andrew: MA1 (JSON `status` drops the `cross-checked*` flag; must fix before release), MA3 (D36: is the wiki independent of BCU), MA4 (publish bc-dataset), MA5 (an in-game look at an answered .5 point). Browser and in-game tasks are listed in docs/AUDIT.md, "Needs a browser or a human".
 - Post-audit, 2026-10-31 (docs/AUDIT.md, "Post-audit changes"): MA1 fixed (JSON `independence_unproven`); MA3 settled by Andrew's decision (D40): all 21 cross-checked formulas show `cross-checked*`; bc-dataset columns flagged the same way (D41); Q19 closed; mi7 and mi8 done. Still open: MA4 (publish bc-dataset), MA5 (an in-game look at an answered .5 point), the wiki page history (HUMAN_VERIFICATION step 10).
+- 2026-11-01: new bc-dataset inputs (04eb5bc, table schema 1.2.0) taken in: per-column independence flag read, sample refreshed, scans and CANDIDATES rechecked with zip hashes (D42; docs/AUDIT.md, "New bc-dataset inputs").
 - The Stage 2 notes below are kept as written. Its acceptance items 2, 5 and 6 were partly met when audited (docs/AUDIT.md step 2).
 
 ## Stage 2 record

@@ -99,6 +99,32 @@ CLAIMS = {
         1 for c in load_tier("reference") if c.query["quantity"] == "attack_interval")),
     "cases-vectors": lambda: str(sum(counts().values())),
 }
+def _input_columns() -> dict[str, int]:
+    """Labels of the bc-dataset columns bc-calc reads, from the committed registry copy."""
+    import yaml
+
+    from bc_calc.dataset import CAT_COLUMNS, ENEMY_COLUMNS
+
+    registry_copy = yaml.safe_load(
+        (ROOT / "docs" / "inputs" / "bc-dataset" / "columns.yml").read_text(encoding="utf-8"))
+    rows = {(c["table"], c["name"]): c for c in registry_copy["columns"]}
+    out = {"total": 0, "cross-checked*": 0, "cross-checked": 0, "single-source": 0, "other": 0}
+    for key in dict.fromkeys(CAT_COLUMNS + ENEMY_COLUMNS):
+        row = rows[key]
+        out["total"] += 1
+        label = row["verification"]
+        if label == "cross-checked":
+            label = "cross-checked*" if row.get("independence_unproven", True) else label
+        out[label if label in out else "other"] += 1
+    return out
+
+
+CLAIMS["input-columns-total"] = lambda: str(_input_columns()["total"])
+CLAIMS["input-columns-cross-checked-star"] = lambda: str(_input_columns()["cross-checked*"])
+CLAIMS["input-columns-cross-checked"] = lambda: str(_input_columns()["cross-checked"])
+CLAIMS["input-columns-single-source"] = lambda: str(_input_columns()["single-source"])
+CLAIMS["input-columns-other"] = lambda: str(_input_columns()["other"])
+
 for _region in ("en", "jp", "kr", "tw"):
     CLAIMS[f"scan-{_region}-version"] = _scan_version(_region)
     CLAIMS[f"scan-{_region}-share"] = _scan_share(_region)

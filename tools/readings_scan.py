@@ -22,6 +22,7 @@ Exit codes: 0 ok, 2 the dataset could not be read.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 from collections import Counter
@@ -104,8 +105,12 @@ def main(argv: list[str] | None = None) -> int:
         source = ds.input_source()
         source.pop("column_status")
         source.pop("column_independence_unproven")
+        zip_sha = (hashlib.sha256(Path(path).read_bytes()).hexdigest()
+                   if Path(path).is_file() else None)
         summary = {
-            "schema_version": "1.0.0",
+            "schema_version": "1.1.0",
+            "release_zip": Path(path).name,
+            "release_zip_sha256": zip_sha,
             "bc_calc_version": __version__,
             "scanned_utc": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "treasures": list(TREASURES),

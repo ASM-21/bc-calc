@@ -394,12 +394,16 @@ class Dataset:
 def _independence_unproven(row: Mapping[str, str]) -> bool:
     """For a column bc-dataset labels cross-checked: are its sources shown to be independent?
 
-    bc-dataset 1.0.0 has no field for this, and its cross-checked columns rest on BCU and
-    battlecatsinfo, whose independence is not shown (docs/DECISIONS.md D41), so the answer
-    is True. A later release may carry a per-column independence_unproven field
-    (true or false); bc-calc reads it when present and treats anything else as True.
+    bc-dataset table schema 1.2.0 and later publish a per-column independence_unproven
+    field in _columns (true or false), and bc-calc reads it. Older inputs have no such
+    field; their cross-checked columns rest on BCU and battlecatsinfo, whose independence
+    is not shown, so the fallback is True (docs/DECISIONS.md D41). Only an explicit
+    "false" clears the flag.
     """
-    return row.get("independence_unproven", "true").strip().lower() != "false"
+    value = row.get("independence_unproven")
+    if value is None or value.strip() == "":
+        return True
+    return value.strip().lower() != "false"
 
 
 def _int(row: Mapping[str, str], column: str) -> int:

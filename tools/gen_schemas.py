@@ -477,12 +477,14 @@ readings_scan = {
         {
             "schema_version": SV,
             "bc_calc_version": p("string", "bc-calc version that ran the scan.", None, ["0.1.0"]),
+            "release_zip": p("string", "File name of the bc-dataset release zip scanned. Added in 1.1.0.", None, ["bc-dataset-en-14.7.0.zip"]),
+            "release_zip_sha256": p(["string", "null"], "SHA-256 of that zip, so a reader can check they scan the same file; null when a folder was scanned. Added in 1.1.0.", None, ["b94acba26486a9bf2dc7b292a4416307f88acc0169a24c4cf83098157068d29a"], pattern="^[0-9a-f]{64}$"),
             "scanned_utc": p("string", "When the scan ran, ISO 8601 UTC.", "utc", ["2026-10-23T13:40:00Z"]),
             "treasures": p("array", "Attack and health treasure values scanned.", "treasure", [[0, 300]], items={"type": "integer"}),
             "input_source": scan_source,
             "counts": scan_counts,
         },
-        ["schema_version", "bc_calc_version", "scanned_utc", "treasures", "input_source", "counts"],
+        ["schema_version", "bc_calc_version", "release_zip", "release_zip_sha256", "scanned_utc", "treasures", "input_source", "counts"],
     ),
 }
 

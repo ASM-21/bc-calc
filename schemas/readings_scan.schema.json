@@ -266,6 +266,26 @@
       "type": "object",
       "x-unit": null
     },
+    "release_zip": {
+      "description": "File name of the bc-dataset release zip scanned. Added in 1.1.0.",
+      "examples": [
+        "bc-dataset-en-14.7.0.zip"
+      ],
+      "type": "string",
+      "x-unit": null
+    },
+    "release_zip_sha256": {
+      "description": "SHA-256 of that zip, so a reader can check they scan the same file; null when a folder was scanned. Added in 1.1.0.",
+      "examples": [
+        "b94acba26486a9bf2dc7b292a4416307f88acc0169a24c4cf83098157068d29a"
+      ],
+      "pattern": "^[0-9a-f]{64}$",
+      "type": [
+        "string",
+        "null"
+      ],
+      "x-unit": null
+    },
     "scanned_utc": {
       "description": "When the scan ran, ISO 8601 UTC.",
       "examples": [
@@ -301,6 +321,8 @@
   "required": [
     "schema_version",
     "bc_calc_version",
+    "release_zip",
+    "release_zip_sha256",
     "scanned_utc",
     "treasures",
     "input_source",
