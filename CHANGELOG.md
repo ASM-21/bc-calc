@@ -7,6 +7,8 @@ Breaking changes to outputs or schemas happen only in major versions.
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-11-02
+
 ### Added
 
 - Shared tools in `tools/`: claims checker, console example runner, schema
