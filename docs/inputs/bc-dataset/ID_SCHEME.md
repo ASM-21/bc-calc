@@ -10,11 +10,11 @@ Sources are cited in registry/columns.yml under each key column. "BCU" is Battle
 |---|---|---|---|
 | `region` | string | `en`, `jp`, `kr` or `tw`, from the BCData folder name (for example `14.7.0en`). | single-source (BCData layout) |
 | `game_version` | string | The version part of the folder name, as written, for example `14.7.0`. Compare as integer tuples. | single-source |
-| `unit_id` | integer | The number in the raw file name `unitNNN.csv` minus 1. The Cat, `unit001.csv`, is `unit_id` 0. | cross-checked\*: BCU reads unit folder N as unit N and file `unit` + N + 1; battlecatsinfo's id 0 is the Cat (decision D-6) |
+| `unit_id` | integer | The number in the raw file name `unitNNN.csv` minus 1. The Cat, `unit001.csv`, is `unit_id` 0. | single-source (agrees with battlecatsinfo, a consistency check, D-53): BCU reads unit folder N as unit N and file `unit` + N + 1; battlecatsinfo's id 0 is the Cat (decision D-6) |
 | `form` | integer | Row k of `unitNNN.csv` is form k: 0 normal, 1 evolved, 2 true, 3 ultra. | single-source: BCU (form i reads row i); nyanko says the same ("each row describes one form in ascending order beginning with the normal form") but does not count (D-29) |
 | `enemy_id` | integer | Row k of `t_unit.csv` after its 2 header lines. | single-source: BCU skips 2 lines; nyanko `HEADER_LINES = 2` agrees but does not count (D-29). The enemy value check against battlecatsinfo (100% on 750 enemies) uses this numbering. |
-| `stage_id` | string | `<family>-<map>-<stage>` from the raw file name `stage<family><map>_<stage>.csv`, with the map as 3 digits and the stage as written in the file name (2 digits, or 3 for stage numbers above 99, such as `L-000-100` for `stageL000_100.csv`), for example `RS-000-00` for `stageRS000_00.csv`. See "Stages" below. | cross-checked\*: BCU splits the file name into map and stage (MapColc.java lines 1388 to 1392); battlecatsinfo's stages with the same map and stage numbers hold the same enemy lists, family by family |
-| `line_index` | integer | Position of a spawn line in its stage file, from 0, in file order. | cross-checked\*: BCU reads the lines in this order (and stores them reversed); battlecatsinfo lists them in file order |
+| `stage_id` | string | `<family>-<map>-<stage>` from the raw file name `stage<family><map>_<stage>.csv`, with the map as 3 digits and the stage as written in the file name (2 digits, or 3 for stage numbers above 99, such as `L-000-100` for `stageL000_100.csv`), for example `RS-000-00` for `stageRS000_00.csv`. See "Stages" below. | single-source (agrees with battlecatsinfo, a consistency check, D-53): BCU splits the file name into map and stage (MapColc.java lines 1388 to 1392); battlecatsinfo's stages with the same map and stage numbers hold the same enemy lists, family by family |
+| `line_index` | integer | Position of a spawn line in its stage file, from 0, in file order. | single-source (agrees with battlecatsinfo, a consistency check, D-53): BCU reads the lines in this order (and stores them reversed); battlecatsinfo lists them in file order |
 
 IDs never change across versions or regions. A region that lacks an ID simply has no row for it. Regional differences are rows with a different `region` value, never different IDs.
 
@@ -33,6 +33,12 @@ Note for people coming from other tools: some tools number units from 1 (for exa
 | `names` | region, lang, entity_type, unit_id, form, enemy_id, stage_id | unit names -> unit_forms; enemy names -> enemies; stage names -> stages |
 | `stages` | region, stage_id | |
 | `stage_spawns` | region, stage_id, line_index | region, stage_id -> stages; region, enemy_id -> enemies |
+| `stage_families` | region, stage_family | every family in `stages` has a row, and no other (gate) |
+| `stage_maps` | region, stage_family, map_index | the family and map have rows in `stages` (gate) |
+| `stage_restrictions` | region, stage_id, rule_index | region, stage_id -> stages; region, unit_group_id -> unit_groups (when not empty) |
+| `unit_groups` | region, unit_group_id | |
+| `unit_group_members` | region, unit_group_id, unit_id | region, unit_group_id -> unit_groups; region, unit_id -> units |
+| `enemy_abilities` | region, enemy_id, ability | region, enemy_id -> enemies |
 
 `names` leaves the keys of the other entity types empty: enemy names have no `unit_id`, `form` or `stage_id`; unit names have no `enemy_id` or `stage_id`; stage names have only `stage_id`.
 
@@ -64,16 +70,39 @@ A unit form's name is the first field of its row in `Unit_Explanation<N>_<lang>.
 
 `unit_form_abilities.ability` takes one of the <!-- claim:ability-count -->47<!-- /claim --> keys in the `abilities` list of registry/columns.yml. Each key is a label chosen for this dataset, with the raw index, presence rule and sources next to it. Keys are stable: a key is never reused for a different meaning.
 
+`enemy_abilities.ability` takes one of the <!-- claim:enemy-ability-count -->35<!-- /claim --> keys in the `enemy_abilities` list (raw indices into t_unit.csv). Where BCU applies the same effect to cats and enemies, the key is the same as in `unit_form_abilities` (for example `freeze`, `wave`, `surge_immune`). Keys only enemies have: burrow, revive, kamikaze, barrier, warp, aku_shield and death_surge. Primary key: (`region`, `enemy_id`, `ability`).
+
 ## Stages
 
 `stage_id` is built from the raw stage file name and nothing else, so it needs no numbering table and does not change between versions or regions. Example: `stageRS000_00.csv` is `RS-000-00`, `stageEX012_03.csv` is `EX-012-03`. The family code is kept as written (`RS`, `RNA`, `EX`, `G` and so on). Do not join it with another tool's numeric stage IDs: battlecatsinfo, for example, numbers its categories differently, so the same number means a different stage there.
 
-Published families (<!-- claim:stagecheck-family-count -->18<!-- /claim -->): EX, G, L, RA, RB, RC, RCA, RH, RM, RN, RNA, RND, RQ, RR, RS, RSR, RT, RV. Each one was paired with one battlecatsinfo stage category by comparing enemy lists stage by stage (`family_pairing` in registry/checks/battlecatsinfo_stage_crosscheck.yml). The family code is a file-name prefix; which in-game menu a family belongs to is not stated by a counted source, so this dataset does not name the families.
+Published families (<!-- claim:stagecheck-family-count -->18<!-- /claim -->): EX, G, L, RA, RB, RC, RCA, RH, RM, RN, RNA, RND, RQ, RR, RS, RSR, RT, RV. Each one was paired with one battlecatsinfo stage category by comparing enemy lists stage by stage (`family_pairing` in registry/checks/battlecatsinfo_stage_crosscheck.yml). The family code is a file-name prefix. `stage_families` gives battlecatsinfo's English and Japanese name for the paired category (for example RS is battlecatsinfo's "Special Stages"); these are battlecatsinfo's community labels, single-source (D-49), not text from the game files. Primary key: (`region`, `stage_family`).
 
 Not published:
 - The main chapters (files `stageNN.csv`, `stageW*`, `stageSpace*`, `stageZ*` and `stageNormal*`). BCU reads them with separate, hard-coded layouts per chapter that were not cross-checked.
 - The `DM` family. battlecatsinfo does not publish it and BCU skips it, so there is no second reading.
-- The game's own numeric map IDs (for example the first column of Map_option.csv). The link between a file family and that number rests on BCU's folder names, which are not in its repository, and on matching map names; it is recorded for later in docs/DECISIONS.md (D-33) and not published.
+- The game's own numeric map numbers (the first column of Map_option.csv and Stage_option.csv). They are read to attach restrictions and star levels to stages (below), but not published (D-33): the link rests on one counted source.
+
+### The game's map numbers (D-44)
+
+Stage_option.csv and Map_option.csv name a map by a number: collection times 1,000 plus the map number inside the family (BCU MapColc.java lines 39 and 42). Which collection number belongs to which file family is recorded in registry/stage_families.yml (`map_option_collection`), from this rule, applied by `bc-dataset crosscheck --input` (`map_links` in the stage check file):
+1. Candidates are the collection numbers with exactly as many Map_option.csv lines as the family has maps.
+2. For each candidate, count the family's maps whose Stage_option.csv rules and star list equal battlecatsinfo's map row for the paired category, and how many of those carry information (a rule, or a star list other than one level at 100%).
+3. The link holds when one candidate is best alone, has at least one informative agreeing map, and agrees on at least 90% of the family's maps.
+
+Links that hold (family and collection number, the same in all four regions): <!-- claim:links-jp -->EX 4, RA 24, RB 14, RC 2, RN 0, RNA 13, RR 11, RS 1, RSR 36<!-- /claim -->. The other families' links are UNKNOWN (OQ-27); none of them has a Stage_option.csv rule, so only their star levels are missing. The link is single-source: BCU's own collection table uses its asset folder codes, which it does not tie to the file families in its code.
+
+### Stage restrictions (D-46)
+
+`stage_restrictions` has one row per Stage_option.csv rule and stage it applies to. Primary key: (`region`, `stage_id`, `rule_index`), where `rule_index` is the rule's position, from 0, among the file's lines for the same map number. A rule for the whole map (raw stage -1, `applies_to_whole_map` true) is listed for every stage file of the map; a rule for one stage only for that stage. `star_level` is empty when the rule applies at every star level.
+
+How rules combine (BCU Stage.getLim lines 310 to 318 and Limit.combine lines 100 to 129; battlecatsinfo template/js/stage.js lines 654 to 669 and 1240 to 1247, which follow BCU's logic line by line, so independence is unproven): for a stage at star level s, take every rule whose `star_level` is empty or s; then rarity masks are intersected (an empty mask sets no limit), the smallest deploy limit wins, `first_row_only` is true if any rule says so, the highest `cost_min` and the lowest `cost_max` win (empty means no bound), and unit groups are merged. No combined view is published.
+
+`unit_group_id` points to `unit_groups` (primary key `region`, `unit_group_id`): `list_type` allow means only the units in `unit_group_members` may be deployed, deny means they may not. `unit_group_members` has primary key (`region`, `unit_group_id`, `unit_id`); `unit_id` is the dataset's unit_id (both sources read the cells on the same 0-based scheme).
+
+### Star levels (D-45, D-50)
+
+`stage_maps` has one row per map of a linked family. Primary key: (`region`, `stage_family`, `map_index`), the same family and map numbers as in `stages`. `star_count` is how many star levels the map has (the request that started this table calls them crowns), and `star_k_magnification_pct` is the percent that multiplies each spawned enemy's hit point and attack magnification at star level k (empty above `star_count`). Whether it also applies to the enemy-base line and the castle is disputed between the sources (OQ-28) and not described.
 
 ### How a stage file is read
 
@@ -91,18 +120,19 @@ Spawn line rules, each followed by both BCU and battlecatsinfo (agreement in the
 
 | Feature | In the tables? | Where, and status |
 |---|---|---|
-| Enemy, count, first spawn and respawn timing | yes | `stage_spawns`; cross-checked\* |
-| Base hit point trigger | yes | `stage_spawns.base_hp_trigger`; cross-checked\* |
+| Enemy, count, first spawn and respawn timing | yes | `stage_spawns`; single-source, agrees with battlecatsinfo |
+| Base hit point trigger | yes | `stage_spawns.base_hp_trigger`; single-source, agrees with battlecatsinfo |
 | "First spawn counts from the trigger" flag | yes | `stage_spawns.first_spawn_after_trigger`; single-source (BCU explains it, battlecatsinfo only shows the sign) |
-| Cat deaths trigger | yes | `stage_spawns.cat_deaths_trigger`; cross-checked\* |
-| Boss flags (boss, boss with shockwave) | yes | `stage_spawns.boss_code`; cross-checked\* |
-| Magnification per spawn line (hit points and attack) | yes | `stage_spawns.magnification_hp_pct`, `magnification_atk_pct`; cross-checked\* |
-| Enemy base hit points, field width, most enemies at once | yes | `stages`; cross-checked\* |
-| Enemy standing in for the base | yes | `stages.enemy_base_enemy_id`, `stage_spawns.is_enemy_base`; cross-checked\* |
+| Cat deaths trigger | yes | `stage_spawns.cat_deaths_trigger`; single-source, agrees with battlecatsinfo |
+| Boss flags (boss, boss with shockwave) | yes | `stage_spawns.boss_code`; single-source, agrees with battlecatsinfo |
+| Magnification per spawn line (hit points and attack) | yes | `stage_spawns.magnification_hp_pct`, `magnification_atk_pct`; single-source, agrees with battlecatsinfo |
+| Enemy base hit points, field width, most enemies at once | yes | `stages`; single-source, agrees with battlecatsinfo |
+| Enemy standing in for the base | yes | `stages.enemy_base_enemy_id`, `stage_spawns.is_enemy_base`; single-source, agrees with battlecatsinfo |
 | Time limit | yes | `stages.time_limit_min`; single-source |
 | Lane layers | yes | `stage_spawns.layer_front`, `layer_back`; single-source |
-| Star or crown magnification (per map difficulty) | no | lives in MapStageData files; not read in v1 |
-| Restrictions (rarity, cost, deploy limits) | no | Stage_option.csv is keyed by the game's numeric map IDs, which are not published (see above) |
+| Star (crown) magnification per map | yes, 9 families | `stage_maps`; single-source (value and map link) |
+| Restrictions (star level, rarity, deploy limit, first lineup row, cost range, unit groups) | yes, 9 families | `stage_restrictions`, `unit_groups`, `unit_group_members`; single-source (values and stage link) |
+| Family labels | yes | `stage_families`; single-source (battlecatsinfo) |
 | Boss guard (barrier until the bosses fall) | no | BCU only, no second source |
 | Score values, enemy production interval, background | no | listed by index under `not_published` in the registry |
 | Main chapter stages | no | see above |
