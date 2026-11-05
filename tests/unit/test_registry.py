@@ -48,7 +48,7 @@ def test_no_unverified_formula_ships():
 
 
 def test_status_label_marks_unproven_independence():
-    assert registry.get("strong_attack").status_label == "cross-checked*"
+    assert registry.get("strong_attack").status_label == "single-source"  # BCU only (D43)
     assert registry.get("cat_hp").status_label == "cross-checked*"  # BCU and the wiki (D40)
     assert registry.get("dps").status_label == "single-source"
 
@@ -64,3 +64,12 @@ def test_plain_cross_checked_needs_an_in_game_source():
 def test_wiki_formulas_say_so_in_their_note():
     assert "Battle Cats Wiki" in registry.get("cat_hp").status_note
     assert "battlecatsinfo" in registry.get("strong_attack").status_note
+
+
+def test_battlecatsinfo_never_counts_as_a_second_source():
+    """D43: battlecatsinfo took most formulas from BCU, so BCU plus battlecatsinfo is one source."""
+    for formula in registry.formulas().values():
+        if formula.status is Status.CROSS_CHECKED:
+            others = {s["name"] for s in formula.raw["sources"]
+                      if s["name"] not in ("battlecatsinfo",) and s["tier"] != "S1"}
+            assert len(others) >= 2, formula.id

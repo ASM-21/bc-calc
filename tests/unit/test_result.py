@@ -66,8 +66,13 @@ def test_synthetic_fixtures_match_the_query_schema():
 
 def test_json_carries_unproven_independence():
     """MA1 (docs/AUDIT.md): status keeps the four A3 values; the asterisk is its own field."""
-    query = json.loads((ROOT / "fixtures" / "SYNTHETIC_cat_hp_query.json").read_text())
-    result = evaluate(query)
+    # Since D43 every full calculation also uses a single-source formula (level_total), so a
+    # cross-checked* result is built from cross-checked* steps directly.
+    from bc_calc.result import Result, Step
+
+    steps = (Step("Cat health", "cat_hp", {"hp": 700}, 700),
+             Step("Critical hit", "critical_hit", {"damage": 1}, 2))
+    result = Result("cat_hp", 700, "hp", steps)
     data = result.to_dict()
     assert data["status"] == "cross-checked"
     assert data["independence_unproven"] is True

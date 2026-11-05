@@ -24,7 +24,7 @@
       "column_status": {},
       "dataset": "bc-dataset",
       "dataset_repo": "https://github.com/ASM-21/bc-dataset",
-      "dataset_schema_version": "1.2.0",
+      "dataset_schema_version": "1.3.1",
       "game_version": "14.7.0",
       "origin": "bc-dataset-sample-en",
       "partial": true,
@@ -34,9 +34,9 @@
       "source_name": "BCData (fieryhenry), GitHub copy",
       "source_repo": "https://github.com/fieryhenry/BCData",
       "tables": {
-        "_columns": "032b8deb4083b64894e358c727433c609c0ff97e3148bbb9e42ead59d8a7c531",
-        "_versions": "94dbc1f7e3f2510ba44ded34573088ecd68c088d4a09c719ee398fedb772355c",
-        "enemies": "6dd42f660f7d443d71f68feef9e97d18889040f1f680e093f9faa5019601dc69",
+        "_columns": "2741175a30cb1bb59506a0b3e59e4bcd74bf3b0301017a523b7025de79cf8e84",
+        "_versions": "27657664a53ffeee3f197901348f1dc9d766708909f7432c885499a9c8d177d4",
+        "enemies": "a79123f3cb5b74a264b96a077e2f83a60ce8b9d25a03f6a3866c9ac85ffec634",
         "enemy_stats": "04d44ec41e80dc9b5856b1799d982f52ad628870725a5fc5e21de7098a343d6b",
         "names": "5d9f8267add0a158c9ba2c8e8850058d6d9d140e8196d07a861a703239b6cd40",
         "unit_form_abilities": "f66759511b586b785aa57cb32854626755d862cdcd6d0a88d6b350f3ea3547be",
@@ -54,7 +54,7 @@
     "schema_version": "1.1.0"
   },
   "recorded_error": "UnsupportedMechanic",
-  "recorded_on": "2026-11-01",
+  "recorded_on": "2026-11-05",
   "recorded_value": null,
   "regression_only": true,
   "schema_version": "1.0.0"

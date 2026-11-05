@@ -16,6 +16,7 @@ from typing import Any
 from bc_calc.labels import (
     CROSS_CHECKED_UNPROVEN,
     CROSS_CHECKED_UNPROVEN_WIKI,
+    SINGLE_SOURCE_BCINFO,
     STATUS_EXPLANATION,
     Basis,
     Status,
@@ -49,6 +50,10 @@ class Formula:
             if any(s["tier"] == "S3" for s in self.raw["sources"]):
                 return CROSS_CHECKED_UNPROVEN_WIKI
             return CROSS_CHECKED_UNPROVEN
+        if self.status is Status.SINGLE_SOURCE and any(
+            s["name"] == "battlecatsinfo" for s in self.raw["sources"]
+        ):
+            return SINGLE_SOURCE_BCINFO
         return STATUS_EXPLANATION[self.status]
 
 

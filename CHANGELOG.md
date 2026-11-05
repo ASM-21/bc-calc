@@ -7,7 +7,7 @@ Breaking changes to outputs or schemas happen only in major versions.
 
 ## [Unreleased]
 
-## [0.1.0] - 2026-11-02
+## [0.1.0] - 2026-11-05
 
 ### Added
 
@@ -73,6 +73,15 @@ Breaking changes to outputs or schemas happen only in major versions.
   `column_independence_unproven`, true for each bc-dataset column labeled
   `cross-checked` on sources not shown to be independent (D41). Regression
   cases were re-recorded for the new query version; no value changed.
+- battlecatsinfo is no longer counted as a second source: its main developer
+  said its early formulas were mostly taken from Battle Cats Ultimate
+  (battlecatsinfo issue 50). The 14 formulas that rested on Battle Cats
+  Ultimate plus battlecatsinfo are now `single-source`; the 7 resting on
+  Battle Cats Ultimate plus the wiki stay `cross-checked*`. The battlecatsinfo
+  reference cases stay as consistency and regression checks (D43).
+- bc-dataset inputs refreshed to b584f08 (table schema 1.3.1, every column
+  `single-source`); the vendored sample is refreshed. Regression cases
+  re-recorded for the new input labels and table hashes; no value changed.
 - bc-dataset inputs refreshed to 04eb5bc (table schema 1.2.0): bc-calc reads
   its per-column `independence_unproven` field; the vendored sample is
   refreshed; growth, ability and enemy trait columns now come labeled

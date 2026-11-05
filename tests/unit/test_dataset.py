@@ -39,7 +39,7 @@ def test_fixture_matches_its_provenance():
 
 def test_open_sample_folder():
     ds = Dataset.open(SAMPLE)
-    assert (ds.region, ds.game_version, ds.schema_version) == ("en", "14.7.0", "1.2.0")
+    assert (ds.region, ds.game_version, ds.schema_version) == ("en", "14.7.0", "1.3.1")
     assert ds.partial is True  # 20 rows, while _versions lists the full tables
     assert ds.origin == "bc-dataset-sample-en"
 
@@ -87,12 +87,13 @@ def test_input_source_is_valid_and_labels_columns():
     errors = list(validator("query.schema.json").iter_errors(query))
     assert not errors, errors[0].message
     assert source["source_commit"] == "ce139aac2d644ecca895e90fc1151f8f1729ae74"
-    assert source["column_status"]["units.max_level"] == "cross-checked"
-    # D41: bc-dataset's cross-checked columns rest on BCU plus battlecatsinfo.
-    assert source["column_independence_unproven"]["units.max_level"] is True
+    # bc-dataset b584f08 (its D-53): every column is single-source, independence flag false.
+    assert source["column_status"]["units.max_level"] == "single-source"
+    assert source["column_independence_unproven"]["units.max_level"] is False
     assert set(source["column_independence_unproven"]) == set(source["column_status"])
     for name, label in source["column_status"].items():
-        assert source["column_independence_unproven"][name] == (label == "cross-checked")
+        assert label == "single-source"
+        assert source["column_independence_unproven"][name] is False
     result = evaluate(query)
     assert result.value == 700
     assert result.input_source["partial"] is True
@@ -262,19 +263,28 @@ def test_full_release_loads_every_form_and_enemy():
         Enemy.from_dict(ds.enemy(enemy_id))
 
 
+def _relabel(rows, flags):
+    """Set chosen _columns rows to cross-checked with the given independence flag
+    (None drops the field from every row)."""
+    head = rows[0]
+    i_t, i_n, i_v = head.index("table"), head.index("name"), head.index("verification")
+    for r in rows[1:]:
+        key = (r[i_t], r[i_n])
+        if key in flags:
+            r[i_v] = "cross-checked"
+            if flags[key] is not None:
+                r[head.index("independence_unproven")] = flags[key]
+    if None in flags.values():
+        i_f = head.index("independence_unproven")
+        rows = [r[:i_f] + r[i_f + 1:] for r in rows]
+    return rows
+
+
 def test_the_per_column_independence_field_is_read(tmp_path):
-    """bc-dataset 1.2.0 publishes independence_unproven per column (its D-41)."""
+    """bc-dataset 1.2.0 and later publish independence_unproven per column (its D-41)."""
     ds = _copy(tmp_path)
-
-    def clear_max_level(rows):
-        head = rows[0]
-        i_t, i_n, i_f = head.index("table"), head.index("name"), head.index("independence_unproven")
-        for r in rows[1:]:
-            if (r[i_t], r[i_n]) == ("units", "max_level"):
-                r[i_f] = "false"
-        return rows
-
-    _rewrite(ds / "_columns.csv", clear_max_level)  # the sample is partial: no hash check
+    flags = {("units", "max_level"): "false", ("units", "max_plus_level"): "true"}
+    _rewrite(ds / "_columns.csv", lambda rows: _relabel(rows, flags))  # partial: no hash check
     source = Dataset.open(ds).input_source(CAT_COLUMNS)
     assert source["column_status"]["units.max_level"] == "cross-checked"
     assert source["column_independence_unproven"]["units.max_level"] is False
@@ -284,11 +294,7 @@ def test_the_per_column_independence_field_is_read(tmp_path):
 def test_without_the_field_cross_checked_columns_fall_back_to_unproven(tmp_path):
     """Inputs older than bc-dataset 1.2.0 have no per-column field (D41 fallback)."""
     ds = _copy(tmp_path)
-
-    def drop_field(rows):
-        i = rows[0].index("independence_unproven")
-        return [r[:i] + r[i + 1:] for r in rows]
-
-    _rewrite(ds / "_columns.csv", drop_field)
+    _rewrite(ds / "_columns.csv", lambda rows: _relabel(rows, {("units", "max_level"): None}))
     source = Dataset.open(ds).input_source(CAT_COLUMNS)
     assert source["column_independence_unproven"]["units.max_level"] is True
+    assert source["column_independence_unproven"]["units.max_plus_level"] is False

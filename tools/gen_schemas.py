@@ -425,7 +425,7 @@ formula = obj(
         "output_unit": p(["string", "null"], "Unit of the output.", None, ["multiplier"]),
         "rounding": p("string", "Rounding or truncation rule applied, or 'none'.", None, ["none", "round half up, then truncate toward zero"]),
         "status": p("string", "Verification status (CLAUDE.md A3).", None, ["cross-checked"], enum=STATUS),
-        "independence_unproven": p("boolean", "True when cross-checked rests on BCU and battlecatsinfo agreeing, whose independence is not proven (open question Q2). Shown as cross-checked*.", None, [True]),
+        "independence_unproven": p("boolean", "True when status is cross-checked but the agreeing sources (Battle Cats Ultimate and the Battle Cats Wiki) are not shown to be independent (D40). Shown as cross-checked*. Always false for other statuses.", None, [True]),
         "basis": p("string", "Basis of the formula's output.", None, ["derived"], enum=BASIS),
         "sources": p("array", "Sources, S1 to S4.", None, [[]], items=source),
         "limits": p("array", "Known limits, each a short sentence.", None, [["Raises UnsupportedMechanic when the two readings disagree."]], items={"type": "string"}),

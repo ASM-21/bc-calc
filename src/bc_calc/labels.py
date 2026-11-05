@@ -40,14 +40,17 @@ STATUS_EXPLANATION = {
 }
 
 CROSS_CHECKED_UNPROVEN_WIKI = (
-    "Battle Cats Ultimate and the Battle Cats Wiki agree (and battlecatsinfo, where listed), "
-    "but nothing shows the wiki worked its formulas out independently of Battle Cats Ultimate "
-    "(docs/DECISIONS.md D40)."
+    "Battle Cats Ultimate and the Battle Cats Wiki agree, but nothing shows the wiki worked "
+    "its formulas out independently of Battle Cats Ultimate (docs/DECISIONS.md D40)."
+)
+
+SINGLE_SOURCE_BCINFO = (
+    "One source: Battle Cats Ultimate. battlecatsinfo agrees, but it took most of its "
+    "formulas from Battle Cats Ultimate, so it is not a second source (docs/DECISIONS.md D43)."
 )
 
 CROSS_CHECKED_UNPROVEN = (
-    "Two sources agree (Battle Cats Ultimate and battlecatsinfo), but their independence "
-    "is not proven (docs/OPEN_QUESTIONS.md Q2)."
+    "Two sources agree, but their independence is not shown (docs/DECISIONS.md D40)."
 )
 
 BASIS_EXPLANATION = {

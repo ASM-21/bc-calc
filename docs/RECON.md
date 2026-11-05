@@ -268,3 +268,21 @@ Read with git in the partial clone of BCU_java_util_common, after a fetch of `sl
 - So the disagreement in section 7 was a BCU regression introduced on 2026-03-31. Pre-March BCU, the wiki (Special Abilities revision 512855) and battlecatsinfo agree: x5, 1/10 (Witch) and 1/5 (EVA Angel).
 
 Did cd980f2 change anything bc-calc cites? Its full diff (`git show cd980f2 -- battle/ util/`) was read. Every other change replaces a `boolean noCombo` argument with an `int comboInc` that is 0 without a combo, or touches mechanics bc-calc does not model (money drop, recharge, movement, orbs, the combo lookup itself). At zero combo it leaves unchanged: getGOODATK, getGOODDEF, getMASSIVEATK, getRESISTDEF (getMASSIVESATK, getRESISTSDEF and getFruit are not in the diff), cat health in `Entity.java`, the attack step in `AtkModelEntity.java`, and the order of steps in `EEnemy.getDamage` and `EUnit.getDamage`. No v1 citation or status changes.
+
+## 11. battlecatsinfo's answer on independence (2026-11-05)
+
+Andrew opened https://github.com/battlecatsinfo/battlecatsinfo.github.io/issues/50 ("Using battlecatsinfo's tables as a cross-check, with credit") on 2026-11-04. The reply below is by ianfun, who signs as the main developer of battlecatsinfo. Andrew pasted it into the orchestrator chat on 2026-11-05 from GitHub's notification email; this session did not read the issue itself. Quoted in full:
+
+> Hi Andrew,
+>
+> It's an honor that our website can be of help to you. I am the main Dev of battlecatsinfo.
+>
+> In the early stages of this project, most of the formulas were indeed referenced from the Battle Cats Ulimate project, but we also ensured the reliability of our data through in-game verification. We also referenced some online sources, including one by 7 / Shichi, etc. However, not all of our data are 100% verified.
+>
+> Because this is an open-source project, and we've received a lot of help from different people, you can call it battlecatsinfo. We usually call it "中文網" in Chinese for short.
+>
+> Please feel free to contact me if you need any assistance.
+>
+> ianfun from battlecatsinfo
+
+What it changes: Q2 is answered (not independent), and D43 relabels every formula that rested on BCU plus battlecatsinfo as `single-source`. What sections 4 and 7 found stays true as a record of what the two codebases say; only its weight as evidence changes.

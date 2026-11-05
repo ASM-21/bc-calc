@@ -235,3 +235,12 @@ The orchestrator copied bc-dataset 04eb5bc into docs/inputs/bc-dataset/ (db4f8ad
 | MA4 reproducibility | `docs/scans/` rerun on the new dev-only zips; each summary now records the zip's name and SHA-256 (scan schema 1.1.0). tests/golden/CANDIDATES.md rechecked against the new en zip (SHA-256 b94acba2...d29a): all 30 rows unchanged. The zips are still not published, so a reader can check a hash but not yet download the file. | see below |
 
 All of these are in the commit that adds this subsection; `git log -1 -- docs/AUDIT.md` names it.
+
+### battlecatsinfo's answer and bc-dataset b584f08 (2026-11-05)
+
+| Item | Change | Commit |
+|---|---|---|
+| Q2 answered | battlecatsinfo's main developer wrote on github.com/battlecatsinfo/battlecatsinfo.github.io/issues/50 that its early formulas were mostly referenced from Battle Cats Ultimate. Under Andrew's rule of 2026-10-31 the 14 formulas that rested on BCU plus battlecatsinfo become `single-source`; the 7 BCU-plus-wiki formulas stay `cross-checked*` (D43, supersedes D3). Every full calculation is now `single-source`. The 37 reference cases stay, labeled as consistency and regression checks. NOTICE credits battlecatsinfo (中文網). | the release commit (tagged v0.1.0) |
+| bc-dataset b584f08 | Every column is `single-source` there (its D-53); bc-calc's column labels follow. Vendored sample refreshed. Re-recorded: the 200 regression cases (input labels and table hashes only; no value or error changed) and the expected table schema version in one test (1.2.0 to 1.3.1). Tests that exercised the per-column flag now set a cross-checked label on a copy of the sample themselves, since the real sample has none. The new `star_code` and `enemy_abilities` are not read in 0.1.0 (D44). | the release commit (tagged v0.1.0) |
+
+Status counts after these changes: verified-in-game 0, cross-checked 0, cross-checked* 7, single-source 24, unverified 0. ship-check now allows folders named `inputs` for the data-size check, because bc-dataset's registry copy grew past 256 KB (D45).

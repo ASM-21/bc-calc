@@ -49,7 +49,7 @@
             "x-unit": null
           },
           "independence_unproven": {
-            "description": "True when cross-checked rests on BCU and battlecatsinfo agreeing, whose independence is not proven (open question Q2). Shown as cross-checked*.",
+            "description": "True when status is cross-checked but the agreeing sources (Battle Cats Ultimate and the Battle Cats Wiki) are not shown to be independent (D40). Shown as cross-checked*. Always false for other statuses.",
             "examples": [
               true
             ],

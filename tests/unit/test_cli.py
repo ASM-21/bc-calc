@@ -28,7 +28,7 @@ def test_stats_table(capsys):
     assert code == EXIT_OK
     assert "health           700  hp" in out
     assert "attack, hit 0     55  damage" in out
-    assert "cross-checked*" in out
+    assert "single-source" in out and "not a second source" in out  # D43
     assert "partial tables (a sample)" in out
 
 
@@ -40,7 +40,7 @@ def test_stats_json_is_a_valid_result_list(capsys):
     for result in results:
         assert check.is_valid(result)
     assert [r["value"] for r in results] == [700, 55]
-    assert all(r["status"] == "cross-checked" and r["independence_unproven"] for r in results)
+    assert all(r["status"] == "single-source" and not r["independence_unproven"] for r in results)
     assert results[0]["input_source"]["region"] == "en"
 
 

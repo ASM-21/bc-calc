@@ -19,7 +19,7 @@ What Andrew does by hand when the repo is ready to go public (CLAUDE.md section 
 
 Coordinate first with:
 
-- the battlecatsinfo maintainers (github.com/battlecatsinfo/battlecatsinfo.github.io): bc-calc uses a small sample of their numbers as reference cases under their MIT licence, and asks whether their formulas are independent of Battle Cats Ultimate (Q2);
+- the battlecatsinfo maintainers (github.com/battlecatsinfo/battlecatsinfo.github.io): bc-calc uses a small sample of their numbers as consistency cases under their MIT licence; their main developer answered the independence question on issue 50 (Q2, D43), so a thank-you there is due;
 - the Battle Cats Ultimate maintainers (github.com/battlecatsultimate): bc-calc learned its formulas from their code (read only, no licence found, nothing copied) and cites it file by file;
 - the Battle Cats Wiki editors on Miraheze: bc-calc cites three page revisions and asks players to submit in-game values;
 - fieryhenry, whose BCData is bc-dataset's raw source.
