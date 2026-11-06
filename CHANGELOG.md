@@ -7,6 +7,22 @@ Breaking changes to outputs or schemas happen only in major versions.
 
 ## [Unreleased]
 
+### Fixed
+
+- Delta audit: refusal messages, the `--plain-enemy` note and help, the query
+  schema and the docs said bc-dataset does not publish enemy abilities or
+  star values. bc-dataset publishes both from its b584f08 build; bc-calc
+  0.1.0 does not read them yet (D44), and the messages now say so.
+- Delta audit: `burst_damage` and `dps` said their one source is Battle Cats
+  Ultimate; they cite only battlecatsinfo.
+- Delta audit: seven `single-source` formula pages still said "so the
+  asterisk stays".
+- Delta audit: readings scans and the golden-case candidates rechecked on the
+  b584f08 builds (no count or outcome changed); stale statements in the docs
+  (audit not run, bc-dataset audit not finished, column labels from the
+  sample, tag state) corrected; tests added for the scan's zip fields and the
+  README's Python example.
+
 ## [0.1.0] - 2026-11-05
 
 ### Added
