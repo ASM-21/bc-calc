@@ -1,5 +1,130 @@
 # Stage 3 audit: bc-calc
 
+## Delta audit: post-audit changes
+
+Run on 2026-11-05 and 2026-11-06 by a fresh session that did not build or audit this repo. Scope: every change after the Stage 3 audit, 5abfd82..fb48e7f (MA1 JSON flag b10af37; MA3 relabel 0cc258a; column flags ac041a9; Q19, mi7, mi8 e28bae1; bc-dataset 04eb5bc inputs db4f8ad and 53f5284; the first release commit 06d6b3c; bc-dataset b584f08 inputs f9b472f; the battlecatsinfo relabel D43, D44, D45 and the release commit fb48e7f). Every claim about those changes was treated as unverified. docs/DECISIONS.md and docs/PROGRESS.md were read only at step 5. The audit started at 06d6b3c, was stopped by a usage limit, and was restarted from a fresh clone of fb48e7f; both passes are reported.
+
+### Summary
+
+Verdict: **ship after the listed fixes.** The fixes are all committed (below). The numbers are right: 30 of 30 seeded outputs re-derived from the raw sources match, the 200 regression values are unchanged since 5abfd82, and the readings scans and the 30 golden-case candidates give the same counts and outcomes on the b584f08 builds. The problems were in what the text says.
+
+| Severity | Found | Fixed | Left open |
+|---|---|---|---|
+| Blocker | 0 | 0 | 0 |
+| Major | 1 | 1 | 0 |
+| Minor | 14 | 14 (3 in part) | 3 parts, reasons below |
+
+Top risks:
+
+1. Before the fix, bc-calc's refusals and README told players that bc-dataset does not publish enemy abilities or star values. Since b584f08 it does; bc-calc 0.1.0 just does not read them (D44). Fixed (DA-MA1).
+2. The tag: **v0.1.0 points at fb48e7f, which is no longer the latest commit.** The commits after it are this audit's fixes and records. Retagging is left to the orchestrator; the fixes are listed under `[Unreleased]` in CHANGELOG.md and would move into 0.1.0 if the tag moves.
+3. Unchanged from the Stage 3 audit: no bc-dataset release (MA4), no in-game evidence (MA5). After D43 every real calculation is `single-source`; 7 formulas are `cross-checked*` on Battle Cats Ultimate plus the wiki, pending the wiki's page history (HUMAN_VERIFICATION step 10).
+
+### Step 1: fresh clone
+
+- At 06d6b3c: `make verify` passed (ruff clean; pytest 615 passed, 3 skipped; 9 schemas and 265 data files; regression 200; 31 formula pages; claims 55 markers and 9 caveats; examples 10 commands). `make ship-check`: "ok, ready to ship".
+- At fb48e7f: `make verify` passed (616 passed, 3 skipped) under Python 3.13 and under Python 3.12.3, the version CI pins. `make ship-check`: ok.
+- At d51e919 (after the fixes): `make verify` passed (622 passed, 3 skipped) under 3.13 and 3.12.3; `make ship-check`: ok.
+- The `dev_zip` test passed against the en dev zips of both 04eb5bc and b584f08 (`BC_DATASET_RELEASE_ZIP=... make test`).
+
+No failures.
+
+### Step 2: each change against what it says
+
+| Change | Does what it says? | Test | Notes |
+|---|---|---|---|
+| MA1 (b10af37): JSON `independence_unproven`, status keeps the four A3 values, result schema 1.1.0 | Yes. Checked on every vector case and on `formulas --json`. | `test_json_carries_unproven_independence`, `test_independence_flag_is_false_below_cross_checked`, `test_formulas_lists_every_formula` | No decision row (mi11). The 1.0.0 result schema was closed, so a strict 1.0.0 validator rejects 1.1.0 results; no release carried 1.0.0 (noted in D46). |
+| MA3 (0cc258a), then D43 (fb48e7f): labels | Yes. 7 `cross-checked*` (BCU plus wiki, each with an `oldid=` revision URL), 24 `single-source`, none plain. Re-derived from the sources listed in formulas.json by the rule in `docs/audit/delta_rederive.py`: no mismatch. | `test_plain_cross_checked_needs_an_in_game_source`, `test_battlecatsinfo_never_counts_as_a_second_source` | Seven wiki notes still said "so the asterisk stays" (mi2); `burst_damage` and `dps` got a note naming BCU as their one source though they cite only battlecatsinfo (mi1). |
+| D43 basis | Yes. The reply on github.com/battlecatsinfo/battlecatsinfo.github.io/issues/50 was read directly (2026-11-06): the quote in RECON section 11 matches word for word. It was posted by the `battlecatsinfo` account and signed "ianfun from battlecatsinfo". | n/a | |
+| Column flags (ac041a9, 53f5284): `column_independence_unproven`, per-column field read, fallback for old inputs | Yes. All 61 columns against the raw `_columns` table in the 04eb5bc and b584f08 en zips: no mismatch (14 `cross-checked*` at 04eb5bc; 61 `single-source` at b584f08). | `test_the_per_column_independence_field_is_read`, `test_without_the_field_cross_checked_columns_fall_back_to_unproven` | On the shipped sample only 16 columns are labeled; the docs said every result carries the labels (mi6). The D43 test rewrite builds cross-checked rows on a copy of the sample because the real sample has none; both paths are still tested, nothing weakened. |
+| Query schema 1.1.0, 1.0.0 still read | Yes (SYNTHETIC fixture is 1.0.0; regression cases are 1.1.0). | as left | README example still on 1.0.0 and never run (mi13). |
+| Q19, mi7, mi8 (e28bae1) | Yes. `template/js/enemy_stat_table.mjs` lines 140-142 at 4baf8c1b read from a fresh partial clone: `hpM = mult / 100`, `atkM = stageAtkMult / 100`, `stageM = stageCrownMult / 100`. 12 attack-interval reference cases counted by a claim. | caveat `reference-partly-circular` | |
+| Inputs 04eb5bc and b584f08 (db4f8ad, f9b472f), samples, regression re-recorded | Yes. All 141 files in docs/inputs/bc-dataset/ and the fixture's files match their PROVENANCE.json SHA-256; the fixture equals the inputs sample byte for byte; the four dev zips match their listed SHA-256. 200 regression cases: no `recorded_value` or `recorded_error` changed since 5abfd82; only `schema_version` and `input_source` differ. | regression check | The new inputs publish `enemy_abilities` and `enemies.star_code`; bc-calc's text still said they are not published (DA-MA1). |
+| Scans with zip SHA-256 (53f5284) | Yes. en rerun on the 04eb5bc zip and all four on the b584f08 zips: counts identical to the committed ones. | none (mi12) | Scans and CANDIDATES.md still cited 04eb5bc after the inputs moved (mi3). |
+| D45 (ship-check `inputs`) | Yes. Only `docs/inputs/bc-dataset/columns.yml` (316 KB) needs it; it is a column registry, not raw game data. The rule exempts any folder named `inputs`, as it already did for `fixtures`, `samples` and `data`. | ship-check | |
+| Release 0.1.0 (06d6b3c, then fb48e7f) | Yes at fb48e7f: annotated tag `v0.1.0` (tagger Andrew Morrissey, noreply address) points at fb48e7f, the release commit; CHANGELOG `[0.1.0] - 2026-11-05`; `pyproject.toml` and `bc_calc.__version__` are 0.1.0. 06d6b3c, the first commit titled "Release 0.1.0", stays in history untagged. | n/a | No decision row for the tag; LAUNCH_CHECKLIST said to tag only after bc-dataset publishes (mi7, mi11). |
+
+Every commit in 5abfd82..HEAD has author and committer `Andrew Morrissey <77601626+ASM-21@users.noreply.github.com>`. No new media, raw data or secrets; `.github/` unchanged.
+
+### Step 3: seeded re-derivation
+
+Script: `docs/audit/delta_rederive.py` (does not import bc_calc for the expected values; run with `python3 -I`). Raw sources: BCData's GitHub copy at ce139aac (partial clone), battlecatsinfo at 4baf8c1b, and the bc-dataset dev zips listed in docs/inputs/bc-dataset/PROVENANCE.json.
+
+- Seed **20261105**, at 06d6b3c, 04eb5bc en zip: 15 outputs. 6 regression stat values (X0037, X0043, X0174, X0029, X0119, X0177) by hand from raw BCData: all match, inputs match the raw files, JSON `status` `cross-checked` with `independence_unproven` true, as the rule gives. 5 columns (growth_pct_lv011_020, enemies.trait_relic, unit_form_stats.hp, growth_pct_lv161_170, unit_form_abilities.ability) and all 61: labels and flags match the zip. 3 formulas (cat_hp, treasure_factor, level_total) and all 31: flags match.
+- Seed **20261106**, at fb48e7f, b584f08 en zip: 15 outputs. X0014 1200, X0025 8900, X0039 2800, X0068 2400, X0002 20, X0178 31150: hand, recorded and bc-calc agree; status `single-source`, flag false, as the rule gives. 5 columns and all 61: `single-source`, flag false, as in the zip. level_total and attack_interval `single-source`, level_multiplier `cross-checked*`; all 31 match the rule; no `cross-checked` formula rests on one source family.
+- Release state: checked as in the table above.
+
+30 of 30 match. Also: every vector case evaluated at fb48e7f is `single-source` with the flag false, as ACCURACY.md says; the 30 CANDIDATES rows rechecked on the b584f08 en zip with `docs/audit/recheck_candidates.py` (same names, levels within caps, same answered or refused outcome).
+
+### Step 4: docs
+
+- `python tools/claims.py --lint-numbers`: README had 12 numbers outside claim markers. Exit code 4 now comes from a claim (01c2176). Left on purpose, as the Stage 3 audit did (mi4 there): the template heading "30 seconds", the example inputs "unit 0" and "level 10" (the command below them is run by `make examples`), `--fruit red=300` as an input example, "Apache License 2.0", and literals inside the Python example (markers cannot go inside code; the example is now run by a test).
+- docs/LAUNCH_CHECKLIST.md now matches the repo: audit done, tag local and unpushed, push after bc-dataset publishes. Description 157 characters, as stated.
+- User-facing text now cites decision ids instead of who decided (CHANGELOG, LIMITATIONS). Formula pages keep "read through Andrew's browser" as provenance of the wiki reads, which is a source record, not a decision.
+
+### Step 5: decisions and statuses
+
+- D40 to D45 each carry a basis. Missing before this audit: the MA1 design and the local v0.1.0 tag (D44 cites "Andrew's decision of 2026-11-02 to tag the audited state", which had no row). Recorded as D46 and D47; D47's basis is as stated in D44 and the orchestrator's message and could not be confirmed here.
+- D44 calls the tagged state "the audited state". At fb48e7f it held unaudited changes; this delta audit now covers them, with the fixes below.
+- ACCURACY.md: 7 `cross-checked*` each cite BCU at a pinned commit and a wiki revision with `oldid=`; every `single-source` formula cites a source except `attack_interval_supplied`, whose source is the caller (stated on its page). 0 golden cases, 37 reference, 21 wiki, 200 regression: reproduced from the files.
+
+### Findings
+
+#### Major
+
+**DA-MA1. CLI refusals, README and docs said bc-dataset does not publish enemy abilities or star values.** Fixed in afcb8d9.
+Evidence: at fb48e7f, `bc-calc dps --dataset fixtures/bc-dataset-sample-en --unit 0 --form 0 --level 10 --enemy 0 --interval 37` printed "bc-dataset does not publish enemy abilities". The vendored b584f08 sample has `enemy_abilities.csv` (for example enemy 32, critical 10%) and `enemies.star_code`; docs/inputs/bc-dataset/DATA_DICTIONARY.md documents both; D44 says bc-calc does not read them. The same claim was in the star refusal, the `--plain-enemy` help and note, the query schema descriptions, README (example output and FAQ), CLI.md, DATASET.md, LIMITATIONS.md and Q22, Q23.
+Fix: all of those now say bc-calc 0.1.0 does not read them yet (D44); DATASET.md lists every ignored table. Behaviour unchanged. Test: `test_enemy_refusals_do_not_say_bc_dataset_lacks_what_it_publishes` (fails before the fix).
+
+#### Minor
+
+| # | Finding | Evidence and reproduction | Status |
+|---|---|---|---|
+| mi1 | `burst_damage` and `dps` said "One source: Battle Cats Ultimate"; formulas.json cites only battlecatsinfo for them. | `python -c "from bc_calc import registry; print(registry.get('dps').status_note)"` at fb48e7f; docs/formulas/dps.md. | Fixed 981b52e; `test_single_source_note_names_bcu_only_when_bcu_is_cited`. |
+| mi2 | Six trait-factor formulas and `rule_round_half_up` are `single-source` but their wiki notes said "so the asterisk stays". | `grep -l "asterisk stays" docs/formulas/*.md` at fb48e7f: 7 pages. | Fixed 7dcf52e; `test_wiki_notes_do_not_promise_an_asterisk_a_formula_does_not_have`. |
+| mi3 | docs/scans/, ACCURACY.md and CANDIDATES.md cited the 04eb5bc dev builds after the inputs moved to b584f08. | `docs/scans/*.json` `release_zip_sha256` against PROVENANCE.json `release_assets_dev_only`. | Fixed ce44101: rerun on all four b584f08 zips, counts unchanged; CANDIDATES rechecked, 30 of 30 unchanged. |
+| mi4 | "The audit has not been run" in ACCURACY.md, SELF_CHECK.md and LAUNCH_CHECKLIST.md. | `grep -rn "has not been run\|has not run" docs/`. | Fixed bc21011. |
+| mi5 | ACCURACY.md and DATASET.md said bc-dataset's own audit had not finished; both copied commits record `Status: STAGE 3 COMPLETE`. | docs/inputs/bc-dataset/PROVENANCE.json `source_status`. | Fixed bc21011. |
+| mi6 | ACCURACY.md said every result from a dataset carries the column labels. From the shipped sample, whose `_columns` table has only its first rows, a stat result labels 16 `units.*` columns and not `unit_form_stats.hp`, the column it uses. | `bc-calc stats --dataset fixtures/bc-dataset-sample-en --unit 0 --form 0 --level 10 --json`, `input_source.column_status`. | Docs fixed bc21011. Open part: the sample's slice comes from bc-dataset's samples; a full release labels all 61. |
+| mi7 | LAUNCH_CHECKLIST.md said to tag v0.1.0 only after bc-dataset publishes, but the tag exists; FIRST_RUN_CHECKLIST.md said "after Andrew tags". | `git tag -n`. | Fixed bc21011: tag is local, push after bc-dataset publishes. |
+| mi8 | CHANGELOG.md and LIMITATIONS.md named who decided. | `grep -n "Andrew's decision" CHANGELOG.md docs/LIMITATIONS.md`. | Fixed bc21011 (decision ids). |
+| mi9 | HUMAN_VERIFICATION.md and GLOSSARY.md said frame_rate rests on two sources; CANDIDATES.md said the formulas are "two sources agree". D43 makes frame_rate and most formulas single-source. | as quoted. | Fixed bc21011. |
+| mi10 | DATASET.md listed only `stages` and `stage_spawns` as ignored; b584f08 adds six more tables and `star_code`. | fixture folder listing. | Fixed afcb8d9. |
+| mi11 | No decision row for MA1's JSON design or for the local v0.1.0 tag. | docs/DECISIONS.md. | Recorded 5a9682e (D46, D47). Open part: D47's basis needs Andrew's confirmation. |
+| mi12 | `readings_scan.py`'s new `release_zip` and `release_zip_sha256` had no test. | `grep -rn release_zip tests/`. | Fixed e6c954e, d77312b; tests/tools/test_readings_scan.py. |
+| mi13 | README's Python example used query schema 1.0.0 (read, not current) and nothing ran it. | README "As a library". | Fixed e6c954e, d77312b; `test_readme_library_example_runs_with_the_current_query_version`. |
+| mi14 | README exit code 4 outside a claim marker. | `python tools/claims.py --lint-numbers`. | Fixed 01c2176. Open part: the other loose README numbers, kept on purpose (step 4). |
+
+Not findings, noted: the CHANGELOG's 0.1.0 entry has Changed, Removed and Fixed sections about pre-release history (style only); a result's status note names the first formula at its weakest status, so the README stats example explains battlecatsinfo but not the wiki (true, partial).
+
+### Fixes (author and committer `Andrew Morrissey <77601626+ASM-21@users.noreply.github.com>`)
+
+| Commit | Fix | Test |
+|---|---|---|
+| afcb8d9 | Enemy abilities and star: messages and docs say "not read yet (D44)" | `test_enemy_refusals_do_not_say_bc_dataset_lacks_what_it_publishes` |
+| 981b52e | Status note names BCU only when BCU is cited | `test_single_source_note_names_bcu_only_when_bcu_is_cited` |
+| 7dcf52e | Seven wiki notes no longer promise an asterisk | `test_wiki_notes_do_not_promise_an_asterisk_a_formula_does_not_have` |
+| ce44101 | Scans and CANDIDATES rechecked on b584f08 | scan schema; claims check |
+| bc21011 | Stale doc statements | docs only |
+| e6c954e, d77312b | Tests for scan zip fields and the README example (d77312b fixes lint in e6c954e) | tests/tools/test_readings_scan.py; `test_readme_library_example_runs_with_the_current_query_version` |
+| 5a9682e | D46, D47 | docs only |
+| 01c2176 | README exit code in a claim marker | claims check |
+| d51e919 | CHANGELOG `[Unreleased]` lists these fixes | docs only |
+
+No number, formula, status or scope changed. No test was weakened. **The v0.1.0 tag stays on fb48e7f and no longer points at the latest commit; retagging is left to the orchestrator.**
+
+### Open items
+
+1. Retag v0.1.0 on the final commit (orchestrator), moving the `[Unreleased]` entries into 0.1.0; push only after bc-dataset publishes a release (MA4, still open).
+2. Andrew: confirm D47 (who decided the local tag, and that fb48e7f or its successor is the release).
+3. MA5 and the golden cases: an in-game look at any CANDIDATES row; nothing is verified-in-game.
+4. The wiki's Level-up page history (HUMAN_VERIFICATION step 10) decides whether the 7 `cross-checked*` formulas become plain `cross-checked`.
+5. A later version may read bc-dataset's `enemy_abilities` and `star_code` (D44, Q22, Q23).
+
+---
+
+The Stage 3 audit of 2026-10-30 follows, unchanged.
+
 Independent audit run on 2026-10-30 by a fresh session that did not build this repo (CLAUDE.md A12). Audited commit: 92c69bf. Every "done", "verified" and "passes" claim in the repo was treated as unverified and re-checked from the raw sources named in docs/RECON.md: Battle Cats Ultimate (BCU_java_util_common at 8920447e), battlecatsinfo (4baf8c1) and BCData's GitHub copy (ce139aa, 14.7.0en), each fetched by partial git clone into a scratch folder. docs/DECISIONS.md and docs/PROGRESS.md were read only at step 6.
 
 ## Summary

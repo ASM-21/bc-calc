@@ -11,6 +11,7 @@ Status: STAGE 3 COMPLETE
 - Post-audit, 2026-10-31 (docs/AUDIT.md, "Post-audit changes"): MA1 fixed (JSON `independence_unproven`); MA3 settled by Andrew's decision (D40): all 21 cross-checked formulas show `cross-checked*`; bc-dataset columns flagged the same way (D41); Q19 closed; mi7 and mi8 done. Still open: MA4 (publish bc-dataset), MA5 (an in-game look at an answered .5 point), the wiki page history (HUMAN_VERIFICATION step 10).
 - 2026-11-01: new bc-dataset inputs (04eb5bc, table schema 1.2.0) taken in: per-column independence flag read, sample refreshed, scans and CANDIDATES rechecked with zip hashes (D42; docs/AUDIT.md, "New bc-dataset inputs").
 - 2026-11-05: battlecatsinfo confirmed its formulas mostly came from BCU (issue 50): 14 formulas to single-source, 7 stay cross-checked* (D43); bc-dataset b584f08 inputs taken in; v0.1.0 re-tagged locally on the release commit (not published).
+- 2026-11-06: delta audit of everything after 5abfd82 (docs/AUDIT.md, "Delta audit: post-audit changes"). Verdict: ship after the listed fixes, all committed. Blockers 0, major 1, minor 14. 30 of 30 seeded outputs (seeds 20261105, 20261106) match. The v0.1.0 tag stays on fb48e7f and no longer points at the latest commit; retagging is for the orchestrator. Open: push only after bc-dataset publishes (MA4), MA5, D47 confirmation, wiki page history (HUMAN_VERIFICATION step 10).
 - The Stage 2 notes below are kept as written. Its acceptance items 2, 5 and 6 were partly met when audited (docs/AUDIT.md step 2).
 
 ## Stage 2 record
