@@ -50,9 +50,10 @@ class Formula:
             if any(s["tier"] == "S3" for s in self.raw["sources"]):
                 return CROSS_CHECKED_UNPROVEN_WIKI
             return CROSS_CHECKED_UNPROVEN
-        if self.status is Status.SINGLE_SOURCE and any(
-            s["name"] == "battlecatsinfo" for s in self.raw["sources"]
-        ):
+        names = {s["name"] for s in self.raw["sources"]}
+        # The note names Battle Cats Ultimate as the one source, so it needs BCU cited too.
+        if (self.status is Status.SINGLE_SOURCE and "battlecatsinfo" in names
+                and any(n.startswith("Battle Cats Ultimate") for n in names)):
             return SINGLE_SOURCE_BCINFO
         return STATUS_EXPLANATION[self.status]
 

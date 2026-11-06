@@ -73,3 +73,14 @@ def test_battlecatsinfo_never_counts_as_a_second_source():
             others = {s["name"] for s in formula.raw["sources"]
                       if s["name"] not in ("battlecatsinfo",) and s["tier"] != "S1"}
             assert len(others) >= 2, formula.id
+
+
+def test_single_source_note_names_bcu_only_when_bcu_is_cited():
+    """Delta audit: burst_damage and dps cite only battlecatsinfo, so their note must not say
+    their one source is Battle Cats Ultimate."""
+    for formula in registry.formulas().values():
+        names = {s["name"] for s in formula.raw["sources"]}
+        if "One source: Battle Cats Ultimate" in formula.status_note:
+            assert any(n.startswith("Battle Cats Ultimate") for n in names), formula.id
+    assert "Battle Cats Ultimate" not in registry.get("dps").status_note
+    assert "not a second source" in registry.get("level_total").status_note
