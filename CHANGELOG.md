@@ -67,7 +67,7 @@ Breaking changes to outputs or schemas happen only in major versions.
   MA1.
 - The seven formulas sourced from Battle Cats Ultimate and the Battle Cats
   Wiki are now `cross-checked*`: nothing shows the wiki worked independently
-  of Battle Cats Ultimate (Andrew's decision of 2026-10-31, D40; audit finding
+  of Battle Cats Ultimate (the suite's labeling rule of 2026-10-31, D40; audit finding
   MA3). No formula is plain `cross-checked` now.
 - Query schema 1.1.0 (1.0.0 queries are still read): `input_source` has
   `column_independence_unproven`, true for each bc-dataset column labeled

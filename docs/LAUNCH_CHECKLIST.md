@@ -4,7 +4,7 @@ What Andrew does by hand when the repo is ready to go public (CLAUDE.md section 
 
 ## Before anything
 
-- The Stage 3 audit has run and its fixes are in. It has not run yet.
+- The Stage 3 audit has run and its fixes are in: done on 2026-10-30, with a delta audit of the later changes (docs/AUDIT.md, "Delta audit: post-audit changes").
 - Name check by hand: search GitHub for "bc-calc", "bc-math" and "bc-mechanics" with "battle cats". The Stage 1 search was partial (docs/STAGE1_REPORT.md).
 
 ## Repo settings
@@ -13,7 +13,7 @@ What Andrew does by hand when the repo is ready to go public (CLAUDE.md section 
 - Topics: battle-cats, the-battle-cats, nyanko-daisensou, ponos, calculator, dps, damage-calculator, python-library, game-mechanics.
 - Upload `.github/social-preview.png` as the social preview.
 - Labels used by the issue forms: `wrong-value` and `golden-case` (an issue form does not create missing labels).
-- Tag v0.1.0 only after bc-dataset has published a release, so the README's install line and data link both work.
+- v0.1.0 exists as a local annotated tag and has not been pushed. Push it only after bc-dataset has published a release, so the README's install line and data link both work, and first check that it points at the release commit you mean to publish (`git rev-parse v0.1.0^{commit}` against `git log -1`).
 
 ## Before announcing
 

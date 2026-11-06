@@ -1,6 +1,6 @@
 # Stage 2 self-check (5 records)
 
-<!-- caveat:self-check-is-not-the-audit -->This is the builder's own 5-record self-check (CLAUDE.md section 9 and A12). It is not the independent audit. The Stage 3 audit, by a fresh session that did not build the repo, re-derives at least 20 records and tries to break every claim; it has not been run.
+<!-- caveat:self-check-is-not-the-audit -->This is the builder's own 5-record self-check (CLAUDE.md section 9 and A12). It is not the independent audit. The Stage 3 audit, by a fresh session that did not build the repo, re-derives at least 20 records and tries to break every claim; it ran on 2026-10-30 (docs/AUDIT.md).
 
 Done 2026-10-29. Records were picked by a script with a fixed random seed (20261029) from bc-dataset en 14.7.0 (the dev-only dry-run release of bc-dataset 17e5326): three cat stat records at random levels and treasures, one burst damage record for a random Strong Against form, and one enemy health record at a random magnification. Each was then redone by hand from the raw BCData files at ce139aac2d644ecca895e90fc1151f8f1729ae74 (`14.7.0en/DataLocal/unitNNN.csv`, `unitlevel.csv`, `t_unit.csv`, fetched from raw.githubusercontent.com, not committed), using the formulas as the formula pages state them, not bc-calc's code. Raw indices are BCU's reading (docs/RECON.md section 2.1).
 

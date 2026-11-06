@@ -9,7 +9,7 @@ Sources, statuses and open questions are in `src/bc_calc/formulas.json` and docs
 | Mechanic | What happens | Why |
 |---|---|---|
 | Combos | Not an input. | Not v1 (spec section 4). The two sources also disagree on the rounding of the combo attack step (Q12). |
-| Talents | Not an input. | Moved to v1.1 (Andrew's decision 7, D9). Not read in Stage 1 (Q13). |
+| Talents | Not an input. | Moved to v1.1 (D9). Not read in Stage 1 (Q13). |
 | Orbs | Not an input. | Not v1 (spec section 4). |
 | Waves, mini-waves, surges, mini-surges, explosions | Any such ability on the cat raises. | Not v1 (spec section 4). |
 | Barriers, shields and other enemy defenses | Any enemy ability other than knockback, freeze or slow raises. | Not v1 (spec section 4). |
@@ -17,7 +17,7 @@ Sources, statuses and open questions are in `src/bc_calc/formulas.json` and docs
 | Savage blow, base destroyer, other abilities | Any ability name bc-calc does not know raises. | Not sourced for v1. |
 | Crown multipliers other than 100% | Enemy stats raise. | The two sources combine crowns and magnification differently (Q5). |
 | Alien and starred-alien enemies | Their magnified stats raise. | Their treasure factor enters the two sources' rounding at different points (Q4, Q5). |
-| Attack interval without an animation length | DPS and attack interval raise unless the caller supplies the animation length or the interval. | No reachable data source has the attack animation length yet (Q3, Andrew's decision 3). |
+| Attack interval without an animation length | DPS and attack interval raise unless the caller supplies the animation length or the interval. | No reachable data source has the attack animation length yet (Q3, D6 and D10). |
 | Full battle simulation | Not attempted. | DPS assumes the cat attacks without interruption: no walking, knockback, waves, surges or other battle events. |
 | Plus levels in the level multiplier | Computed (base plus plus level), but only BCU says so (battlecatsinfo agrees but took most formulas from BCU, D43). | The wiki pages read did not cover plus levels. |
 | Talent orbs, combos and Cat Base upgrades on stats | Not inputs. | Not v1. |
