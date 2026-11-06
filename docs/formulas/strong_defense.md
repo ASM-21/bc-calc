@@ -60,7 +60,7 @@ Query: `damage_taken` (taken_strong). Steps up to this formula, as `bc-calc expl
 
 ## What a wiki read could settle
 
-Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). The wiki gives the factor without fruit and with full fruit only, which matches; it does not give values for partial fruit, so the asterisk stays.
+Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). The wiki gives the factor without fruit and with full fruit only, which matches; it does not give values for partial fruit, so the wiki does not cover the whole formula: it stays single-source (D43).
 
 ## Tests
 

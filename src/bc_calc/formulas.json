@@ -228,7 +228,7 @@
       "statement": "The base stat times the level multiplier is rounded to the nearest whole number, halves going up.",
       "status": "single-source",
       "title": "Rule: round half up",
-      "wiki_check": "Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). The Level-up page confirms the order (round, then the treasure step). One worked example sits on a .5 value and rounds it up. That is the wiki's own arithmetic, not an in-game observation, so the asterisk stays and Q9 stays open."
+      "wiki_check": "Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). The Level-up page confirms the order (round, then the treasure step). One worked example sits on a .5 value and rounds it up. That is the wiki's own arithmetic, not an in-game observation, so the wiki does not settle the .5 rule: it stays single-source (D43) and Q9 stays open."
     },
     {
       "basis": "derived",
@@ -829,7 +829,7 @@
       "statement": "A cat with Strong Against does 1.5 times damage to an enemy with a trait it targets, plus up to 0.3 more with fruit treasures.",
       "status": "single-source",
       "title": "Strong Against: attack factor",
-      "wiki_check": "Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). The wiki gives the factor without fruit and with full fruit only, which matches; it does not give values for partial fruit, so the asterisk stays."
+      "wiki_check": "Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). The wiki gives the factor without fruit and with full fruit only, which matches; it does not give values for partial fruit, so the wiki does not cover the whole formula: it stays single-source (D43)."
     },
     {
       "basis": "derived",
@@ -906,7 +906,7 @@
       "statement": "A cat with Massive Damage does 3 times damage to an enemy with a trait it targets, plus up to 1 more with fruit treasures.",
       "status": "single-source",
       "title": "Massive Damage: attack factor",
-      "wiki_check": "Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). The wiki gives the factor without fruit and with full fruit only, which matches; it does not give values for partial fruit, so the asterisk stays."
+      "wiki_check": "Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). The wiki gives the factor without fruit and with full fruit only, which matches; it does not give values for partial fruit, so the wiki does not cover the whole formula: it stays single-source (D43)."
     },
     {
       "basis": "derived",
@@ -983,7 +983,7 @@
       "statement": "A cat with Insane Damage does 5 times damage to an enemy with a trait it targets, plus up to 1 more with fruit treasures.",
       "status": "single-source",
       "title": "Insane Damage: attack factor",
-      "wiki_check": "Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). The wiki gives the factor without fruit and with full fruit only, which matches; it does not give values for partial fruit, so the asterisk stays."
+      "wiki_check": "Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). The wiki gives the factor without fruit and with full fruit only, which matches; it does not give values for partial fruit, so the wiki does not cover the whole formula: it stays single-source (D43)."
     },
     {
       "basis": "derived",
@@ -1060,7 +1060,7 @@
       "statement": "A cat with Strong Against takes half damage from an enemy with a trait it targets, down to 0.4 with fruit treasures.",
       "status": "single-source",
       "title": "Strong Against: share of damage taken",
-      "wiki_check": "Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). The wiki gives the factor without fruit and with full fruit only, which matches; it does not give values for partial fruit, so the asterisk stays."
+      "wiki_check": "Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). The wiki gives the factor without fruit and with full fruit only, which matches; it does not give values for partial fruit, so the wiki does not cover the whole formula: it stays single-source (D43)."
     },
     {
       "basis": "derived",
@@ -1138,7 +1138,7 @@
       "statement": "A cat that is Resistant takes a quarter of the damage from an enemy with a trait it targets, down to a fifth with full fruit treasures.",
       "status": "single-source",
       "title": "Resistant: share of damage taken",
-      "wiki_check": "Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). The wiki gives the factor without fruit and with full fruit only, which matches; it does not give values for partial fruit, so the asterisk stays and Q17 stays open."
+      "wiki_check": "Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). The wiki gives the factor without fruit and with full fruit only, which matches; it does not give values for partial fruit, so the wiki does not cover the whole formula: it stays single-source (D43) and Q17 stays open."
     },
     {
       "basis": "derived",
@@ -1216,7 +1216,7 @@
       "statement": "A cat that is Insanely Tough takes a sixth of the damage from an enemy with a trait it targets, down to a seventh with full fruit treasures.",
       "status": "single-source",
       "title": "Insanely Tough: share of damage taken",
-      "wiki_check": "Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). The wiki gives the factor without fruit and with full fruit only, which matches; it does not give values for partial fruit, so the asterisk stays and Q17 stays open."
+      "wiki_check": "Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). The wiki gives the factor without fruit and with full fruit only, which matches; it does not give values for partial fruit, so the wiki does not cover the whole formula: it stays single-source (D43) and Q17 stays open."
     },
     {
       "basis": "derived",

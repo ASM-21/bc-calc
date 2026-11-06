@@ -61,7 +61,7 @@ Query: `damage_taken` (insanely_tough). Steps up to this formula, as `bc-calc ex
 
 ## What a wiki read could settle
 
-Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). The wiki gives the factor without fruit and with full fruit only, which matches; it does not give values for partial fruit, so the asterisk stays and Q17 stays open.
+Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). The wiki gives the factor without fruit and with full fruit only, which matches; it does not give values for partial fruit, so the wiki does not cover the whole formula: it stays single-source (D43) and Q17 stays open.
 
 ## Tests
 

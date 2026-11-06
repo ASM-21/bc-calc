@@ -84,3 +84,11 @@ def test_single_source_note_names_bcu_only_when_bcu_is_cited():
             assert any(n.startswith("Battle Cats Ultimate") for n in names), formula.id
     assert "Battle Cats Ultimate" not in registry.get("dps").status_note
     assert "not a second source" in registry.get("level_total").status_note
+
+
+def test_wiki_notes_do_not_promise_an_asterisk_a_formula_does_not_have():
+    """Delta audit: after D43 seven wiki notes still said "so the asterisk stays"."""
+    for formula in registry.formulas().values():
+        text = formula.raw.get("wiki_check") or ""
+        if formula.status_label != "cross-checked*":
+            assert "asterisk" not in text, formula.id

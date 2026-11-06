@@ -58,7 +58,7 @@ Query: `cat_hp` (cat_hp). Steps up to this formula, as `bc-calc explain` prints 
 
 ## What a wiki read could settle
 
-Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). The Level-up page confirms the order (round, then the treasure step). One worked example sits on a .5 value and rounds it up. That is the wiki's own arithmetic, not an in-game observation, so the asterisk stays and Q9 stays open.
+Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). The Level-up page confirms the order (round, then the treasure step). One worked example sits on a .5 value and rounds it up. That is the wiki's own arithmetic, not an in-game observation, so the wiki does not settle the .5 rule: it stays single-source (D43) and Q9 stays open.
 
 ## Tests
 
