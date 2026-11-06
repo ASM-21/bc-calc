@@ -104,5 +104,5 @@ def test_readme_library_example_runs_with_the_current_query_version(monkeypatch,
     sample = ROOT / "fixtures" / "bc-dataset-sample-en"
     real_open = Dataset.open
     monkeypatch.setattr(Dataset, "open", staticmethod(lambda _path: real_open(sample)))
-    exec(compile(block, "README.md", "exec"), {})
+    exec(compile(block, "README.md", "exec"), {})  # noqa: S102 (the repo's own README example)
     assert "cat_hp: 700 hp" in capsys.readouterr().out

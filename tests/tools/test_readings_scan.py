@@ -17,7 +17,8 @@ SAMPLE = ROOT / "fixtures" / "bc-dataset-sample-en"
 
 
 def _tool():
-    spec = importlib.util.spec_from_file_location("readings_scan", ROOT / "tools" / "readings_scan.py")
+    path = ROOT / "tools" / "readings_scan.py"
+    spec = importlib.util.spec_from_file_location("readings_scan", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
