@@ -2,7 +2,7 @@
 
 Thirty values a player can read in the game that would turn bc-calc's formulas from "two sources agree" into "verified in game" (spec section 8). None has been observed yet: every Result cell is blank. When you fill one, submit it with the "Submit a golden case" issue form (docs/CONTRIBUTING_GOLDEN.md).
 
-Where these come from: unit names, ids, forms and level caps are from bc-dataset en 14.7.0 (a dev-only dry-run build of bc-dataset 17e5326; recheck once bc-dataset publishes its release). Rechecked on 2026-11-01 against the dev-only build of bc-dataset 04eb5bc, `bc-dataset-en-14.7.0.zip` with SHA-256 b94acba26486a9bf2dc7b292a4416307f88acc0169a24c4cf83098157068d29a: all 30 rows have the same name, a level within the unit's caps, and the same answered or refused outcome. Chosen by a script over every form, to vary rarity code (0 to 5), form, level (1, the highest base level, the highest base plus plus level), single and multi-hit attacks, and to include rounding boundaries.
+Where these come from: unit names, ids, forms and level caps are from bc-dataset en 14.7.0 (a dev-only dry-run build of bc-dataset 17e5326; recheck once bc-dataset publishes its release). Rechecked on 2026-11-01 against the dev-only build of bc-dataset 04eb5bc, and again on 2026-11-06 against the dev-only build of bc-dataset b584f08, `bc-dataset-en-14.7.0.zip` with SHA-256 c732e3d476f3a068e4d3528185a82113b5ee5dadd1bb4a98605cda4f45d644cc: all 30 rows have the same name, a level within the unit's caps, and the same answered or refused outcome. Chosen by a script over every form, to vary rarity code (0 to 5), form, level (1, the highest base level, the highest base plus plus level), single and multi-hit attacks, and to include rounding boundaries.
 
 ## How to read a value
 

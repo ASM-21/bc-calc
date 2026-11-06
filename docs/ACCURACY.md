@@ -90,7 +90,7 @@ ok: 1 file(s) already canonical
 
 ## How often bc-calc refuses on real data
 
-`tools/readings_scan.py` ran over every form in the four bc-dataset releases (dev-only dry-run builds of bc-dataset 04eb5bc, not yet published; each summary in `docs/scans/` records its zip's SHA-256, and the counts are the same as from the earlier 17e5326 builds). It computed health and the attack of every hit at every level from 1 to the form's maximum, with treasures 0 and 300. Summaries are in `docs/scans/`.
+`tools/readings_scan.py` ran over every form in the four bc-dataset releases (dev-only dry-run builds of bc-dataset b584f08, not yet published; each summary in `docs/scans/` records its zip's SHA-256, and the counts are the same as from the earlier 17e5326 and 04eb5bc builds). It computed health and the attack of every hit at every level from 1 to the form's maximum, with treasures 0 and 300. Summaries are in `docs/scans/`.
 
 | Region and version | Forms | Stat calculations | Readings disagree | Share | Forms with burst damage |
 |---|---|---|---|---|---|
