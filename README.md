@@ -79,7 +79,7 @@ When the sources do not settle something, bc-calc gives no number and says why (
 
 ```console example exit=4
 $ bc-calc dps --dataset fixtures/bc-dataset-sample-en --unit 0 --form 0 --level 10 --enemy 0 --interval 37
-bc-calc: no number on purpose: Doge: its abilities are unknown. bc-dataset does not publish enemy abilities, and some (barrier, shield, dodge and others) would change the damage (docs/OPEN_QUESTIONS.md Q23). What to do: check the enemy on the wiki; if it has none of them, state that with --plain-enemy (CLI) or set enemy.abilities to [].
+bc-calc: no number on purpose: Doge: its abilities are unknown to bc-calc. This version does not read bc-dataset's enemy abilities yet (docs/DECISIONS.md D44), and some (barrier, shield, dodge and others) would change the damage (docs/OPEN_QUESTIONS.md Q23). What to do: check the enemy on the wiki; if it has none of them, state that with --plain-enemy (CLI) or set enemy.abilities to [].
 ```
 
 ## What it is not
@@ -135,11 +135,11 @@ Every query and result field, with units: [docs/DATA_DICTIONARY.md](docs/DATA_DI
 
 ## FAQ
 
-**Why does it say "no number on purpose"?** The calculation needs something bc-calc does not model, or a value bc-dataset does not publish, or the sources disagree. The message says which, and what you can do.
+**Why does it say "no number on purpose"?** The calculation needs something bc-calc does not model, or a value bc-dataset does not publish or this version does not read yet, or the sources disagree. The message says which, and what you can do.
 
 **Why do I have to give the attack interval for DPS?** The interval depends on the attack animation length, which is in the game's animation files. No data source bc-calc reads publishes it yet.
 
-**What is `--plain-enemy`?** bc-dataset does not publish enemy abilities or the star value of an enemy. With `--plain-enemy` you state that you checked the enemy on the wiki and it has none that bc-calc does not model. The result records that you said so.
+**What is `--plain-enemy`?** This version of bc-calc does not read an enemy's abilities or star value from bc-dataset yet (bc-dataset has published them since its b584f08 build; docs/DECISIONS.md D44). With `--plain-enemy` you state that you checked the enemy on the wiki and it has none that bc-calc does not model. The result records that you said so.
 
 **Is the treasure setting maxed?** For attack and health, yes by default: <!-- claim:cli-default-treasure -->300<!-- /claim -->, and the output always prints it. Use `--attack-treasure` and `--health-treasure` to change it. Fruit treasures, which raise Strong Against and the other trait abilities, default to <!-- claim:cli-default-fruit -->0<!-- /claim -->; the output prints them whenever an enemy is involved. Set them with `--fruit`, for example `--fruit red=300`.
 

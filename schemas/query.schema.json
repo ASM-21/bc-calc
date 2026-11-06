@@ -5,7 +5,7 @@
   "description": "Everything one bc-calc calculation needs, as plain data. The same shape is used by the CLI's JSON input, golden cases, reference cases, regression cases and test vectors.",
   "properties": {
     "assumptions": {
-      "description": "Things the caller stated because the dataset does not publish them, such as per-hit ability flags or that an enemy has no star and no unmodeled ability (docs/DECISIONS.md D31). Copied into the result's notes.",
+      "description": "Things the caller stated because bc-calc does not have them from the dataset, such as per-hit ability flags (not published) or that an enemy has no star and no unmodeled ability (not read in 0.1.0; docs/DECISIONS.md D31, D44). Copied into the result's notes.",
       "examples": [
         [],
         [
@@ -376,7 +376,7 @@
       ],
       "properties": {
         "abilities": {
-          "description": "Names of the enemy's abilities. Any ability that could change the damage it takes or deals in a requested calculation raises UnsupportedMechanic. Null means unknown (bc-dataset does not publish enemy abilities, docs/OPEN_QUESTIONS.md Q23), and every calculation against the enemy then raises.",
+          "description": "Names of the enemy's abilities. Any ability that could change the damage it takes or deals in a requested calculation raises UnsupportedMechanic. Null means unknown (bc-calc 0.1.0 does not read bc-dataset's enemy_abilities table yet, docs/DECISIONS.md D44 and docs/OPEN_QUESTIONS.md Q23), and every calculation against the enemy then raises.",
           "examples": [
             [],
             [
@@ -468,7 +468,7 @@
           "x-unit": null
         },
         "star": {
-          "description": "Star value from the enemy's data (t_unit.csv index 69 in BCU's reading; 0 means none). Optional; 0 when left out. Null means unknown (bc-dataset does not publish it, docs/OPEN_QUESTIONS.md Q22), and the enemy's magnified stats then raise UnsupportedMechanic.",
+          "description": "Star value from the enemy's data (t_unit.csv index 69 in BCU's reading; 0 means none). Optional; 0 when left out. Null means unknown (bc-calc 0.1.0 does not read bc-dataset's enemies.star_code yet, docs/DECISIONS.md D44 and docs/OPEN_QUESTIONS.md Q22), and the enemy's magnified stats then raise UnsupportedMechanic.",
           "examples": [
             0,
             null

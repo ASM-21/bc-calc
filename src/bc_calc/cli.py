@@ -86,7 +86,8 @@ def _add_common(p: argparse.ArgumentParser, needs_enemy: bool, needs_timing: boo
                              "example red,floating (its health does not matter here)")
         en.add_argument("--plain-enemy", action="store_true",
                         help="state that the --enemy has no star and no ability bc-calc does "
-                             "not model (bc-dataset does not publish these; check the wiki)")
+                             "not model (this version does not read them from bc-dataset; "
+                             "check the wiki)")
     if needs_timing:
         tm = p.add_argument_group("attack timing (one is needed; bc-dataset has neither)")
         tm.add_argument("--interval", type=int, metavar="FRAMES",
@@ -234,7 +235,7 @@ def _add_enemy(args: argparse.Namespace, query: dict[str, Any], ds: Dataset,
             enemy["abilities"] = []
             assumptions.append(
                 f"enemy {args.enemy} has no star and no ability bc-calc does not model "
-                "(bc-dataset does not publish these)."
+                "(bc-calc 0.1.0 does not read these from bc-dataset, D44)."
             )
         query["enemy"] = enemy
         return list(ENEMY_COLUMNS)

@@ -73,7 +73,7 @@ result        value  unit    status         basis
 burst damage    450  damage  single-source  derived
 
 single-source: Only one source supports it so far.
-note: Stated by the caller: enemy 4 has no star and no ability bc-calc does not model (bc-dataset does not publish these).
+note: Stated by the caller: enemy 4 has no star and no ability bc-calc does not model (bc-calc 0.1.0 does not read these from bc-dataset, D44).
 Run with --explain to see every step.
 ```
 
@@ -84,7 +84,7 @@ Run with --explain to see every step.
 | 0 | OK. |
 | 2 | Bad arguments or input, for example a level above the unit's maximum. |
 | 3 | The dataset is missing, damaged, or in a format this bc-calc does not read. |
-| 4 | No number on purpose: the calculation needs a mechanic bc-calc does not model, a value bc-dataset does not publish, or the sources disagree. |
+| 4 | No number on purpose: the calculation needs a mechanic bc-calc does not model, a value bc-dataset does not publish or this version does not read yet, or the sources disagree. |
 
 Every error says what happened, why, and what to do, with no stack trace:
 

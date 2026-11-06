@@ -68,7 +68,7 @@ Everything one bc-calc calculation needs, as plain data. The same shape is used 
 
 | Field | Type | Required | Nullable | Unit | Description | Example |
 |---|---|---|---|---|---|---|
-| `assumptions` | array | no | no | none | Things the caller stated because the dataset does not publish them, such as per-hit ability flags or that an enemy has no star and no unmodeled ability (docs/DECISIONS.md D31). Copied into the result's notes. | `[]` |
+| `assumptions` | array | no | no | none | Things the caller stated because bc-calc does not have them from the dataset, such as per-hit ability flags (not published) or that an enemy has no star and no unmodeled ability (not read in 0.1.0; docs/DECISIONS.md D31, D44). Copied into the result's notes. | `[]` |
 | `cat` | object | no | no | none | A cat form's base stats, as plain data. Values come from the unit's stat files or bc-dataset; bc-calc never fills them in from memory. | `{"abilities": [], "hits": [{"abilities_apply": true, "att...` |
 | `cat.abilities` | array | yes | no | none | Abilities of the form. | `[{"chance_pct": 5, "name": "critical"}]` |
 | `cat.abilities[].chance_pct` | integer or null | no | yes | pct | Chance in percent for a probabilistic ability such as critical; null for abilities that always apply. | `5` |
@@ -90,13 +90,13 @@ Everything one bc-calc calculation needs, as plain data. The same shape is used 
 | `cat.unit_id` | integer or null | no | yes | none | bc-dataset unit_id, when the form comes from a dataset; null otherwise. | `0` |
 | `critical` | boolean | no | no | none | For hit_damage: compute the hit as a critical hit. | `false` |
 | `enemy` | object | no | no | none | An enemy's base stats, as plain data. | `{"abilities": [], "hits": [{"attack": 8}], "hp": 90, "tra...` |
-| `enemy.abilities` | array or null | no | yes | none | Names of the enemy's abilities. Any ability that could change the damage it takes or deals in a requested calculation raises UnsupportedMechanic. Null means unknown (bc-dataset does not publish enemy abilities, docs/OPEN_QUESTIONS.md Q23), and every calculation against the enemy then raises. | `[]` |
+| `enemy.abilities` | array or null | no | yes | none | Names of the enemy's abilities. Any ability that could change the damage it takes or deals in a requested calculation raises UnsupportedMechanic. Null means unknown (bc-calc 0.1.0 does not read bc-dataset's enemy_abilities table yet, docs/DECISIONS.md D44 and docs/OPEN_QUESTIONS.md Q23), and every calculation against the enemy then raises. | `[]` |
 | `enemy.enemy_id` | integer or null | no | yes | none | bc-dataset enemy_id, when the enemy comes from a dataset; null otherwise. | `0` |
 | `enemy.hits` | array | yes | no | none | The hits of one enemy attack, in order. | `[{"attack": 8}]` |
 | `enemy.hits[].attack` | integer | yes | no | damage | Base attack of this hit before magnification. | `8` |
 | `enemy.hp` | integer | yes | no | hp | Base health before stage magnification. | `90` |
 | `enemy.name` | string or null | no | yes | none | Display name, for explanations only. | `"SYNTHETIC enemy"` |
-| `enemy.star` | integer or null | no | yes | none | Star value from the enemy's data (t_unit.csv index 69 in BCU's reading; 0 means none). Optional; 0 when left out. Null means unknown (bc-dataset does not publish it, docs/OPEN_QUESTIONS.md Q22), and the enemy's magnified stats then raise UnsupportedMechanic. | `0` |
+| `enemy.star` | integer or null | no | yes | none | Star value from the enemy's data (t_unit.csv index 69 in BCU's reading; 0 means none). Optional; 0 when left out. Null means unknown (bc-calc 0.1.0 does not read bc-dataset's enemies.star_code yet, docs/DECISIONS.md D44 and docs/OPEN_QUESTIONS.md Q22), and the enemy's magnified stats then raise UnsupportedMechanic. | `0` |
 | `enemy.traits` | array | yes | no | none | The enemy's traits (bc-dataset enemies.trait_<name>). Trait names are bc-dataset's: red, floating, black, metal, traitless, angel, alien, zombie, relic, aku, witch, eva, colossus, behemoth, sage (docs/DECISIONS.md I4). | `["red"]` |
 | `hit_index` | integer | no | no | none | Which hit, counting from 0, for cat_attack, hit_damage and damage_taken. | `0` |
 | `input_source` | object or null | no | yes | none | Where the query's inputs were read from (CLAUDE.md A2). Set by the bc-dataset loader; null or absent for inputs typed by hand. | `null` |

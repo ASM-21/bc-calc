@@ -22,7 +22,9 @@ Sources, statuses and open questions are in `src/bc_calc/formulas.json` and docs
 | Plus levels in the level multiplier | Computed (base plus plus level), but only BCU says so (battlecatsinfo agrees but took most formulas from BCU, D43). | The wiki pages read did not cover plus levels. |
 | Talent orbs, combos and Cat Base upgrades on stats | Not inputs. | Not v1. |
 
-## Values bc-dataset does not publish (raise until you state them)
+## Values bc-calc does not get from bc-dataset (raise until you state them)
+
+Per-hit ability flags are not published by bc-dataset. Enemy abilities and star values are published (b584f08 inputs) but not read by bc-calc 0.1.0 (docs/DECISIONS.md D44).
 
 | Value | What happens | What to do |
 |---|---|---|

@@ -227,3 +227,23 @@ def test_an_exact_half_is_answered_by_rounding_up_when_readings_agree(capsys):
     assert code == EXIT_OK
     assert "product = 322.5 -> 323" in out
     assert "cat_attack: 807 damage" in out
+
+
+def test_enemy_refusals_do_not_say_bc_dataset_lacks_what_it_publishes(capsys):
+    """Delta audit (docs/AUDIT.md): bc-dataset publishes enemy abilities and star_code from
+    b584f08; bc-calc 0.1.0 does not read them (D44). Messages must say that, not that the
+    dataset lacks them."""
+    from bc_calc.enemy import check_supported
+    from bc_calc.errors import UnsupportedMechanic
+    from bc_calc.model import Enemy, Magnification
+
+    code, _, err = run(capsys, "dps", *CAT0, "--enemy", "0", "--animation-frames", "18")
+    assert code == EXIT_UNSUPPORTED
+    assert "does not publish" not in err and "D44" in err
+    code, out, _ = run(capsys, "dps", *CAT0, "--enemy", "0", "--plain-enemy",
+                       "--animation-frames", "18")
+    assert code == EXIT_OK and "does not publish" not in out and "D44" in out
+    enemy = Enemy(hp=100, hit_attacks=(1,), traits=frozenset(), abilities=frozenset(), star=None)
+    with pytest.raises(UnsupportedMechanic) as exc:
+        check_supported(enemy, Magnification())
+    assert "does not publish" not in str(exc.value) and "D44" in str(exc.value)

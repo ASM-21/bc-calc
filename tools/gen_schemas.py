@@ -111,8 +111,8 @@ enemy = obj(
         "hp": p("integer", "Base health before stage magnification.", "hp", [90], minimum=1),
         "hits": p("array", "The hits of one enemy attack, in order.", None, [[{"attack": 8}]], items=enemy_hit, minItems=1, maxItems=3),
         "traits": p("array", "The enemy's traits (bc-dataset enemies.trait_<name>). " + TRAITS_DOC, None, [["red"], []], items=TRAIT_ITEMS, uniqueItems=True),
-        "star": p(["integer", "null"], "Star value from the enemy's data (t_unit.csv index 69 in BCU's reading; 0 means none). Optional; 0 when left out. Null means unknown (bc-dataset does not publish it, docs/OPEN_QUESTIONS.md Q22), and the enemy's magnified stats then raise UnsupportedMechanic.", None, [0, None], minimum=0),
-        "abilities": p(["array", "null"], "Names of the enemy's abilities. Any ability that could change the damage it takes or deals in a requested calculation raises UnsupportedMechanic. Null means unknown (bc-dataset does not publish enemy abilities, docs/OPEN_QUESTIONS.md Q23), and every calculation against the enemy then raises.", None, [[], ["knockback"], None], items={"type": "string"}, uniqueItems=True),
+        "star": p(["integer", "null"], "Star value from the enemy's data (t_unit.csv index 69 in BCU's reading; 0 means none). Optional; 0 when left out. Null means unknown (bc-calc 0.1.0 does not read bc-dataset's enemies.star_code yet, docs/DECISIONS.md D44 and docs/OPEN_QUESTIONS.md Q22), and the enemy's magnified stats then raise UnsupportedMechanic.", None, [0, None], minimum=0),
+        "abilities": p(["array", "null"], "Names of the enemy's abilities. Any ability that could change the damage it takes or deals in a requested calculation raises UnsupportedMechanic. Null means unknown (bc-calc 0.1.0 does not read bc-dataset's enemy_abilities table yet, docs/DECISIONS.md D44 and docs/OPEN_QUESTIONS.md Q23), and every calculation against the enemy then raises.", None, [[], ["knockback"], None], items={"type": "string"}, uniqueItems=True),
     },
     ["hp", "hits", "traits"],
 )
@@ -193,7 +193,7 @@ input_source = obj(
 )
 input_source.update({"description": "Where the query's inputs were read from (CLAUDE.md A2). Set by the bc-dataset loader; null or absent for inputs typed by hand.", "examples": [None], "x-unit": None})
 input_source_or_null = {"anyOf": [input_source, {"type": "null"}], "description": input_source["description"], "examples": [None], "x-unit": None}
-assumptions = p("array", "Things the caller stated because the dataset does not publish them, such as per-hit ability flags or that an enemy has no star and no unmodeled ability (docs/DECISIONS.md D31). Copied into the result's notes.", None, [[], ["The caller states that enemy 0 has no star and no ability bc-calc does not model."]], items={"type": "string"})
+assumptions = p("array", "Things the caller stated because bc-calc does not have them from the dataset, such as per-hit ability flags (not published) or that an enemy has no star and no unmodeled ability (not read in 0.1.0; docs/DECISIONS.md D31, D44). Copied into the result's notes.", None, [[], ["The caller states that enemy 0 has no star and no ability bc-calc does not model."]], items={"type": "string"})
 
 query = {
     "$id": BASE + "query.schema.json",

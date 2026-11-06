@@ -15,8 +15,10 @@ rows is loaded as a partial sample and labeled so. Anything else fails closed
 with DatasetError.
 
 What bc-dataset does not publish stays unknown here (docs/DECISIONS.md D31):
-per-hit ability flags, enemy star, enemy abilities and attack animation
-length. bc-calc raises when a calculation needs one of them, unless the caller
+per-hit ability flags and attack animation length. Enemy abilities and star
+values are published from bc-dataset b584f08 (the enemy_abilities table and
+enemies.star_code) but not read by bc-calc 0.1.0 (D44), so they stay unknown
+too. bc-calc raises when a calculation needs one of them, unless the caller
 states it.
 
 Names follow bc-dataset's ID scheme (docs/inputs/bc-dataset/ID_SCHEME.md):
