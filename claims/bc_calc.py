@@ -12,6 +12,7 @@ import json
 from pathlib import Path
 
 from bc_calc import registry
+from bc_calc.cli import EXIT_UNSUPPORTED
 from tests.corpus import counts, load_tier
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -83,6 +84,7 @@ def _cli_default_fruit() -> str:
 
 CLAIMS = {
     "cli-default-fruit": _cli_default_fruit,
+    "cli-exit-no-number": lambda: str(EXIT_UNSUPPORTED),
     "readme-dps-interval-frames": _readme_interval,
     "cli-default-treasure": _cli_default_treasure,
     "formulas-total": lambda: str(len(registry.formulas())),

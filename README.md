@@ -75,7 +75,7 @@ steps:
 
 The second example uses a SYNTHETIC query file (plumbing test data, not game data).
 
-When the sources do not settle something, bc-calc gives no number and says why (exit code 4):
+When the sources do not settle something, bc-calc gives no number and says why (exit code <!-- claim:cli-exit-no-number -->4<!-- /claim -->):
 
 ```console example exit=4
 $ bc-calc dps --dataset fixtures/bc-dataset-sample-en --unit 0 --form 0 --level 10 --enemy 0 --interval 37
