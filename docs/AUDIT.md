@@ -25,6 +25,7 @@ Top risks:
 - At 06d6b3c: `make verify` passed (ruff clean; pytest 615 passed, 3 skipped; 9 schemas and 265 data files; regression 200; 31 formula pages; claims 55 markers and 9 caveats; examples 10 commands). `make ship-check`: "ok, ready to ship".
 - At fb48e7f: `make verify` passed (616 passed, 3 skipped) under Python 3.13 and under Python 3.12.3, the version CI pins. `make ship-check`: ok.
 - At d51e919 (after the fixes): `make verify` passed (622 passed, 3 skipped) under 3.13 and 3.12.3; `make ship-check`: ok.
+- At fdf1960 (this section and the audit scripts added), from a new clone: `make verify` passed (622 passed, 3 skipped) under 3.13 and 3.12.3; `make ship-check`: ok. The only commit after fdf1960 adds this line.
 - The `dev_zip` test passed against the en dev zips of both 04eb5bc and b584f08 (`BC_DATASET_RELEASE_ZIP=... make test`).
 
 No failures.
