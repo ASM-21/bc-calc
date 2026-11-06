@@ -88,3 +88,21 @@ def test_independence_flag_is_false_below_cross_checked():
     query["cat"]["attack_interval_frames"] = 37
     data = evaluate(query).to_dict()
     assert data["status"] == "single-source" and data["independence_unproven"] is False
+
+
+def test_readme_library_example_runs_with_the_current_query_version(monkeypatch, capsys):
+    """Delta audit (docs/AUDIT.md): the README's Python example used query schema 1.0.0 after
+    1.1.0 shipped, and no test ran it. It is run here on the shipped sample."""
+    import re
+
+    from bc_calc.dataset import Dataset
+    from bc_calc.query import QUERY_SCHEMA_VERSION
+
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    block = next(b for b in re.findall(r"```python\n(.*?)```", readme, re.S) if "evaluate(" in b)
+    assert f'"schema_version": "{QUERY_SCHEMA_VERSION}"' in block
+    sample = ROOT / "fixtures" / "bc-dataset-sample-en"
+    real_open = Dataset.open
+    monkeypatch.setattr(Dataset, "open", staticmethod(lambda _path: real_open(sample)))
+    exec(compile(block, "README.md", "exec"), {})
+    assert "cat_hp: 700 hp" in capsys.readouterr().out

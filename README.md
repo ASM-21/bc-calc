@@ -122,7 +122,7 @@ from bc_calc.dataset import Dataset
 from bc_calc.query import evaluate
 
 ds = Dataset.open("bc-dataset-en-14.7.0.zip")
-result = evaluate({"schema_version": "1.0.0", "quantity": "cat_hp", "cat": ds.cat(0, 0),
+result = evaluate({"schema_version": "1.1.0", "quantity": "cat_hp", "cat": ds.cat(0, 0),
                    "levels": {"base": 10, "plus": 0}, "treasures": {"attack": 300, "health": 300}})
 print(result.explain())
 ```
