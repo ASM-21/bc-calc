@@ -286,3 +286,18 @@ Andrew opened https://github.com/battlecatsinfo/battlecatsinfo.github.io/issues/
 > ianfun from battlecatsinfo
 
 What it changes: Q2 is answered (not independent), and D43 relabels every formula that rested on BCU plus battlecatsinfo as `single-source`. What sections 4 and 7 found stays true as a record of what the two codebases say; only its weight as evidence changes.
+
+## 12. Wiki checks (2026-11-11)
+
+Read by the suite orchestrator through Andrew's Chrome, read-only, /wiki/ pages only, around 03:55 UTC on 2026-11-11 (cat pages on 2026-11-06). Revision ids come from each page's `wgRevisionId`; the links below were built from them, not opened. Notes handed over as captures/2026-11-09-wiki-checks.md (section "bc-calc") and captures/2026-11-06-wiki-checks.md; this session did not reach the wiki. Wiki text is CC BY-SA 4.0; short quotes only.
+
+| Item | Page and revision | What it says | Effect |
+|---|---|---|---|
+| Plus levels | Level-up, https://battlecats.miraheze.org/w/index.php?title=Level-up&oldid=437316 | "Each plus level is equivalent to a natural level" (Tank Cat's cap 20+90) | `level_total` cross-checked* |
+| Frame rate (Q10) | Special Abilities, https://battlecats.miraheze.org/w/index.php?title=Special_Abilities&oldid=515398 | "1f (frame) is a 1/30 second, thus 30f is 1 second" | `frame_rate` cross-checked*; Q10 closed |
+| Partial fruit (Q17) | Treasure, https://battlecats.miraheze.org/w/index.php?title=Treasure&oldid=515737; Special Abilities 515398 | only the values without fruit and at full completion | unchanged; Q17 open |
+| Attack cycle | Attack Timings, https://battlecats.miraheze.org/w/index.php?title=Attack_Timings&oldid=289931 (last edited 2025-10-14) | attack cycle = max(animation, last hit + cooldown) = last hit + max(backswing, cooldown); cooldown 2x - 1 for a TBA stat x, 0 when x is 0 | `attack_interval`, `backswing`, `tba_frames` cross-checked* |
+
+The attack-cycle rule equals bc-calc's: with t = 2x, last foreswing + max(t - 1, backswing); for x = 0, max(-1, backswing) = max(0, backswing) because backswing is never negative. The page's two worked examples (Bahamut Cat: foreswing 121, TBA stat 240, animation 151, cycle 600; Awakened Bahamut Cat: hits at 5, 10 and 20, TBA 0, animation 93, cycle 93) and eleven cat-page cycles are wiki cases W0022 to W0034. For each, bc-dataset b584f08's en row has the page's foreswings and a time between attacks equal to the page's cooldown plus 1 (or 0), and bc-calc gives the page's cycle. The page also says other tools use 2x as the cooldown; bc-calc and bc-dataset store 2x and subtract the 1 in the interval.
+
+`hit_timing` (each hit lands at its foreswing from the attack start) fits the Awakened Bahamut example but the page does not state it as a rule, so it stays single-source.

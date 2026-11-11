@@ -283,7 +283,7 @@ Language-neutral export of the test cases with their tier labels, for ports to o
 
 File: `schemas/wiki_case.schema.json`
 
-A worked example from a Battle Cats Wiki page revision (S3), with the inputs the page states. Agreement shows bc-calc and the wiki's own arithmetic agree. It is not an in-game observation and never makes a formula verified-in-game. Stored as JSON in tests/wiki/.
+A worked example, or a value a page shows (such as an attack cycle on a cat page), from a Battle Cats Wiki page revision (S3), with the inputs the page states. Agreement shows bc-calc and the wiki's own arithmetic agree. It is not an in-game observation and never makes a formula verified-in-game. Stored as JSON in tests/wiki/.
 
 | Field | Type | Required | Nullable | Unit | Description | Example |
 |---|---|---|---|---|---|---|
@@ -299,4 +299,4 @@ A worked example from a Battle Cats Wiki page revision (S3), with the inputs the
 | `revision_url` | string | yes | no | none | Permanent revision link (oldid). | `"https://battlecats.miraheze.org/w/index.php?title=Level-...` |
 | `schema_version` | string | yes | no | none | Version of this schema, SemVer. | `"1.0.0"` |
 | `section` | string | yes | no | none | Section of the page. | `"Calculating Stats"` |
-| `wiki_value` | number | yes | no | see query quantity | The value the wiki page's worked example gives. | `5400` |
+| `wiki_value` | number | yes | no | see query quantity | The value the wiki page gives (its worked example, or the value it shows). | `5400` |

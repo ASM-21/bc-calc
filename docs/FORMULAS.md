@@ -13,8 +13,8 @@ Statuses (CLAUDE.md A3):
 
 | Formula | Title | Status | Basis | Golden | Reference | Wiki | Regression |
 |---|---|---|---|---|---|---|---|
-| [`frame_rate`](formulas/frame_rate.md) | Frame rate | `single-source` | `derived` | 0 | 0 | 0 | 0 |
-| [`level_total`](formulas/level_total.md) | Level used for scaling | `single-source` | `derived` | 0 | 25 | 21 | 179 |
+| [`frame_rate`](formulas/frame_rate.md) | Frame rate | `cross-checked*` | `derived` | 0 | 0 | 0 | 0 |
+| [`level_total`](formulas/level_total.md) | Level used for scaling | `cross-checked*` | `derived` | 0 | 25 | 21 | 179 |
 | [`level_multiplier`](formulas/level_multiplier.md) | Level multiplier | `cross-checked*` | `derived` | 0 | 25 | 21 | 179 |
 | [`rule_round_half_up`](formulas/rule_round_half_up.md) | Rule: round half up | `single-source` | `derived` | 0 | 21 | 21 | 179 |
 | [`rule_truncate`](formulas/rule_truncate.md) | Rule: truncate after the treasure factor | `cross-checked*` | `derived` | 0 | 21 | 21 | 179 |
@@ -35,14 +35,14 @@ Statuses (CLAUDE.md A3):
 | [`critical_hit`](formulas/critical_hit.md) | Critical hit | `cross-checked*` | `derived` | 0 | 0 | 0 | 0 |
 | [`metal_hit`](formulas/metal_hit.md) | Metal enemies: hits that are not critical | `cross-checked*` | `derived` | 0 | 0 | 0 | 0 |
 | [`hit_damage`](formulas/hit_damage.md) | Damage of one hit | `single-source` | `derived` | 0 | 0 | 0 | 19 |
-| [`hit_timing`](formulas/hit_timing.md) | When each hit lands | `single-source` | `derived` | 0 | 12 | 0 | 19 |
+| [`hit_timing`](formulas/hit_timing.md) | When each hit lands | `single-source` | `derived` | 0 | 12 | 13 | 19 |
 | [`burst_damage`](formulas/burst_damage.md) | Burst damage of one attack | `single-source` | `derived` | 0 | 0 | 0 | 19 |
 | [`expected_critical`](formulas/expected_critical.md) | Expected damage with a critical chance | `single-source` | `modeled` | 0 | 0 | 0 | 0 |
 | [`attack_interval_supplied`](formulas/attack_interval_supplied.md) | Attack interval supplied by the caller | `single-source` | `source` | 0 | 0 | 0 | 0 |
-| [`backswing`](formulas/backswing.md) | Backswing | `single-source` | `derived` | 0 | 12 | 0 | 0 |
-| [`attack_interval`](formulas/attack_interval.md) | Attack interval | `single-source` | `derived` | 0 | 12 | 0 | 0 |
-| [`tba_frames`](formulas/tba_frames.md) | Time between attacks in frames | `single-source` | `derived` | 0 | 0 | 0 | 0 |
+| [`backswing`](formulas/backswing.md) | Backswing | `cross-checked*` | `derived` | 0 | 12 | 13 | 0 |
+| [`attack_interval`](formulas/attack_interval.md) | Attack interval | `cross-checked*` | `derived` | 0 | 12 | 13 | 0 |
+| [`tba_frames`](formulas/tba_frames.md) | Time between attacks in frames | `cross-checked*` | `derived` | 0 | 0 | 0 | 0 |
 | [`dps`](formulas/dps.md) | Damage per second | `single-source` | `derived` | 0 | 0 | 0 | 0 |
 | [`damage_taken`](formulas/damage_taken.md) | Damage a cat takes from one enemy hit | `single-source` | `derived` | 0 | 0 | 0 | 0 |
 
-Cases per tier in total: golden 0, reference 37, wiki 21, regression 200. A case counts for a formula when its calculation uses that formula.
+Cases per tier in total: golden 0, reference 37, wiki 34, regression 200. A case counts for a formula when its calculation uses that formula.

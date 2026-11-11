@@ -83,7 +83,7 @@ def test_single_source_note_names_bcu_only_when_bcu_is_cited():
         if "One source: Battle Cats Ultimate" in formula.status_note:
             assert any(n.startswith("Battle Cats Ultimate") for n in names), formula.id
     assert "Battle Cats Ultimate" not in registry.get("dps").status_note
-    assert "not a second source" in registry.get("level_total").status_note
+    assert "not a second source" in registry.get("enemy_hp").status_note  # level_total moved (D48)
 
 
 def test_wiki_notes_do_not_promise_an_asterisk_a_formula_does_not_have():

@@ -4,14 +4,12 @@
       "basis": "derived",
       "equation": "frames_per_second = 30",
       "id": "frame_rate",
-      "independence_unproven": false,
+      "independence_unproven": true,
       "inputs": [],
       "limits": [
-        "Both sources state it only indirectly."
+        "Battle Cats Ultimate states it only indirectly; the wiki states it directly."
       ],
-      "open_questions": [
-        "Q10"
-      ],
+      "open_questions": [],
       "output_unit": "frames per second",
       "rounding": "none",
       "sources": [
@@ -34,18 +32,28 @@
           "path": "template/js/unit.mjs",
           "tier": "S2",
           "url": "https://github.com/battlecatsinfo/battlecatsinfo.github.io"
+        },
+        {
+          "commit": null,
+          "licence": "CC BY-SA 4.0",
+          "lines": null,
+          "name": "Battle Cats Wiki (Miraheze), Special Abilities",
+          "note": "\"1f (frame) is a 1/30 second, thus 30f is 1 second\". Cat pages show frames and seconds side by side at that rate.",
+          "path": "Special Abilities, section frames",
+          "tier": "S3",
+          "url": "https://battlecats.miraheze.org/w/index.php?title=Special_Abilities&oldid=515398"
         }
       ],
       "statement": "The game runs at 30 frames per second, so 30 frames are one second.",
-      "status": "single-source",
+      "status": "cross-checked",
       "title": "Frame rate",
-      "wiki_check": "A wiki page on attack timing could state the frame rate directly."
+      "wiki_check": "Read 2026-11-11 through Andrew's browser (docs/RECON.md section 12). The wiki states this rule, so it is the second source; shown as cross-checked* because the wiki is not shown to be independent of Battle Cats Ultimate (D40)."
     },
     {
       "basis": "derived",
       "equation": "L = base_level + plus_level",
       "id": "level_total",
-      "independence_unproven": false,
+      "independence_unproven": true,
       "inputs": [
         {
           "description": "Level reached with XP.",
@@ -84,12 +92,22 @@
           "path": "template/js/unit.mjs",
           "tier": "S2",
           "url": "https://github.com/battlecatsinfo/battlecatsinfo.github.io"
+        },
+        {
+          "commit": null,
+          "licence": "CC BY-SA 4.0",
+          "lines": null,
+          "name": "Battle Cats Wiki (Miraheze), Level-up",
+          "note": "\"Each plus level is equivalent to a natural level\" (Tank Cat's cap given as 20+90).",
+          "path": "Level-up, section Level Caps",
+          "tier": "S3",
+          "url": "https://battlecats.miraheze.org/w/index.php?title=Level-up&oldid=437316"
         }
       ],
       "statement": "Stats scale with base level and plus level added together.",
-      "status": "single-source",
+      "status": "cross-checked",
       "title": "Level used for scaling",
-      "wiki_check": "The Miraheze pages Level-up and Treasure could confirm this, which would also settle Q2 for it; a disagreement would turn it unverified."
+      "wiki_check": "Read 2026-11-11 through Andrew's browser (docs/RECON.md section 12). The wiki states this rule, so it is the second source; shown as cross-checked* because the wiki is not shown to be independent of Battle Cats Ultimate (D40)."
     },
     {
       "basis": "derived",
@@ -824,12 +842,22 @@
           "path": "Treasure, section fruit treasures",
           "tier": "S3",
           "url": "https://battlecats.miraheze.org/w/index.php?title=Treasure&oldid=502488"
+        },
+        {
+          "commit": null,
+          "licence": "CC BY-SA 4.0",
+          "lines": null,
+          "name": "Battle Cats Wiki (Miraheze), Treasure",
+          "note": "Values without fruit and at full completion only; nothing on partly complete fruit (Q17).",
+          "path": "Treasure, section fruit treasures (Strong Against 1.5x to 1.8x dealt)",
+          "tier": "S3",
+          "url": "https://battlecats.miraheze.org/w/index.php?title=Treasure&oldid=515737"
         }
       ],
       "statement": "A cat with Strong Against does 1.5 times damage to an enemy with a trait it targets, plus up to 0.3 more with fruit treasures.",
       "status": "single-source",
       "title": "Strong Against: attack factor",
-      "wiki_check": "Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). The wiki gives the factor without fruit and with full fruit only, which matches; it does not give values for partial fruit, so the wiki does not cover the whole formula: it stays single-source (D43)."
+      "wiki_check": "Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). The wiki gives the factor without fruit and with full fruit only, which matches; it does not give values for partial fruit, so the wiki does not cover the whole formula: it stays single-source (D43). Rechecked 2026-11-11 (Treasure 515737, Special Abilities 515398): still only the values without fruit and with full fruit. The formula covers every fruit value from 0 to 300, which only Battle Cats Ultimate states, so it stays single-source (D48)."
     },
     {
       "basis": "derived",
@@ -901,12 +929,22 @@
           "path": "Treasure, section fruit treasures",
           "tier": "S3",
           "url": "https://battlecats.miraheze.org/w/index.php?title=Treasure&oldid=502488"
+        },
+        {
+          "commit": null,
+          "licence": "CC BY-SA 4.0",
+          "lines": null,
+          "name": "Battle Cats Wiki (Miraheze), Treasure",
+          "note": "Values without fruit and at full completion only; nothing on partly complete fruit (Q17).",
+          "path": "Treasure, section fruit treasures (Massive Damage 3x to 4x)",
+          "tier": "S3",
+          "url": "https://battlecats.miraheze.org/w/index.php?title=Treasure&oldid=515737"
         }
       ],
       "statement": "A cat with Massive Damage does 3 times damage to an enemy with a trait it targets, plus up to 1 more with fruit treasures.",
       "status": "single-source",
       "title": "Massive Damage: attack factor",
-      "wiki_check": "Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). The wiki gives the factor without fruit and with full fruit only, which matches; it does not give values for partial fruit, so the wiki does not cover the whole formula: it stays single-source (D43)."
+      "wiki_check": "Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). The wiki gives the factor without fruit and with full fruit only, which matches; it does not give values for partial fruit, so the wiki does not cover the whole formula: it stays single-source (D43). Rechecked 2026-11-11 (Treasure 515737, Special Abilities 515398): still only the values without fruit and with full fruit. The formula covers every fruit value from 0 to 300, which only Battle Cats Ultimate states, so it stays single-source (D48)."
     },
     {
       "basis": "derived",
@@ -983,7 +1021,7 @@
       "statement": "A cat with Insane Damage does 5 times damage to an enemy with a trait it targets, plus up to 1 more with fruit treasures.",
       "status": "single-source",
       "title": "Insane Damage: attack factor",
-      "wiki_check": "Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). The wiki gives the factor without fruit and with full fruit only, which matches; it does not give values for partial fruit, so the wiki does not cover the whole formula: it stays single-source (D43)."
+      "wiki_check": "Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). The wiki gives the factor without fruit and with full fruit only, which matches; it does not give values for partial fruit, so the wiki does not cover the whole formula: it stays single-source (D43). The 2026-11-11 reads did not cover Insane Damage. The formula covers every fruit value from 0 to 300, which only Battle Cats Ultimate states, so it stays single-source (D48)."
     },
     {
       "basis": "derived",
@@ -1055,12 +1093,22 @@
           "path": "Treasure, section fruit treasures",
           "tier": "S3",
           "url": "https://battlecats.miraheze.org/w/index.php?title=Treasure&oldid=502488"
+        },
+        {
+          "commit": null,
+          "licence": "CC BY-SA 4.0",
+          "lines": null,
+          "name": "Battle Cats Wiki (Miraheze), Treasure",
+          "note": "Values without fruit and at full completion only; nothing on partly complete fruit (Q17).",
+          "path": "Treasure, section fruit treasures (Strong Against 0.5x to 0.4x received)",
+          "tier": "S3",
+          "url": "https://battlecats.miraheze.org/w/index.php?title=Treasure&oldid=515737"
         }
       ],
       "statement": "A cat with Strong Against takes half damage from an enemy with a trait it targets, down to 0.4 with fruit treasures.",
       "status": "single-source",
       "title": "Strong Against: share of damage taken",
-      "wiki_check": "Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). The wiki gives the factor without fruit and with full fruit only, which matches; it does not give values for partial fruit, so the wiki does not cover the whole formula: it stays single-source (D43)."
+      "wiki_check": "Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). The wiki gives the factor without fruit and with full fruit only, which matches; it does not give values for partial fruit, so the wiki does not cover the whole formula: it stays single-source (D43). Rechecked 2026-11-11 (Treasure 515737, Special Abilities 515398): still only the values without fruit and with full fruit. The formula covers every fruit value from 0 to 300, which only Battle Cats Ultimate states, so it stays single-source (D48)."
     },
     {
       "basis": "derived",
@@ -1133,12 +1181,22 @@
           "path": "Treasure, section fruit treasures",
           "tier": "S3",
           "url": "https://battlecats.miraheze.org/w/index.php?title=Treasure&oldid=502488"
+        },
+        {
+          "commit": null,
+          "licence": "CC BY-SA 4.0",
+          "lines": null,
+          "name": "Battle Cats Wiki (Miraheze), Treasure",
+          "note": "Values without fruit and at full completion only; nothing on partly complete fruit (Q17).",
+          "path": "Treasure, section fruit treasures (Resistant 1/4 to 1/5)",
+          "tier": "S3",
+          "url": "https://battlecats.miraheze.org/w/index.php?title=Treasure&oldid=515737"
         }
       ],
       "statement": "A cat that is Resistant takes a quarter of the damage from an enemy with a trait it targets, down to a fifth with full fruit treasures.",
       "status": "single-source",
       "title": "Resistant: share of damage taken",
-      "wiki_check": "Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). The wiki gives the factor without fruit and with full fruit only, which matches; it does not give values for partial fruit, so the wiki does not cover the whole formula: it stays single-source (D43) and Q17 stays open."
+      "wiki_check": "Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). The wiki gives the factor without fruit and with full fruit only, which matches; it does not give values for partial fruit, so the wiki does not cover the whole formula: it stays single-source (D43) and Q17 stays open. Rechecked 2026-11-11 (Treasure 515737, Special Abilities 515398): still only the values without fruit and with full fruit. The formula covers every fruit value from 0 to 300, which only Battle Cats Ultimate states, so it stays single-source (D48)."
     },
     {
       "basis": "derived",
@@ -1211,12 +1269,22 @@
           "path": "Treasure, section fruit treasures",
           "tier": "S3",
           "url": "https://battlecats.miraheze.org/w/index.php?title=Treasure&oldid=502488"
+        },
+        {
+          "commit": null,
+          "licence": "CC BY-SA 4.0",
+          "lines": null,
+          "name": "Battle Cats Wiki (Miraheze), Treasure",
+          "note": "Values without fruit and at full completion only; nothing on partly complete fruit (Q17).",
+          "path": "Treasure, section fruit treasures (Insanely Tough 1/6 to 1/7)",
+          "tier": "S3",
+          "url": "https://battlecats.miraheze.org/w/index.php?title=Treasure&oldid=515737"
         }
       ],
       "statement": "A cat that is Insanely Tough takes a sixth of the damage from an enemy with a trait it targets, down to a seventh with full fruit treasures.",
       "status": "single-source",
       "title": "Insanely Tough: share of damage taken",
-      "wiki_check": "Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). The wiki gives the factor without fruit and with full fruit only, which matches; it does not give values for partial fruit, so the wiki does not cover the whole formula: it stays single-source (D43) and Q17 stays open."
+      "wiki_check": "Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). The wiki gives the factor without fruit and with full fruit only, which matches; it does not give values for partial fruit, so the wiki does not cover the whole formula: it stays single-source (D43) and Q17 stays open. Rechecked 2026-11-11 (Treasure 515737, Special Abilities 515398): still only the values without fruit and with full fruit. The formula covers every fruit value from 0 to 300, which only Battle Cats Ultimate states, so it stays single-source (D48)."
     },
     {
       "basis": "derived",
@@ -1583,7 +1651,7 @@
       "basis": "derived",
       "equation": "backswing = attack_animation_frames - last_foreswing_frames",
       "id": "backswing",
-      "independence_unproven": false,
+      "independence_unproven": true,
       "inputs": [
         {
           "description": "Attack animation length.",
@@ -1634,18 +1702,28 @@
           "path": "util/anim/MaAnim.java",
           "tier": "S2",
           "url": "https://github.com/battlecatsultimate/BCU_java_util_common"
+        },
+        {
+          "commit": null,
+          "licence": "CC BY-SA 4.0",
+          "lines": null,
+          "name": "Battle Cats Wiki (Miraheze), Attack Timings",
+          "note": "Its two forms of the cycle, max(animation, last hit + cooldown) = last hit + max(backswing, cooldown), make backswing = animation - last hit.",
+          "path": "Attack Timings, section attack cycle",
+          "tier": "S3",
+          "url": "https://battlecats.miraheze.org/w/index.php?title=Attack_Timings&oldid=289931"
         }
       ],
       "statement": "The backswing is the part of the attack animation after the last hit.",
-      "status": "single-source",
+      "status": "cross-checked",
       "title": "Backswing",
-      "wiki_check": "The wiki page on attack timing could confirm it."
+      "wiki_check": "Read 2026-11-11 through Andrew's browser (docs/RECON.md section 12). The wiki states this rule, so it is the second source; shown as cross-checked* because the wiki is not shown to be independent of Battle Cats Ultimate (D40)."
     },
     {
       "basis": "derived",
       "equation": "interval = last_foreswing + max(time_between_attacks - 1, backswing)",
       "id": "attack_interval",
-      "independence_unproven": false,
+      "independence_unproven": true,
       "inputs": [
         {
           "description": "Foreswing of the last hit.",
@@ -1691,18 +1769,28 @@
           "path": "data/catstat.tsv",
           "tier": "S2",
           "url": "https://github.com/battlecatsinfo/battlecatsinfo.github.io"
+        },
+        {
+          "commit": null,
+          "licence": "CC BY-SA 4.0",
+          "lines": null,
+          "name": "Battle Cats Wiki (Miraheze), Attack Timings",
+          "note": "attack cycle = max(animation, last hit + cooldown) = last hit + max(backswing, cooldown), with cooldown 2x - 1 for a TBA stat x and 0 when x is 0. With bc-calc's time between attacks t = 2x this is last foreswing + max(t - 1, backswing); for x = 0, max(-1, backswing) = max(0, backswing). Worked examples and eleven cat-page cycles are in tests/wiki/.",
+          "path": "Attack Timings, section attack cycle",
+          "tier": "S3",
+          "url": "https://battlecats.miraheze.org/w/index.php?title=Attack_Timings&oldid=289931"
         }
       ],
       "statement": "From the start of one attack to the start of the next: the last hit's foreswing, then the longer of (time between attacks minus 1) and the backswing.",
-      "status": "single-source",
+      "status": "cross-checked",
       "title": "Attack interval",
-      "wiki_check": "The wiki page on attack timing could confirm the minus 1."
+      "wiki_check": "Read 2026-11-11 through Andrew's browser (docs/RECON.md section 12). The wiki states this rule, so it is the second source; shown as cross-checked* because the wiki is not shown to be independent of Battle Cats Ultimate (D40)."
     },
     {
       "basis": "derived",
       "equation": "tba_frames = stat_file_value * 2",
       "id": "tba_frames",
-      "independence_unproven": false,
+      "independence_unproven": true,
       "inputs": [
         {
           "description": "Column 4 of the unit's stat file.",
@@ -1734,12 +1822,22 @@
           "path": "data/catstat.tsv",
           "tier": "S2",
           "url": "https://github.com/battlecatsinfo/battlecatsinfo.github.io"
+        },
+        {
+          "commit": null,
+          "licence": "CC BY-SA 4.0",
+          "lines": null,
+          "name": "Battle Cats Wiki (Miraheze), Attack Timings",
+          "note": "The actual cooldown is 2x - 1 frames for a TBA stat x (0 if x is 0) and other tools use 2x: the stat file value doubled, as here, and bc-calc's interval subtracts the 1 (attack_interval).",
+          "path": "Attack Timings, section attack cycle",
+          "tier": "S3",
+          "url": "https://battlecats.miraheze.org/w/index.php?title=Attack_Timings&oldid=289931"
         }
       ],
       "statement": "The stat file stores time between attacks in units of 2 frames.",
-      "status": "single-source",
+      "status": "cross-checked",
       "title": "Time between attacks in frames",
-      "wiki_check": "The wiki page on attack timing could confirm it."
+      "wiki_check": "Read 2026-11-11 through Andrew's browser (docs/RECON.md section 12). The wiki states this rule, so it is the second source; shown as cross-checked* because the wiki is not shown to be independent of Battle Cats Ultimate (D40)."
     },
     {
       "basis": "derived",

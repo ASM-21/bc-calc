@@ -15,7 +15,7 @@ Words used in bc-calc, in plain terms, with where each meaning comes from. For w
 | Strong Against, Massive Damage, Insane Damage, Resistant, Insanely Tough | Trait abilities that change damage dealt or taken against target traits. | [Special Abilities](https://battlecats.miraheze.org/w/index.php?title=Special_Abilities&oldid=512855); formula pages |
 | Critical | A chance-based hit that does double damage and ignores Metal. | Special Abilities page; BCU |
 | Metal | A trait; a hit that is not critical does 1 damage to it. | Special Abilities page; BCU |
-| Frame | The game's time step. bc-calc uses 30 frames per second. | formula `frame_rate` (one indirect source, Q10, D43) |
+| Frame | The game's time step. bc-calc uses 30 frames per second. | formula `frame_rate` (BCU indirectly, the wiki directly; cross-checked*, D48) |
 | Foreswing | Frames from the start of an attack until a hit lands. | bc-dataset `foreswing_frames`; BCU `DefaultData` |
 | Time between attacks | A wait in frames from the stat file (its value times 2). Not the full attack cycle. | bc-dataset `time_between_attacks_frames`; BCU |
 | Backswing | Attack animation length minus the last hit's foreswing. | BCU `DefaultData`, `AnimU` |

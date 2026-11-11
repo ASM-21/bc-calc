@@ -98,8 +98,8 @@ No number from bc-calc has been checked against the game yet. Statuses (details 
 |---|---|---|
 | verified-in-game | <!-- claim:formulas-verified-in-game -->0<!-- /claim --> | Matches a value a person saw in the game. |
 | cross-checked | <!-- claim:formulas-cross-checked -->0<!-- /claim --> | Two sources agree and are shown to be independent. None is, yet. |
-| cross-checked* | <!-- claim:formulas-cross-checked-star -->7<!-- /claim --> | Battle Cats Ultimate and the Battle Cats Wiki agree; the wiki is not shown to be independent of it. |
-| single-source | <!-- claim:formulas-single-source -->24<!-- /claim --> | One source so far. Includes everything where only battlecatsinfo agrees with Battle Cats Ultimate, since battlecatsinfo took most of its formulas from it. |
+| cross-checked* | <!-- claim:formulas-cross-checked-star -->12<!-- /claim --> | Battle Cats Ultimate and the Battle Cats Wiki agree; the wiki is not shown to be independent of it. |
+| single-source | <!-- claim:formulas-single-source -->19<!-- /claim --> | One source so far. Includes everything where only battlecatsinfo agrees with Battle Cats Ultimate, since battlecatsinfo took most of its formulas from it. |
 | unverified | <!-- claim:formulas-unverified -->0<!-- /claim --> | No source. Would ship disabled. |
 
 Each result shows the weakest status of the formulas it used, and its basis: `source` (read from an input), `derived` (computed from sources) or `modeled` (an average over chance-based abilities such as critical hits, always shown next to the guaranteed value). Test cases: <!-- claim:cases-golden -->0<!-- /claim --> golden (in-game), <!-- claim:cases-reference -->37<!-- /claim --> reference (battlecatsinfo agrees: a consistency and regression check, not a second source), <!-- claim:cases-regression -->200<!-- /claim --> regression (bc-calc's own earlier output, which proves nothing about the game). Every formula has a page in [docs/FORMULAS.md](docs/FORMULAS.md).

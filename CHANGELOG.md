@@ -7,6 +7,19 @@ Breaking changes to outputs or schemas happen only in major versions.
 
 ## [Unreleased]
 
+### Changed
+
+- The Battle Cats Wiki is now a source for plus levels (`level_total`), the
+  frame rate (`frame_rate`; Q10 closed) and the attack cycle (`attack_interval`,
+  `backswing`, `tba_frames`), all `cross-checked*` under D40 (D48). Status
+  counts: cross-checked* 12, single-source 19.
+
+### Added
+
+- Thirteen wiki attack-cycle cases (W0022 to W0034): the Attack Timings page's
+  two worked examples and eleven cat-page cycles, checked against bc-dataset
+  b584f08's rows. Wiki cases, not golden cases.
+
 ### Fixed
 
 - Delta audit: refusal messages, the `--plain-enemy` note and help, the query

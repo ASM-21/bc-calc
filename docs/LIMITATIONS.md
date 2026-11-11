@@ -19,7 +19,6 @@ Sources, statuses and open questions are in `src/bc_calc/formulas.json` and docs
 | Alien and starred-alien enemies | Their magnified stats raise. | Their treasure factor enters the two sources' rounding at different points (Q4, Q5). |
 | Attack interval without an animation length | DPS and attack interval raise unless the caller supplies the animation length or the interval. | No reachable data source has the attack animation length yet (Q3, D6 and D10). |
 | Full battle simulation | Not attempted. | DPS assumes the cat attacks without interruption: no walking, knockback, waves, surges or other battle events. |
-| Plus levels in the level multiplier | Computed (base plus plus level), but only BCU says so (battlecatsinfo agrees but took most formulas from BCU, D43). | The wiki pages read did not cover plus levels. |
 | Talent orbs, combos and Cat Base upgrades on stats | Not inputs. | Not v1. |
 
 ## Values bc-calc does not get from bc-dataset (raise until you state them)
@@ -45,7 +44,7 @@ Anything you state is copied into the result's notes, so a reader can see what t
 | Enemy health under magnification | When base health times magnification has a fractional part of one half or more (BCU truncates, battlecatsinfo rounds). | Q4 |
 | A critical hit (and a critical hit on a Metal enemy) | When BCU's double arithmetic, (int)(damage x 0.01 x 200), gives one less than exactly double: damage values such as 29, 58, 116 and 205, about 2% of values from 1 to 2,000,000. The wiki only says "2x damage". | Q9 |
 | Strong Against and Resistant damage taken at full fruit treasure | When the exact product is a whole number: BCU's 32-bit factors are just under 0.4 and 0.2, so BCU gets one less. That is every enemy hit divisible by 5. | Q9 |
-| Resistant and Insanely Tough with fruit treasure other than 0 or 300 | Always. | Q17 |
+| Resistant and Insanely Tough with fruit treasure other than 0 or 300 | Always. The wiki pages checked on 2026-11-11 give only the full-fruit values, so this stays. | Q17 |
 | A cat with more than one of Strong, Massive and Insane Damage (or of Strong, Resistant and Insanely Tough) | When a trait is shared. | Q18 |
 
 ## Recognised but ignored for damage

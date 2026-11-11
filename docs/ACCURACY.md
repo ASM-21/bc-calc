@@ -12,13 +12,13 @@ Formulas in the registry: <!-- claim:formulas-total -->31<!-- /claim -->.
 |---|---|---|
 | verified-in-game | <!-- claim:formulas-verified-in-game -->0<!-- /claim --> | Matches a value a person saw in the game, stored in tests/golden/. |
 | cross-checked | <!-- claim:formulas-cross-checked -->0<!-- /claim --> | Two sources agree and are shown to be independent. None is, yet. |
-| cross-checked* | <!-- claim:formulas-cross-checked-star -->7<!-- /claim --> | Battle Cats Ultimate and the Battle Cats Wiki agree, but the wiki is not shown to be independent of Battle Cats Ultimate. |
-| single-source | <!-- claim:formulas-single-source -->24<!-- /claim --> | Only one source supports it so far (Battle Cats Ultimate, or the caller's own number). |
+| cross-checked* | <!-- claim:formulas-cross-checked-star -->12<!-- /claim --> | Battle Cats Ultimate and the Battle Cats Wiki agree, but the wiki is not shown to be independent of Battle Cats Ultimate. |
+| single-source | <!-- claim:formulas-single-source -->19<!-- /claim --> | Only one source supports it so far (Battle Cats Ultimate, or the caller's own number). |
 | unverified | <!-- claim:formulas-unverified -->0<!-- /claim --> | Plausible, no source. These would ship disabled; there are none. |
 
 <!-- caveat:cross-checked-asterisk -->`cross-checked*` means two sources agree, Battle Cats Ultimate and the Battle Cats Wiki, but nobody has shown that the wiki worked its formulas out independently of Battle Cats Ultimate (docs/DECISIONS.md D40). If it did not, those formulas are really single-source. An in-game golden case, or evidence that the source worked independently, would settle each one. JSON results say this with `"status": "cross-checked"` and `"independence_unproven": true`.
 
-A result's status is the weakest status of the formulas its steps used. So every full calculation is `single-source` now: even health and attack use `level_total` and `rule_round_half_up`, which rest on Battle Cats Ultimate alone (the wiki does not cover plus levels or say how a value ending in .5 rounds). Hit damage, burst damage and DPS also rest on Battle Cats Ultimate alone for the order of the damage multipliers, the truncation after each one, and the attack interval.
+A result's status is the weakest status of the formulas its steps used. So every full calculation is still `single-source`: health and attack use `rule_round_half_up`, which rests on Battle Cats Ultimate alone (the wiki does not say how a value ending in .5 rounds); hit damage, burst damage and DPS rest on Battle Cats Ultimate alone for the order of the damage multipliers and the truncation after each one; and an attack interval computed from data uses `hit_timing`, also Battle Cats Ultimate alone. The attack interval rule itself, the backswing, time between attacks, the frame rate and plus levels are `cross-checked*` with the wiki (D48).
 
 Basis of each output:
 
@@ -33,8 +33,8 @@ Status and the number of test cases in each tier that use the formula. Formula p
 <!-- generated:formula-table begin (tools/formula_docs.py) -->
 | Formula | Status | Golden | Reference | Wiki | Regression |
 |---|---|---|---|---|---|
-| [`frame_rate`](formulas/frame_rate.md) | `single-source` | 0 | 0 | 0 | 0 |
-| [`level_total`](formulas/level_total.md) | `single-source` | 0 | 25 | 21 | 179 |
+| [`frame_rate`](formulas/frame_rate.md) | `cross-checked*` | 0 | 0 | 0 | 0 |
+| [`level_total`](formulas/level_total.md) | `cross-checked*` | 0 | 25 | 21 | 179 |
 | [`level_multiplier`](formulas/level_multiplier.md) | `cross-checked*` | 0 | 25 | 21 | 179 |
 | [`rule_round_half_up`](formulas/rule_round_half_up.md) | `single-source` | 0 | 21 | 21 | 179 |
 | [`rule_truncate`](formulas/rule_truncate.md) | `cross-checked*` | 0 | 21 | 21 | 179 |
@@ -55,13 +55,13 @@ Status and the number of test cases in each tier that use the formula. Formula p
 | [`critical_hit`](formulas/critical_hit.md) | `cross-checked*` | 0 | 0 | 0 | 0 |
 | [`metal_hit`](formulas/metal_hit.md) | `cross-checked*` | 0 | 0 | 0 | 0 |
 | [`hit_damage`](formulas/hit_damage.md) | `single-source` | 0 | 0 | 0 | 19 |
-| [`hit_timing`](formulas/hit_timing.md) | `single-source` | 0 | 12 | 0 | 19 |
+| [`hit_timing`](formulas/hit_timing.md) | `single-source` | 0 | 12 | 13 | 19 |
 | [`burst_damage`](formulas/burst_damage.md) | `single-source` | 0 | 0 | 0 | 19 |
 | [`expected_critical`](formulas/expected_critical.md) | `single-source` | 0 | 0 | 0 | 0 |
 | [`attack_interval_supplied`](formulas/attack_interval_supplied.md) | `single-source` | 0 | 0 | 0 | 0 |
-| [`backswing`](formulas/backswing.md) | `single-source` | 0 | 12 | 0 | 0 |
-| [`attack_interval`](formulas/attack_interval.md) | `single-source` | 0 | 12 | 0 | 0 |
-| [`tba_frames`](formulas/tba_frames.md) | `single-source` | 0 | 0 | 0 | 0 |
+| [`backswing`](formulas/backswing.md) | `cross-checked*` | 0 | 12 | 13 | 0 |
+| [`attack_interval`](formulas/attack_interval.md) | `cross-checked*` | 0 | 12 | 13 | 0 |
+| [`tba_frames`](formulas/tba_frames.md) | `cross-checked*` | 0 | 0 | 0 | 0 |
 | [`dps`](formulas/dps.md) | `single-source` | 0 | 0 | 0 | 0 |
 | [`damage_taken`](formulas/damage_taken.md) | `single-source` | 0 | 0 | 0 | 0 |
 <!-- generated:formula-table end -->
@@ -72,14 +72,14 @@ Status and the number of test cases in each tier that use the formula. Formula p
 |---|---|---|
 | golden (`tests/golden/`) | <!-- claim:cases-golden -->0<!-- /claim --> | A person saw this value in the game. The only tier that can make a formula verified-in-game. There are none yet; tests/golden/CANDIDATES.md lists 30 cases to observe. |
 | reference (`tests/reference/`) | <!-- claim:cases-reference -->37<!-- /claim --> | battlecatsinfo gives the same value for the same inputs. These are consistency and regression checks, not independent evidence: battlecatsinfo took most of its formulas from Battle Cats Ultimate (D43). They catch a bc-calc mistake in following those formulas; they say nothing about the game. |
-| wiki (`tests/wiki/`) | <!-- claim:cases-wiki -->21<!-- /claim --> | A worked example on a Battle Cats Wiki page revision gives the same value. Agreement with the wiki's own arithmetic, not with the game. |
+| wiki (`tests/wiki/`) | <!-- claim:cases-wiki -->34<!-- /claim --> | A worked example on a Battle Cats Wiki page revision gives the same value. Agreement with the wiki's own arithmetic, not with the game. |
 | regression (`tests/regression/`) | <!-- claim:cases-regression -->200<!-- /claim --> | bc-calc gave this value before. Nothing more. |
 
 <!-- caveat:reference-partly-circular -->Of the reference cases, the <!-- claim:cases-reference-attack-interval -->12<!-- /claim --> for the attack interval (R0026 to R0037) are partly circular: their attack animation length is worked back from battlecatsinfo's own backswing column, and their inputs come from its current-version table, so they check the rule last foreswing + max(time between attacks - 1, backswing) on battlecatsinfo's data, not an independent interval. Each file says so in `inputs_from` (audit finding mi8).
 
 <!-- caveat:regression-proves-nothing -->Regression cases are bc-calc's own earlier outputs. They catch accidental changes between versions. They prove nothing about the game, and a formula never gains status from them.
 
-All <!-- claim:cases-vectors -->258<!-- /claim --> cases are also exported, with their tier, to `tests/vectors/vectors.json` for ports to other languages (docs/PORTING.md).
+All <!-- claim:cases-vectors -->271<!-- /claim --> cases are also exported, with their tier, to `tests/vectors/vectors.json` for ports to other languages (docs/PORTING.md).
 
 The formula registry is stored as canonical JSON. This check is run by `make examples`:
 

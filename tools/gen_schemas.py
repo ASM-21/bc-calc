@@ -342,13 +342,13 @@ wiki_case = {
     "$id": BASE + "wiki_case.schema.json",
     "$schema": DRAFT,
     "title": "Wiki example case (a worked example on a wiki page)",
-    "description": "A worked example from a Battle Cats Wiki page revision (S3), with the inputs the page states. Agreement shows bc-calc and the wiki's own arithmetic agree. It is not an in-game observation and never makes a formula verified-in-game. Stored as JSON in tests/wiki/.",
+    "description": "A worked example, or a value a page shows (such as an attack cycle on a cat page), from a Battle Cats Wiki page revision (S3), with the inputs the page states. Agreement shows bc-calc and the wiki's own arithmetic agree. It is not an in-game observation and never makes a formula verified-in-game. Stored as JSON in tests/wiki/.",
     **obj(
         {
             "schema_version": SV,
             "case_id": p("string", "Stable id, W followed by four digits.", None, ["W0001"], pattern="^W[0-9]{4}$"),
             "query": QREF,
-            "wiki_value": p("number", "The value the wiki page's worked example gives.", "see query quantity", [5400]),
+            "wiki_value": p("number", "The value the wiki page gives (its worked example, or the value it shows).", "see query quantity", [5400]),
             "example": p("string", "Which worked example, in a few words.", None, ["Vaulter Cat HP at level 20, maximum Legendary Cat Shield"]),
             "page": p("string", "Wiki page title.", None, ["Level-up"]),
             "revision_url": p("string", "Permanent revision link (oldid).", None, ["https://battlecats.miraheze.org/w/index.php?title=Level-up&oldid=437316"], pattern="^https://battlecats\\.miraheze\\.org/w/index\\.php\\?title=[^&]+&oldid=[0-9]+$"),

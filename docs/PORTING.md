@@ -10,7 +10,7 @@ Each case has:
 - `query`: the input, in the query shape (schemas/query.schema.json). `input_source` and `assumptions` are left out because they only label a result and never change its value.
 - `expected_value`, or `expected_error` when bc-calc must refuse (for example `UnsupportedMechanic`).
 
-There are <!-- claim:cases-vectors -->258<!-- /claim --> vectors now.
+There are <!-- claim:cases-vectors -->271<!-- /claim --> vectors now.
 
 ## What a port must copy exactly
 

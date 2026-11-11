@@ -54,6 +54,7 @@ Query: `hit_damage` (hit_vs_red). Steps up to this formula, as `bc-calc explain`
 - S2, battlecatsinfo (licence MIT): [`template/js/unit.mjs` lines 368-370, 1672-1679](https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/unit.mjs) at `4baf8c1b`. battlecatsinfo's main developer said its formulas were at first mostly referenced from Battle Cats Ultimate (github.com/battlecatsinfo/battlecatsinfo.github.io/issues/50), so its agreement is not an independent second source (D43); kept as a consistency check.
 - S3, Battle Cats Wiki (Miraheze), Special Abilities (licence CC BY-SA 4.0): [Special Abilities, section Strong Against](https://battlecats.miraheze.org/w/index.php?title=Special_Abilities&oldid=512855) (permanent revision link). 1.5x damage dealt; 1.8x with fruit treasures. Only the values without and with full fruit treasures.
 - S3, Battle Cats Wiki (Miraheze), Treasure (licence CC BY-SA 4.0): [Treasure, section fruit treasures](https://battlecats.miraheze.org/w/index.php?title=Treasure&oldid=502488) (permanent revision link). Fruit at 100% moves the factor between those two values.
+- S3, Battle Cats Wiki (Miraheze), Treasure (licence CC BY-SA 4.0): [Treasure, section fruit treasures (Strong Against 1.5x to 1.8x dealt)](https://battlecats.miraheze.org/w/index.php?title=Treasure&oldid=515737) (permanent revision link). Values without fruit and at full completion only; nothing on partly complete fruit (Q17).
 
 ## Known limits
 
@@ -65,7 +66,7 @@ Query: `hit_damage` (hit_vs_red). Steps up to this formula, as `bc-calc explain`
 
 ## What a wiki read could settle
 
-Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). The wiki gives the factor without fruit and with full fruit only, which matches; it does not give values for partial fruit, so the wiki does not cover the whole formula: it stays single-source (D43).
+Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). The wiki gives the factor without fruit and with full fruit only, which matches; it does not give values for partial fruit, so the wiki does not cover the whole formula: it stays single-source (D43). Rechecked 2026-11-11 (Treasure 515737, Special Abilities 515398): still only the values without fruit and with full fruit. The formula covers every fruit value from 0 to 300, which only Battle Cats Ultimate states, so it stays single-source (D48).
 
 ## Tests
 
