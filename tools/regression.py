@@ -7,8 +7,8 @@ The queries come from real bc-dataset rows in the vendored sample
 (fixtures/bc-dataset-sample-en/): every form with stats, at four levels, for
 health and the first hit's attack; burst damage against a hypothetical enemy
 with the form's target traits; and every sample enemy's health, which bc-calc
-refuses because bc-dataset does not publish the enemy's star (recorded as an
-expected error).
+refuses because bc-calc 0.1.0 does not read the enemy's star (docs/DECISIONS.md
+D44; recorded as an expected error).
 
 Examples:
   python tools/regression.py            check: fail if a case is missing or its value drifted

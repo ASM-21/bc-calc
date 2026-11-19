@@ -37,9 +37,15 @@ def test_fixture_matches_its_provenance():
     assert files == prov["files_sha256"]
 
 
+LATEST = json.loads((ROOT / "docs" / "inputs" / "bc-dataset" / "LATEST.json")
+                    .read_text(encoding="utf-8"))
+
+
 def test_open_sample_folder():
+    """The sample is the en build named in the inputs' LATEST.json (tools/vendor_sample.py)."""
     ds = Dataset.open(SAMPLE)
-    assert (ds.region, ds.game_version, ds.schema_version) == ("en", "14.7.0", "1.3.1")
+    want = (LATEST["regions"]["en"]["game_version"], LATEST["schema_version"])
+    assert (ds.region, ds.game_version, ds.schema_version) == ("en", *want)
     assert ds.partial is True  # 20 rows, while _versions lists the full tables
     assert ds.origin == "bc-dataset-sample-en"
 
@@ -86,8 +92,9 @@ def test_input_source_is_valid_and_labels_columns():
              "treasures": {"attack": 300, "health": 300}, "input_source": source}
     errors = list(validator("query.schema.json").iter_errors(query))
     assert not errors, errors[0].message
-    assert source["source_commit"] == "ce139aac2d644ecca895e90fc1151f8f1729ae74"
-    # bc-dataset b584f08 (its D-53): every column is single-source, independence flag false.
+    assert source["source_commit"] == LATEST["regions"]["en"]["source_commit"]
+    # The sample's _columns slice holds only units.* rows, and bc-dataset labels them all
+    # single-source (its D-53); the six cross-checked* stat columns are not in the slice.
     assert source["column_status"]["units.max_level"] == "single-source"
     assert source["column_independence_unproven"]["units.max_level"] is False
     assert set(source["column_independence_unproven"]) == set(source["column_status"])
@@ -199,7 +206,7 @@ def test_mixed_region_fails(tmp_path):
 def test_bad_number_fails(tmp_path):
     ds = _copy(tmp_path)
     _rewrite(ds / "unit_form_stats.csv",
-             lambda rows: [rows[0], ["en", "14.7.0", "0", "0", "lots"] + rows[1][5:]] + rows[2:])
+             lambda rows: [rows[0], rows[1][:4] + ["lots"] + rows[1][5:]] + rows[2:])
     with pytest.raises(DatasetError, match="not a whole number"):
         Dataset.open(ds).cat(0, 0)
 
@@ -214,13 +221,13 @@ def test_not_a_zip_and_missing_path(tmp_path):
 
 
 def test_release_zip_layout(tmp_path):
-    zpath = tmp_path / "bc-dataset-en-14.7.0.zip"
+    zpath = tmp_path / "bc-dataset-en-0.0.0.zip"
     with zipfile.ZipFile(zpath, "w") as zf:
         for p in sorted(SAMPLE.glob("*.csv")):
             zf.write(p, f"csv/{p.name}")
         zf.writestr("PROVENANCE.json", json.dumps({"dataset_repo": "https://example.invalid"}))
     ds = Dataset.open(zpath)
-    assert ds.origin == "bc-dataset-en-14.7.0.zip"
+    assert ds.origin == "bc-dataset-en-0.0.0.zip"
     assert ds.input_source()["dataset_repo"] == "https://example.invalid"
     assert ds.cat(0, 0)["hp"] == 100
 
@@ -261,6 +268,21 @@ def test_full_release_loads_every_form_and_enemy():
         CatForm.from_dict(ds.cat(unit_id, form))
     for enemy_id in ds.enemy_ids():
         Enemy.from_dict(ds.enemy(enemy_id))
+
+
+@pytest.mark.dev_zip
+def test_full_release_labels_match_bc_datasets_shown_label():
+    """bc-dataset 1.3.3 publishes verification_shown (cross-checked* when independence is
+    unproven). bc-calc's status and flag for each column it reads must give the same label."""
+    ds = Dataset.open(_release_zip())
+    source = ds.input_source(CAT_COLUMNS + ENEMY_COLUMNS)
+    shown = {f"{r['table']}.{r['name']}": r.get("verification_shown")
+             for r in ds.tables["_columns"].rows}
+    assert len(source["column_status"]) == len(dict.fromkeys(CAT_COLUMNS + ENEMY_COLUMNS))
+    for name, label in source["column_status"].items():
+        mine = "cross-checked*" if source["column_independence_unproven"][name] else label
+        if shown[name] is not None:
+            assert mine == shown[name], name
 
 
 def _relabel(rows, flags):

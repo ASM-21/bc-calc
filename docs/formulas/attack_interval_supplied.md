@@ -30,7 +30,7 @@ none
 
 ## Worked example
 
-Inputs: real bc-dataset rows from the vendored sample (fixtures/bc-dataset-sample-en/, en 14.7.0). The attack interval (37 frames) is supplied as a caller would supply it; here it is the value of reference case R0026.
+Inputs: real bc-dataset rows from the vendored sample (fixtures/bc-dataset-sample-en/, en 15.6.1; credit: game data sourced from BCData (https://git.battlecatsmodding.org/fieryhenry/BCData) which is hosted by fieryhenry (https://codeberg.org/fieryhenry)). The attack interval (37 frames) is supplied as a caller would supply it; here it is the value of reference case R0026.
 
 Query: `dps` (dps_supplied). Steps up to this formula, as `bc-calc explain` prints them:
 

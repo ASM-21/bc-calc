@@ -28,7 +28,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "src"))
 
 from bc_calc import registry  # noqa: E402
-from bc_calc.dataset import Dataset  # noqa: E402
+from bc_calc.dataset import BCDATA_CREDIT, Dataset  # noqa: E402
 from bc_calc.labels import BASIS_EXPLANATION, STATUS_EXPLANATION, Basis, Status  # noqa: E402
 from bc_calc.query import QUERY_SCHEMA_VERSION, evaluate  # noqa: E402
 from bc_calc.result import Result  # noqa: E402
@@ -47,7 +47,8 @@ def _sample_queries() -> dict[str, tuple[dict[str, Any], str]]:
     """Example queries, each with a sentence saying where its inputs come from."""
     ds = Dataset.open(SAMPLE)
     real = ("Inputs: real bc-dataset rows from the vendored sample "
-            "(fixtures/bc-dataset-sample-en/, en 14.7.0).")
+            f"(fixtures/bc-dataset-sample-en/, {ds.region} {ds.game_version}; "
+            f"credit: {BCDATA_CREDIT}).")
     cat0 = ds.cat(0, 0)
     unit2 = ds.cat(2, 0)
     enemy4 = ds.enemy(4)

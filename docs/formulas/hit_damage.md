@@ -28,7 +28,7 @@ as in the steps
 
 ## Worked example
 
-Inputs: real bc-dataset rows from the vendored sample (fixtures/bc-dataset-sample-en/, en 14.7.0). The enemy is hypothetical: only its red trait is used.
+Inputs: real bc-dataset rows from the vendored sample (fixtures/bc-dataset-sample-en/, en 15.6.1; credit: game data sourced from BCData (https://git.battlecatsmodding.org/fieryhenry/BCData) which is hosted by fieryhenry (https://codeberg.org/fieryhenry)). The enemy is hypothetical: only its red trait is used.
 
 Query: `hit_damage` (hit_vs_red). Steps up to this formula, as `bc-calc explain` prints them:
 

@@ -85,25 +85,25 @@
       },
       "dataset": "bc-dataset",
       "dataset_repo": "https://github.com/ASM-21/bc-dataset",
-      "dataset_schema_version": "1.3.1",
-      "game_version": "14.7.0",
+      "dataset_schema_version": "1.3.3",
+      "game_version": "15.6.1",
       "origin": "bc-dataset-sample-en",
       "partial": true,
       "region": "en",
-      "retrieved_utc": "2026-10-30T21:02:13Z",
-      "source_commit": "ce139aac2d644ecca895e90fc1151f8f1729ae74",
-      "source_name": "BCData (fieryhenry), GitHub copy",
-      "source_repo": "https://github.com/fieryhenry/BCData",
+      "retrieved_utc": "2026-11-12T00:05:11Z",
+      "source_commit": "8644713249966c10a880e056c2f3e58fe21cd4a3",
+      "source_name": "BCData (fieryhenry), Forgejo",
+      "source_repo": "https://git.battlecatsmodding.org/fieryhenry/BCData",
       "tables": {
         "_columns": "2741175a30cb1bb59506a0b3e59e4bcd74bf3b0301017a523b7025de79cf8e84",
-        "_versions": "27657664a53ffeee3f197901348f1dc9d766708909f7432c885499a9c8d177d4",
-        "enemies": "a79123f3cb5b74a264b96a077e2f83a60ce8b9d25a03f6a3866c9ac85ffec634",
-        "enemy_stats": "04d44ec41e80dc9b5856b1799d982f52ad628870725a5fc5e21de7098a343d6b",
-        "names": "5d9f8267add0a158c9ba2c8e8850058d6d9d140e8196d07a861a703239b6cd40",
-        "unit_form_abilities": "f66759511b586b785aa57cb32854626755d862cdcd6d0a88d6b350f3ea3547be",
-        "unit_form_stats": "a633865e2316d762d6585fc261b7c96e0c1737e9866feda2ca8a15d6676f8fc2",
-        "unit_forms": "3fa2be74d27ce89b36aa1470822a39dbd02079fd93550446ecbd9f25bc8255cb",
-        "units": "cd7ef7a210fdde7d136470a1f3a600fbfd0e7e867dc04a740b2d6b3f295abdd4"
+        "_versions": "4ffc221be030bf280fee203e8abaeb5505f9c0784a8a080d95779e140de4b5ba",
+        "enemies": "362d7ffbdc8ed0f1bab868d3ee13e166d66c1a61479b6e0d20af54cb36782c65",
+        "enemy_stats": "33a6758f5333376c9930accad3e153ca5ca797821d4f59001c5641096160aabd",
+        "names": "880df100ff7684dce263f1cbcadce4173603f10fcc7de5e5a351e86d0b55f885",
+        "unit_form_abilities": "f9a2264e080c4524c79dd4e881c720a3a253ed95f6aa3151896216e49b88aecc",
+        "unit_form_stats": "1967f4d34981a8fc90a07d993b32763ab22dfd8d17d19f21909b51d03972d8a4",
+        "unit_forms": "6020e6e2f4141999f908a3dd85fc78ca7287e4d727c7eee0e5b4b0801ba80a49",
+        "units": "da0ab39c5249577e1eac429c8e32464d819e9f9b1142df86cb79f9548f866b58"
       }
     },
     "levels": {
@@ -119,7 +119,7 @@
     }
   },
   "recorded_error": null,
-  "recorded_on": "2026-11-05",
+  "recorded_on": "2026-11-19",
   "recorded_value": 40,
   "regression_only": true,
   "schema_version": "1.0.0"

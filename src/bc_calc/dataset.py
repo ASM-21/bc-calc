@@ -42,6 +42,10 @@ from bc_calc.model import GROWTH_BLOCKS
 
 DATASET_NAME = "bc-dataset"
 DATASET_REPO = "https://github.com/ASM-21/bc-dataset"
+# The credit BCData's maintainer asked for wherever data from it is shown or shipped
+# (bc-dataset D-57; docs/DECISIONS.md D51).
+BCDATA_CREDIT = ("game data sourced from BCData (https://git.battlecatsmodding.org/fieryhenry/"
+                 "BCData) which is hosted by fieryhenry (https://codeberg.org/fieryhenry)")
 SUPPORTED_MAJOR = 1  # bc-dataset table schema_version 1.x.y
 
 TRAITS = ("red", "floating", "black", "metal", "traitless", "angel", "alien", "zombie",
