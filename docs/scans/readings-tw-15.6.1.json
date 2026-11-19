@@ -1,0 +1,46 @@
+{
+  "bc_calc_version": "0.1.0",
+  "counts": {
+    "burst_answered": 1229,
+    "burst_needs_ability_hits": 114,
+    "burst_readings_disagree": 0,
+    "burst_unmodeled_ability": 811,
+    "forms": 2154,
+    "forms_with_a_disagreement": 576,
+    "stat_calculations": 937798,
+    "stat_readings_disagree": 8226
+  },
+  "input_source": {
+    "builder_version": "0.1.0",
+    "dataset": "bc-dataset",
+    "dataset_repo": "https://github.com/ASM-21/bc-dataset",
+    "dataset_schema_version": "1.3.3",
+    "game_version": "15.6.1",
+    "origin": "bc-dataset-tw-15.6.1.zip",
+    "partial": false,
+    "region": "tw",
+    "retrieved_utc": "2026-11-12T00:05:11Z",
+    "source_commit": "8644713249966c10a880e056c2f3e58fe21cd4a3",
+    "source_name": "BCData (fieryhenry), Forgejo",
+    "source_repo": "https://git.battlecatsmodding.org/fieryhenry/BCData",
+    "tables": {
+      "_columns": "5e1ac3625f41fcd31f24af83a0e71114320f9be3cc9dd78253845984ab9968b9",
+      "_versions": "c9dced625ae3a33b7f30dcedb36f3709ca7afc6ec56fbaa7bfb2ac881024ec49",
+      "enemies": "e7953c4d13f7f212f639d565abfa61b99e58fc40f3af22084ab367822b91a066",
+      "enemy_stats": "b6c232613dec51c45ca7bb17ba8afa775b124ef6db53bcdfe14710c0e525ce19",
+      "names": "ac8c189b3261dd0ea0ef9d872706c0148e644c9974336c4bb380df1b533e6996",
+      "unit_form_abilities": "a2eac1b5d23373e9e0a2e0f0ad8baea28e2d7bd13616dcf62b087db5e95ba447",
+      "unit_form_stats": "9a9ac2f176bdf32684340e12f812506d121e5d5e9107f445da5c7410d154ee1e",
+      "unit_forms": "9e700b13f4694255701c2684d0c3dffde674827b79581e214360e964ccf9fedb",
+      "units": "5ab134699b437f2503ba84c7a22980db0357cc1fd0abc57e83f55c535e423817"
+    }
+  },
+  "release_zip": "bc-dataset-tw-15.6.1.zip",
+  "release_zip_sha256": "0112aa0ca570a4da248a09883fc04271b2aeb4ce8b8e5226978753db7a65b81d",
+  "scanned_utc": "2026-11-19T12:45:12Z",
+  "schema_version": "1.1.0",
+  "treasures": [
+    0,
+    300
+  ]
+}

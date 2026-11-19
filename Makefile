@@ -6,7 +6,7 @@
 
 PY ?= uv run --frozen python
 
-.PHONY: help verify lint test schemas schemas-gen schemas-gen-check sample sample-check regression regression-check vectors vectors-check formula-docs formula-docs-check dictionary dictionary-check claims claims-check \
+.PHONY: help verify lint test schemas schemas-gen schemas-gen-check sample sample-check wiki-cases-check regression regression-check vectors vectors-check formula-docs formula-docs-check dictionary dictionary-check claims claims-check \
 	examples site-check social-preview social-check ship-check
 
 help:
@@ -24,7 +24,7 @@ help:
 	@echo "make social-preview  regenerate .github/social-preview.png"
 	@echo "make ship-check      final gate before shipping (fails on the untouched template)"
 
-verify: lint test schemas schemas-gen-check sample-check regression-check vectors-check formula-docs-check dictionary-check claims-check examples site-check social-check
+verify: lint test schemas schemas-gen-check sample-check wiki-cases-check regression-check vectors-check formula-docs-check dictionary-check claims-check examples site-check social-check
 	@echo "verify: all checks passed"
 
 lint:
@@ -56,6 +56,11 @@ sample:
 
 sample-check:
 	$(PY) tools/vendor_sample.py
+
+# bc-calc: the 13 attack-cycle wiki cases still match the page values (rebuild them with
+# python tools/wiki_cycle_cases.py --dataset ZIP --write).
+wiki-cases-check:
+	$(PY) tools/wiki_cycle_cases.py
 
 # bc-calc: regression tier (bc-calc's own earlier outputs; proves nothing about the game).
 regression:
