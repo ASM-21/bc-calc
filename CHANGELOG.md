@@ -9,6 +9,22 @@ Breaking changes to outputs or schemas happen only in major versions.
 
 ### Changed
 
+- Data: bc-dataset's live-data inputs (f48d1eb): en, kr and tw 15.6.1 and jp
+  15.7.2, from BCData on fieryhenry's Forgejo (before: 14.7.0 and jp 15.0.0
+  from BCData's GitHub copy). The vendored sample, the regression cases' input
+  source, the formula pages, the readings scans, the attack-cycle wiki cases,
+  the golden-case candidates and the schema examples follow it (D50). No
+  result changed: the 200 regression values, all 34 wiki cases and the 30
+  candidates' outcomes are the same.
+- Input column labels: 6 of the 61 columns bc-calc reads are now
+  `cross-checked*` in bc-dataset (its wiki sample), 55 `single-source`; JSON
+  results carry them as `"cross-checked"` with `independence_unproven` true
+  (D52).
+- The credit BCData's maintainer asked for is in README, NOTICE, the docs and
+  files that show or ship data values (D51). NOTICE also lists the newer wiki
+  revisions the wiki cases cite.
+- Golden candidate C24 uses the data's new name for unit 449 form 1,
+  "Jeanne, type ψ" (same stats).
 - The Battle Cats Wiki is now a source for plus levels (`level_total`), the
   frame rate (`frame_rate`; Q10 closed) and the attack cycle (`attack_interval`,
   `backswing`, `tba_frames`), all `cross-checked*` under D40 (D48). Status
@@ -16,9 +32,17 @@ Breaking changes to outputs or schemas happen only in major versions.
 
 ### Added
 
+- `tools/vendor_sample.py` (`make sample`, `make sample-check`): the vendored
+  sample is a checked byte copy of the inputs' sample with its PROVENANCE.json.
+- `tools/wiki_cycle_cases.py` (`make wiki-cases-check`): rebuilds the 13
+  attack-cycle wiki cases from a bc-dataset release and refuses when a row no
+  longer matches the page.
+- Q25 and a LIMITATIONS row: unit file cells 117 and 118 (from 15.6.0) are
+  unknown and not published, so bc-calc cannot raise for them (D53).
 - Thirteen wiki attack-cycle cases (W0022 to W0034): the Attack Timings page's
   two worked examples and eleven cat-page cycles, checked against bc-dataset
-  b584f08's rows. Wiki cases, not golden cases.
+  b584f08's rows and again against f48d1eb's (en 15.6.1). Wiki cases, not
+  golden cases.
 
 ### Fixed
 

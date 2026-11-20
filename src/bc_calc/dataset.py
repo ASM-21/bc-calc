@@ -1,7 +1,7 @@
 """Read bc-dataset's published tables and turn rows into bc-calc queries.
 
 bc-dataset (https://github.com/ASM-21/bc-dataset) publishes one release zip
-per region and game version, for example ``bc-dataset-en-14.7.0.zip``, with
+per region and game version, for example ``bc-dataset-en-15.6.1.zip``, with
 each table as CSV under ``csv/``. This loader reads:
 
 - the release zip itself,

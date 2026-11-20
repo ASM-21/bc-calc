@@ -14,7 +14,7 @@ cases in tests/reference/ (tool "Battle Cats Ultimate"), whether they agree or
 not, so a disagreement becomes a failing test to look into.
 
 Examples:
-  python tools/compare_reference.py --dataset bc-dataset-en-14.7.0.zip my-bcu-values.csv
+  python tools/compare_reference.py --dataset bc-dataset-en-15.6.1.zip my-bcu-values.csv
   python tools/compare_reference.py --dataset fixtures/bc-dataset-sample-en \\
       tests/tools/fixtures/SYNTHETIC_bcu_values.csv
 

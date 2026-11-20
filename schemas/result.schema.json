@@ -200,7 +200,7 @@
               "additionalProperties": {
                 "type": "boolean"
               },
-              "description": "The same columns as column_status. True when bc-dataset labels the column cross-checked but its sources are not shown to be independent of each other (shown to people as cross-checked*). bc-dataset 1.0.0 cross-checks its columns with BCU and battlecatsinfo, so every cross-checked column is true unless a later release says otherwise in a per-column independence_unproven field (docs/DECISIONS.md D41). Added in query and result schema 1.1.0.",
+              "description": "The same columns as column_status. True when bc-dataset labels the column cross-checked but its sources are not shown to be independent of each other (shown to people as cross-checked*). Read from the per-column independence_unproven field of bc-dataset's _columns table (table schema 1.2.0 and later; only an explicit false clears it). Inputs without that field count every cross-checked column as true (docs/DECISIONS.md D41). In bc-dataset f48d1eb the cross-checked columns rest on Battle Cats Ultimate and bc-dataset's wiki sample, whose independence is not shown, so they are true. Added in query and result schema 1.1.0.",
               "examples": [
                 {
                   "unit_form_stats.hp": true
@@ -255,7 +255,7 @@
             "game_version": {
               "description": "Game version of the data, as the dataset publishes it.",
               "examples": [
-                "14.7.0"
+                "15.6.1"
               ],
               "type": "string",
               "x-unit": null
@@ -263,7 +263,7 @@
             "origin": {
               "description": "File or folder name the tables were read from (no directories, so results stay comparable between machines).",
               "examples": [
-                "bc-dataset-en-14.7.0.zip",
+                "bc-dataset-en-15.6.1.zip",
                 "bc-dataset-sample-en"
               ],
               "type": "string",
@@ -307,7 +307,7 @@
             "source_commit": {
               "description": "Upstream commit the dataset was built from.",
               "examples": [
-                "ce139aac2d644ecca895e90fc1151f8f1729ae74"
+                "8644713249966c10a880e056c2f3e58fe21cd4a3"
               ],
               "type": [
                 "string",
@@ -318,7 +318,7 @@
             "source_name": {
               "description": "The dataset's own upstream source.",
               "examples": [
-                "BCData (fieryhenry), GitHub copy"
+                "BCData (fieryhenry), Forgejo"
               ],
               "type": [
                 "string",

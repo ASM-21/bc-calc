@@ -16,7 +16,7 @@ pip install git+https://github.com/ASM-21/bc-calc@v0.1.0
 
 From a clone of this repo, the commands below run against a small real sample of bc-dataset that ships with the repo. For every unit and enemy you need a bc-dataset release zip, passed to `--dataset` (docs/DATASET.md).
 
-<!-- caveat:readme-no-dataset-release -->bc-dataset has not published a release yet, so for now only the shipped sample (the first few units and enemies of en 14.7.0) works. Until it does, bc-calc is useful for the formulas and their sources, not for looking up arbitrary units.
+<!-- caveat:readme-no-dataset-release -->bc-dataset has not published a release yet, so for now only the shipped sample (the first few units and enemies of en <!-- claim:sample-en-version -->15.6.1<!-- /claim -->) works. Until it does, bc-calc is useful for the formulas and their sources, not for looking up arbitrary units.
 
 DPS of unit 0 (the Cat, in bc-dataset's ID scheme) at level 10 against a traitless enemy, with the attack interval of <!-- claim:readme-dps-interval-frames -->37<!-- /claim --> frames that battlecatsinfo gives for this form (tests/reference/R0026.json):
 
@@ -26,7 +26,7 @@ $ bc-calc dps --dataset fixtures/bc-dataset-sample-en \
 >     --enemy-traits traitless --interval 37
 unit 0 form 0: level 10 (base 10, plus 0); treasures attack 300, health 300, fruit 0 for every trait
 against a hypothetical enemy with traitless trait(s) (traits: traitless)
-input: bc-dataset en 14.7.0 (from bc-dataset-sample-en; upstream BCData (fieryhenry), GitHub copy at ce139aac2d64); partial tables (a sample)
+input: bc-dataset en 15.6.1 (from bc-dataset-sample-en; upstream BCData (fieryhenry), Forgejo at 864471324996); partial tables (a sample)
 
 result  value  unit            status         basis
 DPS     44.59  damage_per_sec  single-source  derived
@@ -47,7 +47,7 @@ Health and attack at a level, with the steps behind them. Every number below is 
 ```console example
 $ bc-calc stats --dataset fixtures/bc-dataset-sample-en --unit 0 --form 0 --level 10
 unit 0 form 0: level 10 (base 10, plus 0); treasures attack 300, health 300
-input: bc-dataset en 14.7.0 (from bc-dataset-sample-en; upstream BCData (fieryhenry), GitHub copy at ce139aac2d64); partial tables (a sample)
+input: bc-dataset en 15.6.1 (from bc-dataset-sample-en; upstream BCData (fieryhenry), Forgejo at 864471324996); partial tables (a sample)
 
 result         value  unit    status         basis
 health           700  hp      single-source  derived
@@ -104,7 +104,7 @@ No number from bc-calc has been checked against the game yet. Statuses (details 
 
 Each result shows the weakest status of the formulas it used, and its basis: `source` (read from an input), `derived` (computed from sources) or `modeled` (an average over chance-based abilities such as critical hits, always shown next to the guaranteed value). Test cases: <!-- claim:cases-golden -->0<!-- /claim --> golden (in-game), <!-- claim:cases-reference -->37<!-- /claim --> reference (battlecatsinfo agrees: a consistency and regression check, not a second source), <!-- claim:cases-regression -->200<!-- /claim --> regression (bc-calc's own earlier output, which proves nothing about the game). Every formula has a page in [docs/FORMULAS.md](docs/FORMULAS.md).
 
-The data is from BCData's GitHub copy through bc-dataset: en, kr and tw 14.7.0 and jp 15.0.0, about a year behind the live game.
+The data is the live game data in BCData, through bc-dataset: en, kr and tw <!-- claim:inputs-en-version -->15.6.1<!-- /claim -->, jp <!-- claim:inputs-jp-version -->15.7.2<!-- /claim -->. The game itself can be a version ahead (docs/OPEN_QUESTIONS.md Q14); every result names the version it used. bc-dataset labels <!-- claim:input-columns-cross-checked-star -->6<!-- /claim --> of the <!-- claim:input-columns-total -->61<!-- /claim --> columns bc-calc reads `cross-checked*` (Battle Cats Ultimate and the wiki agree, independence not shown) and the rest `single-source`; JSON results carry those labels (docs/ACCURACY.md).
 
 ## Install and usage
 
@@ -121,7 +121,7 @@ As a library:
 from bc_calc.dataset import Dataset
 from bc_calc.query import evaluate
 
-ds = Dataset.open("bc-dataset-en-14.7.0.zip")
+ds = Dataset.open("bc-dataset-en-15.6.1.zip")
 result = evaluate({"schema_version": "1.1.0", "quantity": "cat_hp", "cat": ds.cat(0, 0),
                    "levels": {"base": 10, "plus": 0}, "treasures": {"attack": 300, "health": 300}})
 print(result.explain())
@@ -151,7 +151,7 @@ Use the "Report a wrong value" issue form, or "Submit a golden case" for a value
 
 ## Credits, license and non-affiliation
 
-bc-calc learned its formulas by reading [Battle Cats Ultimate](https://github.com/battlecatsultimate/BCU_java_util_common) (no licence found, so no code was copied) and [battlecatsinfo](https://github.com/battlecatsinfo/battlecatsinfo.github.io) (MIT; its main developer confirmed its early formulas mostly came from Battle Cats Ultimate, so a small sample of its numbers is used as consistency test cases, not as a second source). Its data comes from bc-dataset, built from [BCData by fieryhenry](https://github.com/fieryhenry/BCData). The [Battle Cats Wiki on Miraheze](https://battlecats.miraheze.org/wiki/Special_Abilities) is the community reference. Details and licences: [NOTICE](NOTICE).
+bc-calc learned its formulas by reading [Battle Cats Ultimate](https://github.com/battlecatsultimate/BCU_java_util_common) (no licence found, so no code was copied) and [battlecatsinfo](https://github.com/battlecatsinfo/battlecatsinfo.github.io) (MIT; its main developer confirmed its early formulas mostly came from Battle Cats Ultimate, so a small sample of its numbers is used as consistency test cases, not as a second source). Its data comes from bc-dataset: <!-- caveat:bcdata-credit -->game data sourced from BCData (https://git.battlecatsmodding.org/fieryhenry/BCData) which is hosted by fieryhenry (https://codeberg.org/fieryhenry). The [Battle Cats Wiki on Miraheze](https://battlecats.miraheze.org/wiki/Special_Abilities) is the community reference. Details and licences: [NOTICE](NOTICE).
 
 Code and docs are under the Apache License 2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE)). Takedown requests: [docs/TAKEDOWN.md](docs/TAKEDOWN.md).
 

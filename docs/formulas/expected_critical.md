@@ -32,7 +32,7 @@ none (exact average)
 
 ## Worked example
 
-Inputs: real bc-dataset rows from the vendored sample, plus a SYNTHETIC ability added to a form that does not have it, because no form in the committed sample has this ability. The arithmetic is real; the unit is not.
+Inputs: real bc-dataset rows from the vendored sample, plus a SYNTHETIC ability added to a form that does not have it, because no form in the committed sample has this ability. The arithmetic is real; the unit is not. Credit for the real rows: game data sourced from BCData (https://git.battlecatsmodding.org/fieryhenry/BCData) which is hosted by fieryhenry (https://codeberg.org/fieryhenry).
 
 Query: `burst` (critical). Steps up to this formula, as `bc-calc explain` prints them:
 

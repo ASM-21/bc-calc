@@ -23,7 +23,7 @@ Good choices are listed in tests/golden/CANDIDATES.md. The rows marked "rounding
 2. Writes the case with `tools/new_golden.py`, which builds the inputs from bc-dataset for the same region:
 
    ```sh
-   python tools/new_golden.py --dataset bc-dataset-en-14.7.0.zip --unit 0 --form 0 \
+   python tools/new_golden.py --dataset bc-dataset-en-15.6.1.zip --unit 0 --form 0 \
        --level 10 --attack-treasure 300 --health-treasure 300 --stat hp --value 700 \
        --where "unit stats screen, Health" --game-version 15.6.0 --region en \
        --observer their-github-name --observed-on 2026-11-01 \

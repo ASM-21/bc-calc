@@ -4,7 +4,7 @@ What Andrew does by hand when the repo is ready to go public (CLAUDE.md section 
 
 ## Before anything
 
-- The Stage 3 audit has run and its fixes are in: done on 2026-10-30, with a delta audit of the later changes (docs/AUDIT.md, "Delta audit: post-audit changes").
+- The Stage 3 audit has run and its fixes are in: done on 2026-10-30, with a delta audit of the later changes (docs/AUDIT.md, "Delta audit: post-audit changes"). Not yet audited: the changes after 9052678 (the 2026-11-11 wiki checks and the move to the live data, docs/AUDIT.md, "Post-audit changes after the delta audit"). Run that delta audit before launch.
 - Name check by hand: search GitHub for "bc-calc", "bc-math" and "bc-mechanics" with "battle cats". The Stage 1 search was partial (docs/STAGE1_REPORT.md).
 
 ## Repo settings
@@ -22,7 +22,7 @@ Coordinate first with:
 - the battlecatsinfo maintainers (github.com/battlecatsinfo/battlecatsinfo.github.io): bc-calc uses a small sample of their numbers as consistency cases under their MIT licence; their main developer answered the independence question on issue 50 (Q2, D43), so a thank-you there is due;
 - the Battle Cats Ultimate maintainers (github.com/battlecatsultimate): bc-calc learned its formulas from their code (read only, no licence found, nothing copied) and cites it file by file;
 - the Battle Cats Wiki editors on Miraheze: bc-calc cites three page revisions and asks players to submit in-game values;
-- fieryhenry, whose BCData is bc-dataset's raw source.
+- fieryhenry, whose BCData is bc-dataset's raw source. He agreed on 2026-11-09 to automated fetches and to published releases that carry his credit (bc-dataset D-57). README.md and NOTICE carry it, and so must any post that shows numbers from the data: "game data sourced from BCData (https://git.battlecatsmodding.org/fieryhenry/BCData) which is hosted by fieryhenry (https://codeberg.org/fieryhenry)".
 
 ## Where to announce
 
@@ -30,4 +30,4 @@ r/battlecats; the Miraheze wiki's community pages; Battle Cats Discord servers w
 
 ## Draft announcement
 
-> bc-calc is a free, open Battle Cats calculator for cat stats, damage and DPS, as a Python library and command line. Every answer shows its steps, and every formula lists its sources (Battle Cats Ultimate, battlecatsinfo, the Miraheze wiki) and how well it is verified. Where sources disagree, it refuses instead of guessing. Nothing has been checked against the game yet, so we need players: tests/golden/CANDIDATES.md lists 30 stats worth a screenshot. It never asks for account data. Unofficial fan project, not affiliated with PONOS. https://github.com/ASM-21/bc-calc
+> bc-calc is a free, open Battle Cats calculator for cat stats, damage and DPS, as a Python library and command line. Every answer shows its steps, and every formula lists its sources (Battle Cats Ultimate, battlecatsinfo, the Miraheze wiki) and how well it is verified. Where sources disagree, it refuses instead of guessing. Nothing has been checked against the game yet, so we need players: tests/golden/CANDIDATES.md lists 30 stats worth a screenshot. It never asks for account data. Data: en 15.6.1 and jp 15.7.2 through bc-dataset; game data sourced from BCData (https://git.battlecatsmodding.org/fieryhenry/BCData) which is hosted by fieryhenry (https://codeberg.org/fieryhenry). Unofficial fan project, not affiliated with PONOS. https://github.com/ASM-21/bc-calc

@@ -101,8 +101,9 @@ CLAIMS = {
         1 for c in load_tier("reference") if c.query["quantity"] == "attack_interval")),
     "cases-vectors": lambda: str(sum(counts().values())),
 }
-def _input_columns() -> dict[str, int]:
-    """Labels of the bc-dataset columns bc-calc reads, from the committed registry copy."""
+def _input_column_labels() -> dict[str, str]:
+    """Label as shown to people (cross-checked* when independence is unproven) of each
+    bc-dataset column bc-calc reads, as table.column, from the committed registry copy."""
     import yaml
 
     from bc_calc.dataset import CAT_COLUMNS, ENEMY_COLUMNS
@@ -110,15 +111,28 @@ def _input_columns() -> dict[str, int]:
     registry_copy = yaml.safe_load(
         (ROOT / "docs" / "inputs" / "bc-dataset" / "columns.yml").read_text(encoding="utf-8"))
     rows = {(c["table"], c["name"]): c for c in registry_copy["columns"]}
-    out = {"total": 0, "cross-checked*": 0, "cross-checked": 0, "single-source": 0, "other": 0}
+    out = {}
     for key in dict.fromkeys(CAT_COLUMNS + ENEMY_COLUMNS):
         row = rows[key]
-        out["total"] += 1
         label = row["verification"]
         if label == "cross-checked":
             label = "cross-checked*" if row.get("independence_unproven", True) else label
+        out[f"{key[0]}.{key[1]}"] = label
+    return out
+
+
+def _input_columns() -> dict[str, int]:
+    """Counts of those labels."""
+    out = {"total": 0, "cross-checked*": 0, "cross-checked": 0, "single-source": 0, "other": 0}
+    for label in _input_column_labels().values():
+        out["total"] += 1
         out[label if label in out else "other"] += 1
     return out
+
+
+def _input_columns_named(label: str) -> str:
+    names = [f"`{name}`" for name, have in _input_column_labels().items() if have == label]
+    return ", ".join(names) if names else "none"
 
 
 CLAIMS["input-columns-total"] = lambda: str(_input_columns()["total"])
@@ -126,8 +140,28 @@ CLAIMS["input-columns-cross-checked-star"] = lambda: str(_input_columns()["cross
 CLAIMS["input-columns-cross-checked"] = lambda: str(_input_columns()["cross-checked"])
 CLAIMS["input-columns-single-source"] = lambda: str(_input_columns()["single-source"])
 CLAIMS["input-columns-other"] = lambda: str(_input_columns()["other"])
+CLAIMS["input-columns-cross-checked-star-names"] = lambda: _input_columns_named("cross-checked*")
+CLAIMS["input-columns-cross-checked-names"] = lambda: _input_columns_named("cross-checked")
+
+def _inputs_version(region: str):
+    """Game version of the region in the bc-dataset inputs (docs/inputs/bc-dataset/LATEST.json)."""
+    def version() -> str:
+        latest = json.loads((ROOT / "docs" / "inputs" / "bc-dataset" / "LATEST.json")
+                            .read_text(encoding="utf-8"))
+        return latest["regions"][region]["game_version"]
+    return version
+
+
+def _sample_version() -> str:
+    from bc_calc.dataset import Dataset
+
+    return Dataset.open(ROOT / "fixtures" / "bc-dataset-sample-en").game_version
+
+
+CLAIMS["sample-en-version"] = _sample_version
 
 for _region in ("en", "jp", "kr", "tw"):
+    CLAIMS[f"inputs-{_region}-version"] = _inputs_version(_region)
     CLAIMS[f"scan-{_region}-version"] = _scan_version(_region)
     CLAIMS[f"scan-{_region}-share"] = _scan_share(_region)
     for _key in ("forms", "stat_calculations", "stat_readings_disagree",

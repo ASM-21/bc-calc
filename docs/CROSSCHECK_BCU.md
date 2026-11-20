@@ -23,7 +23,7 @@ bc-calc's authors have not run BCU (it is a desktop Java program), so the steps 
 5. Compare, using a bc-dataset release of the region whose data BCU uses:
 
    ```sh
-   python tools/compare_reference.py --dataset bc-dataset-en-14.7.0.zip my-bcu-values.csv
+   python tools/compare_reference.py --dataset bc-dataset-en-15.6.1.zip my-bcu-values.csv
    ```
 
    Each line says `same`, `DIFFERENT`, or that bc-calc refused (with the reason). Exit code 1 means at least one difference.

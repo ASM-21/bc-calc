@@ -73,7 +73,7 @@ Everything one bc-calc calculation needs, as plain data. The same shape is used 
 | `cat.abilities` | array | yes | no | none | Abilities of the form. | `[{"chance_pct": 5, "name": "critical"}]` |
 | `cat.abilities[].chance_pct` | integer or null | no | yes | pct | Chance in percent for a probabilistic ability such as critical; null for abilities that always apply. | `5` |
 | `cat.abilities[].name` | string | yes | no | none | Ability name, as in bc-dataset's unit_form_abilities.ability. bc-calc models: strong_against, massive_damage, insane_damage, resistant, insanely_tough, critical. It ignores knockback, freeze and slow for damage, with a note. Any other name raises UnsupportedMechanic. | `"critical"` |
-| `cat.attack_animation_frames` | integer or null | no | yes | frames | Length of the attack animation in frames. Needed to compute the attack interval. Not in BCData's GitHub copy; null when unknown. | `18` |
+| `cat.attack_animation_frames` | integer or null | no | yes | frames | Length of the attack animation in frames. Needed to compute the attack interval. Not published by bc-dataset (docs/OPEN_QUESTIONS.md Q3); null when unknown. | `18` |
 | `cat.attack_interval_frames` | integer or null | no | yes | frames | Attack interval in frames supplied by the caller (for example read from another tool). When set, bc-calc uses it as given and labels it basis source. | `37` |
 | `cat.form` | integer or null | no | yes | none | bc-dataset form index, when the form comes from a dataset; null otherwise. | `0` |
 | `cat.growth_pct` | array or null | no | yes | pct | The unit's 20 level growth values in percent, one per block of 10 levels: bc-dataset's units.growth_pct_lv001_010 to growth_pct_lv191_200 in order (one row of unitlevel.csv). Null when unknown. | `[20, 20, 20, 20, 20, 20, 10, 10, 10, 10, 10, 10, 10, 10, ...` |
@@ -101,18 +101,18 @@ Everything one bc-calc calculation needs, as plain data. The same shape is used 
 | `hit_index` | integer | no | no | none | Which hit, counting from 0, for cat_attack, hit_damage and damage_taken. | `0` |
 | `input_source` | object or null | no | yes | none | Where the query's inputs were read from (CLAUDE.md A2). Set by the bc-dataset loader; null or absent for inputs typed by hand. | `null` |
 | `input_source.builder_version` | string or null | yes | yes | none | Version of the dataset builder, when known. | `"0.1.0"` |
-| `input_source.column_independence_unproven` | object | no | no | none | The same columns as column_status. True when bc-dataset labels the column cross-checked but its sources are not shown to be independent of each other (shown to people as cross-checked*). bc-dataset 1.0.0 cross-checks its columns with BCU and battlecatsinfo, so every cross-checked column is true unless a later release says otherwise in a per-column independence_unproven field (docs/DECISIONS.md D41). Added in query and result schema 1.1.0. | `{"unit_form_stats.hp": true}` |
+| `input_source.column_independence_unproven` | object | no | no | none | The same columns as column_status. True when bc-dataset labels the column cross-checked but its sources are not shown to be independent of each other (shown to people as cross-checked*). Read from the per-column independence_unproven field of bc-dataset's _columns table (table schema 1.2.0 and later; only an explicit false clears it). Inputs without that field count every cross-checked column as true (docs/DECISIONS.md D41). In bc-dataset f48d1eb the cross-checked columns rest on Battle Cats Ultimate and bc-dataset's wiki sample, whose independence is not shown, so they are true. Added in query and result schema 1.1.0. | `{"unit_form_stats.hp": true}` |
 | `input_source.column_status` | object | yes | no | none | Each dataset column used, as table.column, with the suite verification label bc-dataset gives it in its _columns table. | `{"unit_form_stats.hp": "cross-checked"}` |
 | `input_source.dataset` | string | yes | no | none | Name of the dataset the inputs were read from. | `"bc-dataset"` |
 | `input_source.dataset_repo` | string | yes | no | none | Repository of that dataset. | `"https://github.com/ASM-21/bc-dataset"` |
 | `input_source.dataset_schema_version` | string | yes | no | none | schema_version of the dataset's tables. | `"1.0.0"` |
-| `input_source.game_version` | string | yes | no | none | Game version of the data, as the dataset publishes it. | `"14.7.0"` |
-| `input_source.origin` | string | yes | no | none | File or folder name the tables were read from (no directories, so results stay comparable between machines). | `"bc-dataset-en-14.7.0.zip"` |
+| `input_source.game_version` | string | yes | no | none | Game version of the data, as the dataset publishes it. | `"15.6.1"` |
+| `input_source.origin` | string | yes | no | none | File or folder name the tables were read from (no directories, so results stay comparable between machines). | `"bc-dataset-en-15.6.1.zip"` |
 | `input_source.partial` | boolean | yes | no | none | True when a table has fewer rows than the dataset's _versions table lists, for example a committed sample. | `false` |
 | `input_source.region` | string | yes | no | none | Region code of the data. | `"en"` |
 | `input_source.retrieved_utc` | string or null | yes | yes | utc | When the dataset fetched its upstream, ISO 8601 UTC. | `"2026-10-22T21:43:35Z"` |
-| `input_source.source_commit` | string or null | yes | yes | none | Upstream commit the dataset was built from. | `"ce139aac2d644ecca895e90fc1151f8f1729ae74"` |
-| `input_source.source_name` | string or null | yes | yes | none | The dataset's own upstream source. | `"BCData (fieryhenry), GitHub copy"` |
+| `input_source.source_commit` | string or null | yes | yes | none | Upstream commit the dataset was built from. | `"8644713249966c10a880e056c2f3e58fe21cd4a3"` |
+| `input_source.source_name` | string or null | yes | yes | none | The dataset's own upstream source. | `"BCData (fieryhenry), Forgejo"` |
 | `input_source.source_repo` | string or null | yes | yes | none | Repository of that upstream source. | `"https://github.com/fieryhenry/BCData"` |
 | `input_source.tables` | object | yes | no | none | Each dataset table read, with the SHA-256 of its CSV file as read. | `{"units": "0000000000000000000000000000000000000000000000...` |
 | `levels` | object | no | no | none | The cat's level. bc-calc adds base and plus levels before scaling, as both sources do. | `{"base": 30, "plus": 0}` |
@@ -159,16 +159,16 @@ Written by tools/readings_scan.py from one bc-dataset release: how often bc-calc
 | `input_source.dataset` | string | yes | no | none | Name of the dataset the inputs were read from. | `"bc-dataset"` |
 | `input_source.dataset_repo` | string | yes | no | none | Repository of that dataset. | `"https://github.com/ASM-21/bc-dataset"` |
 | `input_source.dataset_schema_version` | string | yes | no | none | schema_version of the dataset's tables. | `"1.0.0"` |
-| `input_source.game_version` | string | yes | no | none | Game version of the data, as the dataset publishes it. | `"14.7.0"` |
-| `input_source.origin` | string | yes | no | none | File or folder name the tables were read from (no directories, so results stay comparable between machines). | `"bc-dataset-en-14.7.0.zip"` |
+| `input_source.game_version` | string | yes | no | none | Game version of the data, as the dataset publishes it. | `"15.6.1"` |
+| `input_source.origin` | string | yes | no | none | File or folder name the tables were read from (no directories, so results stay comparable between machines). | `"bc-dataset-en-15.6.1.zip"` |
 | `input_source.partial` | boolean | yes | no | none | True when a table has fewer rows than the dataset's _versions table lists, for example a committed sample. | `false` |
 | `input_source.region` | string | yes | no | none | Region code of the data. | `"en"` |
 | `input_source.retrieved_utc` | string or null | yes | yes | utc | When the dataset fetched its upstream, ISO 8601 UTC. | `"2026-10-22T21:43:35Z"` |
-| `input_source.source_commit` | string or null | yes | yes | none | Upstream commit the dataset was built from. | `"ce139aac2d644ecca895e90fc1151f8f1729ae74"` |
-| `input_source.source_name` | string or null | yes | yes | none | The dataset's own upstream source. | `"BCData (fieryhenry), GitHub copy"` |
+| `input_source.source_commit` | string or null | yes | yes | none | Upstream commit the dataset was built from. | `"8644713249966c10a880e056c2f3e58fe21cd4a3"` |
+| `input_source.source_name` | string or null | yes | yes | none | The dataset's own upstream source. | `"BCData (fieryhenry), Forgejo"` |
 | `input_source.source_repo` | string or null | yes | yes | none | Repository of that upstream source. | `"https://github.com/fieryhenry/BCData"` |
 | `input_source.tables` | object | yes | no | none | Each dataset table read, with the SHA-256 of its CSV file as read. | `{"units": "0000000000000000000000000000000000000000000000...` |
-| `release_zip` | string | yes | no | none | File name of the bc-dataset release zip scanned. Added in 1.1.0. | `"bc-dataset-en-14.7.0.zip"` |
+| `release_zip` | string | yes | no | none | File name of the bc-dataset release zip scanned. Added in 1.1.0. | `"bc-dataset-en-15.6.1.zip"` |
 | `release_zip_sha256` | string or null | yes | yes | none | SHA-256 of that zip, so a reader can check they scan the same file; null when a folder was scanned. Added in 1.1.0. | `"b94acba26486a9bf2dc7b292a4416307f88acc0169a24c4cf8309815...` |
 | `scanned_utc` | string | yes | no | utc | When the scan ran, ISO 8601 UTC. | `"2026-10-23T13:40:00Z"` |
 | `schema_version` | string | yes | no | none | Version of this schema, SemVer. | `"1.0.0"` |
@@ -234,18 +234,18 @@ What bc-calc returns for one calculation: the value, how it was obtained, how we
 | `independence_unproven` | boolean | yes | no | none | True when status is cross-checked but the agreeing sources are not shown to be independent of each other (shown to people as cross-checked*). Always false for other statuses. Added in result schema 1.1.0. | `true` |
 | `input_source` | object or null | yes | yes | none | Where the query's inputs were read from (CLAUDE.md A2). Set by the bc-dataset loader; null or absent for inputs typed by hand. | `null` |
 | `input_source.builder_version` | string or null | yes | yes | none | Version of the dataset builder, when known. | `"0.1.0"` |
-| `input_source.column_independence_unproven` | object | no | no | none | The same columns as column_status. True when bc-dataset labels the column cross-checked but its sources are not shown to be independent of each other (shown to people as cross-checked*). bc-dataset 1.0.0 cross-checks its columns with BCU and battlecatsinfo, so every cross-checked column is true unless a later release says otherwise in a per-column independence_unproven field (docs/DECISIONS.md D41). Added in query and result schema 1.1.0. | `{"unit_form_stats.hp": true}` |
+| `input_source.column_independence_unproven` | object | no | no | none | The same columns as column_status. True when bc-dataset labels the column cross-checked but its sources are not shown to be independent of each other (shown to people as cross-checked*). Read from the per-column independence_unproven field of bc-dataset's _columns table (table schema 1.2.0 and later; only an explicit false clears it). Inputs without that field count every cross-checked column as true (docs/DECISIONS.md D41). In bc-dataset f48d1eb the cross-checked columns rest on Battle Cats Ultimate and bc-dataset's wiki sample, whose independence is not shown, so they are true. Added in query and result schema 1.1.0. | `{"unit_form_stats.hp": true}` |
 | `input_source.column_status` | object | yes | no | none | Each dataset column used, as table.column, with the suite verification label bc-dataset gives it in its _columns table. | `{"unit_form_stats.hp": "cross-checked"}` |
 | `input_source.dataset` | string | yes | no | none | Name of the dataset the inputs were read from. | `"bc-dataset"` |
 | `input_source.dataset_repo` | string | yes | no | none | Repository of that dataset. | `"https://github.com/ASM-21/bc-dataset"` |
 | `input_source.dataset_schema_version` | string | yes | no | none | schema_version of the dataset's tables. | `"1.0.0"` |
-| `input_source.game_version` | string | yes | no | none | Game version of the data, as the dataset publishes it. | `"14.7.0"` |
-| `input_source.origin` | string | yes | no | none | File or folder name the tables were read from (no directories, so results stay comparable between machines). | `"bc-dataset-en-14.7.0.zip"` |
+| `input_source.game_version` | string | yes | no | none | Game version of the data, as the dataset publishes it. | `"15.6.1"` |
+| `input_source.origin` | string | yes | no | none | File or folder name the tables were read from (no directories, so results stay comparable between machines). | `"bc-dataset-en-15.6.1.zip"` |
 | `input_source.partial` | boolean | yes | no | none | True when a table has fewer rows than the dataset's _versions table lists, for example a committed sample. | `false` |
 | `input_source.region` | string | yes | no | none | Region code of the data. | `"en"` |
 | `input_source.retrieved_utc` | string or null | yes | yes | utc | When the dataset fetched its upstream, ISO 8601 UTC. | `"2026-10-22T21:43:35Z"` |
-| `input_source.source_commit` | string or null | yes | yes | none | Upstream commit the dataset was built from. | `"ce139aac2d644ecca895e90fc1151f8f1729ae74"` |
-| `input_source.source_name` | string or null | yes | yes | none | The dataset's own upstream source. | `"BCData (fieryhenry), GitHub copy"` |
+| `input_source.source_commit` | string or null | yes | yes | none | Upstream commit the dataset was built from. | `"8644713249966c10a880e056c2f3e58fe21cd4a3"` |
+| `input_source.source_name` | string or null | yes | yes | none | The dataset's own upstream source. | `"BCData (fieryhenry), Forgejo"` |
 | `input_source.source_repo` | string or null | yes | yes | none | Repository of that upstream source. | `"https://github.com/fieryhenry/BCData"` |
 | `input_source.tables` | object | yes | no | none | Each dataset table read, with the SHA-256 of its CSV file as read. | `{"units": "0000000000000000000000000000000000000000000000...` |
 | `notes` | array | yes | no | none | Plain remarks, such as abilities that were ignored and why, and anything the caller stated. | `[]` |

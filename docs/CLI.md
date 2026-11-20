@@ -67,7 +67,7 @@ $ bc-calc burst --dataset fixtures/bc-dataset-sample-en --unit 2 --form 0 --leve
 >     --enemy 4 --plain-enemy
 unit 2 form 0: level 20 (base 20, plus 0); treasures attack 300, health 300, fruit 0 for every trait
 against Pigge (traits: red)
-input: bc-dataset en 14.7.0 (from bc-dataset-sample-en; upstream BCData (fieryhenry), GitHub copy at ce139aac2d64); partial tables (a sample)
+input: bc-dataset en 15.6.1 (from bc-dataset-sample-en; upstream BCData (fieryhenry), Forgejo at 864471324996); partial tables (a sample)
 
 result        value  unit    status         basis
 burst damage    450  damage  single-source  derived

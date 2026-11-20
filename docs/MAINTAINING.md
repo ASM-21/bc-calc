@@ -118,6 +118,8 @@ Generated files and their checks (all part of `make verify`):
 | `schemas/*.schema.json` | `make schemas-gen` (tools/gen_schemas.py; never edit the schema files by hand) | `schemas-gen-check` |
 | docs/DATA_DICTIONARY.md | `make dictionary` | `dictionary-check` |
 | docs/FORMULAS.md, docs/formulas/*.md, the table in docs/ACCURACY.md | `make formula-docs` (tools/formula_docs.py) | `formula-docs-check` |
+| `fixtures/bc-dataset-sample-en/` | `make sample` (tools/vendor_sample.py: a byte copy of docs/inputs/bc-dataset/samples/en/ plus its PROVENANCE.json) | `sample-check` |
+| `tests/wiki/W0022.json` to `W0034.json` | `python tools/wiki_cycle_cases.py --dataset <en zip> --write` (needs a release zip; refuses if a row no longer matches the page) | `wiki-cases-check` |
 | `tests/regression/` | `make regression` (tools/regression.py) | `regression-check` |
 | `tests/vectors/vectors.json` | `make vectors` (tools/export_vectors.py) | `vectors-check` |
 | Claim markers | `make claims` | `claims-check` |
@@ -126,7 +128,7 @@ Order after a change to a formula or the registry: `make regression` (only if th
 
 Other maintenance:
 
-- New bc-dataset release: see docs/FIRST_RUN_CHECKLIST.md items 11 and 12, then `python tools/readings_scan.py <zip>` per region and `make claims`. The vendored sample in `fixtures/bc-dataset-sample-en/` changes only on purpose; update its PROVENANCE.json with the new hashes.
+- New bc-dataset inputs (a new snapshot in docs/inputs/bc-dataset/): `make sample`, then `make regression` (only the input labels and hashes should change; compare the recorded values before committing), `make formula-docs`, and with the release zips `python tools/readings_scan.py <zip>` per region, `python tools/wiki_cycle_cases.py --dataset <en zip> --write`, `python docs/audit/recheck_candidates.py tests/golden/CANDIDATES.md <en zip>`, `BC_DATASET_RELEASE_ZIP=<zip> make test`, then `make claims` and `make verify`. docs/FIRST_RUN_CHECKLIST.md items 11 and 12 say what to watch for. Wherever data values are shown or shipped, keep the BCData credit (docs/DECISIONS.md D51).
 - A golden case: docs/CONTRIBUTING_GOLDEN.md (`tools/new_golden.py`).
 - BCU values: docs/CROSSCHECK_BCU.md (`tools/compare_reference.py`).
 - A new wiki read: add an S3 source to `src/bc_calc/formulas.json` with the permanent revision link, then `python tools/stable_json.py --write src/bc_calc/formulas.json` and `make formula-docs claims`. Change a status only as docs/DECISIONS.md D36 allows.

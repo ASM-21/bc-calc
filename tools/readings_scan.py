@@ -13,7 +13,7 @@ file through `make claims`. The release zip is not committed; the summary
 records which tables it was made from.
 
 Examples:
-  python tools/readings_scan.py path/to/bc-dataset-en-14.7.0.zip
+  python tools/readings_scan.py path/to/bc-dataset-en-15.6.1.zip
   python tools/readings_scan.py a.zip b.zip --out-dir /tmp/scans
 
 Exit codes: 0 ok, 2 the dataset could not be read.

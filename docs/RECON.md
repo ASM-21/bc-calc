@@ -301,3 +301,35 @@ Read by the suite orchestrator through Andrew's Chrome, read-only, /wiki/ pages 
 The attack-cycle rule equals bc-calc's: with t = 2x, last foreswing + max(t - 1, backswing); for x = 0, max(-1, backswing) = max(0, backswing) because backswing is never negative. The page's two worked examples (Bahamut Cat: foreswing 121, TBA stat 240, animation 151, cycle 600; Awakened Bahamut Cat: hits at 5, 10 and 20, TBA 0, animation 93, cycle 93) and eleven cat-page cycles are wiki cases W0022 to W0034. For each, bc-dataset b584f08's en row has the page's foreswings and a time between attacks equal to the page's cooldown plus 1 (or 0), and bc-calc gives the page's cycle. The page also says other tools use 2x as the cooldown; bc-calc and bc-dataset store 2x and subtract the 1 in the interval.
 
 `hit_timing` (each hit lands at its foreswing from the attack start) fits the Awakened Bahamut example but the page does not state it as a rule, so it stays single-source.
+
+## 13. Live data (2026-11-19)
+
+The orchestrator copied bc-dataset f48d1eb into docs/inputs/bc-dataset/ (3216dbf): en, kr and tw 15.6.1 and jp 15.7.2, built in GitHub Actions from BCData on fieryhenry's Forgejo at 8644713 (retrieved 2026-11-12), table schema 1.3.3, registry schema 1.3.0. Before: bc-dataset b584f08, en, kr and tw 14.7.0 and jp 15.0.0 from BCData's GitHub copy at ce139aa. The dev-only zips were checked against PROVENANCE.json and LATEST.json (same SHA-256). Credit: game data sourced from BCData (https://git.battlecatsmodding.org/fieryhenry/BCData) which is hosted by fieryhenry (https://codeberg.org/fieryhenry).
+
+Column labels. bc-dataset now counts its wiki sample as a second source with the asterisk (its D-54 to D-56): 20 registry columns are `cross-checked` with `independence_unproven` true. Six of them are among the 61 bc-calc reads: `unit_form_stats.hp`, `attack_1_damage`, `foreswing_frames`, `time_between_attacks_frames`, and `enemy_stats.hp`, `attack_1_damage`. The other 55 are `single-source`. The `_columns` tables of all four zips give the same labels and flags as the committed registry copy, and bc-dataset's new `verification_shown` column says `cross-checked*` for exactly those six. bc-calc's JSON results carry `"cross-checked"` with `true` for them (D52).
+
+Readings scans (`tools/readings_scan.py`, treasures 0 and 300; summaries in docs/scans/):
+
+| Count | en 14.7.0 -> 15.6.1 | jp 15.0.0 -> 15.7.2 | kr 14.7.0 -> 15.6.1 | tw 14.7.0 -> 15.6.1 |
+|---|---|---|---|---|
+| Forms | 2,062 -> 2,155 | 2,080 -> 2,153 | 2,063 -> 2,157 | 2,062 -> 2,154 |
+| Stat calculations | 896,150 -> 937,998 | 902,950 -> 942,750 | 895,890 -> 938,398 | 895,150 -> 937,798 |
+| Readings disagree | 7,924 -> 8,226 | 7,910 -> 8,300 | 7,918 -> 8,226 | 7,910 -> 8,226 |
+| Share | 0.88% -> 0.88% | 0.88% -> 0.88% | 0.88% -> 0.88% | 0.88% -> 0.88% |
+| Forms with a disagreement | 556 -> 576 | 554 -> 580 | 556 -> 576 | 555 -> 576 |
+| Burst answered | 1,201 -> 1,230 | 1,228 -> 1,227 | 1,201 -> 1,232 | 1,201 -> 1,229 |
+| Burst refused: unmodeled ability | 750 -> 811 | 745 -> 816 | 750 -> 811 | 750 -> 811 |
+| Burst refused: needs per-hit flags | 111 -> 114 | 107 -> 110 | 112 -> 114 | 111 -> 114 |
+| Burst refused: readings disagree | 0 -> 0 | 0 -> 0 | 0 -> 0 | 0 -> 0 |
+
+The counts grow with the forms; the share does not move. jp now has fewer forms than en, kr and tw. bc-dataset changed its form rules in between: forms are counted from nyankoPictureBookData.csv (its D-60, D-66), and units that only copy the Cat's values are left out, more of them in jp (unit_id 497 to 500 and 740 to 745) than elsewhere (its D-61, D-66; docs/inputs/bc-dataset/ID_SCHEME.md).
+
+Abilities. The registry lists the same 47 cat and 35 enemy ability keys as before, with the same raw cells. The live zips give the forms with an ability bc-calc does not model as 853 in en, kr and tw and 856 in jp; by number of forms in en: zombie_killer 217, weaken 200, barrier_breaker 84, wave 69, strengthen 63, colossus_slayer 57, dodge 56, savage_blow 52, surge 49, behemoth_slayer and shield_pierce 44, curse 42, mini_wave 38, eva_killer 34, sage_slayer 31, attacks_only 27, explosion 25, witch_killer 21, mini_surge 13, metal_killer 11, soulstrike 10, metal 6, counter_surge 5, base_destroyer 1. (The scan's 811 is 42 fewer than 853 because those 42 forms also have critical, and a burst refuses them first for critical's per-hit flags.) Every one of these keys also had carriers in the older raw data (BCData's GitHub copy, en, kr and tw 14.7.0 and jp 15.0.0, by the registry's own presence rules), so no ability bc-calc does not model is new in 15.x. Unit file cells 117 and 118, new in 15.6.0, are not published and their meaning is unknown (bc-dataset OQ-33; here Q25).
+
+Wiki cases. W0001 to W0021 (Level-up worked examples) take every input from the page, so the data cannot change them; the inputs the page states also match the live en 15.6.1 rows (Metal Cat 200 form 0 health 1, Vaulter Cat 307 form 0 health 450, Ramen Cat 148 form 2 health 1050 with growth 20% to level 70, 10% to 90, then 5%, Gacha Cat 558 form 0 health 1500 and attack 1 with growth 20, 20, 60, 120, 180, Bahamut Cat 25 form 0 health 1500 and attack 5000), and Tank Cat's cap is still 20+90 (unit 1). W0022 to W0034 (attack cycle) are rebuilt from the en 15.6.1 rows by `tools/wiki_cycle_cases.py`: the rows are the same as in 14.7.0 (in all four regions, apart from localized names), and all 13 still give the wiki's cycle. No wiki case changed its result.
+
+Golden candidates. tests/golden/CANDIDATES.md rechecked on the en 15.6.1 zip: all 30 rows within their caps, same answered or refused outcome. Unit 449 is renamed in the game's en name file: form 0 "Headmistress Jeanne" to "Jeanne", form 1 "Headmistress Jeanne ψ" to "Jeanne, type ψ" (C24), with the same stats (3200 health, 660 attack); a third form, "Divine Jeanne ψ", is new. The wiki's page title for the unit is Jeanne_(Legend_Rare_Cat) (captures/2026-11-09-wiki-checks.md), which agrees.
+
+Vendored sample and regression. The sample is now the first rows of each en 15.6.1 table (`tools/vendor_sample.py`). The 200 regression cases have the same queries and the same recorded values and errors; only their input source moved. The 37 reference cases are battlecatsinfo's values at 4baf8c1 with inputs from BCData's GitHub copy, not bc-dataset rows, so they stay as recorded.
+
+Nothing in the new data looked wrong for bc-calc's purposes.

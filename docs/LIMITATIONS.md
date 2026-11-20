@@ -20,6 +20,7 @@ Sources, statuses and open questions are in `src/bc_calc/formulas.json` and docs
 | Attack interval without an animation length | DPS and attack interval raise unless the caller supplies the animation length or the interval. | No reachable data source has the attack animation length yet (Q3, D6 and D10). |
 | Full battle simulation | Not attempted. | DPS assumes the cat attacks without interruption: no walking, knockback, waves, surges or other battle events. |
 | Talent orbs, combos and Cat Base upgrades on stats | Not inputs. | Not v1. |
+| Unit file cells 117 and 118 (rows of 118 and 119 cells from game version 15.6.0) | Not read and not known. If one of them holds something that changes damage or timing, bc-calc cannot raise for it, because bc-dataset does not publish them and so bc-calc cannot tell which forms have them. | Nobody has sourced their meaning (Q25; bc-dataset OQ-33). |
 
 ## Values bc-calc does not get from bc-dataset (raise until you state them)
 
@@ -55,4 +56,4 @@ The same holds for cat abilities that only protect the cat or give money: the im
 
 ## The data itself
 
-bc-calc's real data is bc-dataset's: en, kr and tw 14.7.0 and jp 15.0.0, built from BCData's GitHub copy, about a year behind the live game (Q14). A unit added or changed since then is missing or out of date. bc-calc does not check bc-dataset's values; bc-dataset's own column labels travel with each result.
+bc-calc's real data is bc-dataset's: en, kr and tw <!-- claim:inputs-kr-version -->15.6.1<!-- /claim --> and jp <!-- claim:inputs-jp-version -->15.7.2<!-- /claim -->, built from BCData on fieryhenry's Forgejo, the newest versions BCData held when bc-dataset built them. The game can be a version ahead (Q14); a unit added or changed since then is missing or out of date. bc-calc does not check bc-dataset's values; bc-dataset's own column labels travel with each result.
