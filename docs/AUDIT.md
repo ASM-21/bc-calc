@@ -1,5 +1,29 @@
 # Stage 3 audit: bc-calc
 
+## Post-audit changes after the delta audit
+
+Made after the last audited commit, 9052678 (the delta audit's record of its final fresh-clone run, below), by the orchestrator and by build sessions. **Not audited.** A delta audit should cover 9052678..HEAD.
+
+| Commit | By | Change | Checked by |
+|---|---|---|---|
+| 8fee1a3 | build session, 2026-11-11 | Wiki checks of 2026-11-11 (D48): `level_total`, `frame_rate`, `attack_interval`, `backswing`, `tba_frames` become `cross-checked*` with the wiki; Q10 closed, Q17 still open; 13 attack-cycle wiki cases W0022 to W0034 (then on bc-dataset b584f08 rows); D49 answers D47. Status counts: cross-checked* 12, single-source 19. | wiki tier; registry tests |
+| 3216dbf | orchestrator, 2026-11-19 | docs/inputs/bc-dataset/ replaced by a snapshot of bc-dataset f48d1eb: live data, en, kr and tw 15.6.1 and jp 15.7.2, from BCData on Forgejo at 8644713; table schema 1.3.3; 20 registry columns `cross-checked*` from bc-dataset's wiki sample. | inputs' PROVENANCE.json hashes |
+| 4fbfc9a | build session, 2026-11-19 | Vendored sample refreshed by the new `tools/vendor_sample.py` (`make sample-check` in verify); 200 regression cases re-recorded (same queries, values and errors; only input source); formula pages take the sample's version and carry the BCData credit; version-bound tests read LATEST.json; new dev-zip test against bc-dataset's `verification_shown`. | `sample-check`, `regression-check`, `formula-docs-check`; tests |
+| 2bd708f | build session, 2026-11-19 | Readings scans on the four live dev-only zips (docs/scans/; en forms 2,062 -> 2,155, readings disagree 7,924 -> 8,226, share 0.88% unchanged); W0022 to W0034 rebuilt from en 15.6.1 rows by the new `tools/wiki_cycle_cases.py` (`make wiki-cases-check` in verify), all 13 still agree; CANDIDATES.md rechecked (30 of 30 same outcome; C24 renamed with the data). | scan schema; `wiki-cases-check`; claims |
+| 20388eb | build session, 2026-11-19 | Docs, schemas and claims on the live data (D50 to D53): ACCURACY's input-data paragraph (6 input columns `cross-checked*`, 55 `single-source`), data versions as claims, Q3, Q14, new Q25 (unit file cells 117 and 118), LIMITATIONS, RECON section 13, schema examples, NOTICE (Forgejo BCData row, newer wiki revisions), checklists, CHANGELOG; BCData credit in every place data is shown or shipped, kept by tests/unit/test_credit.py. | claims (67 markers, 10 caveats); examples; tests |
+| the commit adding this section (`git log -1 -- docs/AUDIT.md`) | build session, 2026-11-19 | This section and docs/PROGRESS.md. | docs only |
+
+No formula, status or result changed in these commits: formula counts are cross-checked* 12 and single-source 19 since 8fee1a3, and every regression value, wiki case and candidate outcome is the same on the live data. What a delta audit should look at first:
+
+1. D48's five relabels and the 13 attack-cycle cases against the page values in docs/RECON.md section 12 (the wiki is blocked from the sandbox; the readings came through Andrew's browser).
+2. The six `cross-checked*` input columns (D52): `_columns` of each live zip against docs/inputs/bc-dataset/columns.yml, and a `--json` result's `input_source`.
+3. The two new tools (`tools/vendor_sample.py`, `tools/wiki_cycle_cases.py`) and that `make verify` really fails when the fixture or a wiki case drifts.
+4. The scan numbers, by rerunning `tools/readings_scan.py` on the dev-only zips listed in docs/inputs/bc-dataset/PROVENANCE.json (`release_assets_dev_only`).
+5. That the BCData credit appears in the maintainer's words wherever data values are shown or shipped (D51), and whether CLI output should carry it too.
+6. Q25: whether anything about the new unit file cells can be sourced.
+
+Resume prompt for that audit: "Read CLAUDE.md completely, then docs/SPEC.md, docs/PROGRESS.md and docs/AUDIT.md. Run a delta audit of every commit after 9052678 (listed in docs/AUDIT.md, 'Post-audit changes after the delta audit'), as a fresh session that did not make them: treat each claim as unverified, re-derive at least 10 seeded outputs from the live dev-only zips and from raw sources where reachable, read docs/DECISIONS.md D48 to D53 only after checking the changes, fix in place with tests, and record the result at the top of docs/AUDIT.md. Do not push or retag; the local v0.1.0 tag stays on fb48e7f until launch (D49)."
+
 ## Delta audit: post-audit changes
 
 Run on 2026-11-05 and 2026-11-06 by a fresh session that did not build or audit this repo. Scope: every change after the Stage 3 audit, 5abfd82..fb48e7f (MA1 JSON flag b10af37; MA3 relabel 0cc258a; column flags ac041a9; Q19, mi7, mi8 e28bae1; bc-dataset 04eb5bc inputs db4f8ad and 53f5284; the first release commit 06d6b3c; bc-dataset b584f08 inputs f9b472f; the battlecatsinfo relabel D43, D44, D45 and the release commit fb48e7f). Every claim about those changes was treated as unverified. docs/DECISIONS.md and docs/PROGRESS.md were read only at step 5. The audit started at 06d6b3c, was stopped by a usage limit, and was restarted from a fresh clone of fb48e7f; both passes are reported.

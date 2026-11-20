@@ -13,6 +13,7 @@ Status: STAGE 3 COMPLETE
 - 2026-11-05: battlecatsinfo confirmed its formulas mostly came from BCU (issue 50): 14 formulas to single-source, 7 stay cross-checked* (D43); bc-dataset b584f08 inputs taken in; v0.1.0 re-tagged locally on the release commit (not published).
 - 2026-11-06: delta audit of everything after 5abfd82 (docs/AUDIT.md, "Delta audit: post-audit changes"). Verdict: ship after the listed fixes, all committed. Blockers 0, major 1, minor 14. 30 of 30 seeded outputs (seeds 20261105, 20261106) match. The v0.1.0 tag stays on fb48e7f and no longer points at the latest commit; retagging is for the orchestrator. Open: push only after bc-dataset publishes (MA4), MA5, D47 confirmation, wiki page history (HUMAN_VERIFICATION step 10).
 - 2026-11-11: wiki checks recorded (D48): level_total, frame_rate, attack_interval, backswing and tba_frames now cross-checked* (BCU plus the wiki); Q10 closed; Q17 checked and still open; 13 wiki attack-cycle cases. D49 answers D47 (the v0.1.0 tag moves to the final verified commit at launch; it stays on fb48e7f until then).
+- 2026-11-19: live data taken in (bc-dataset f48d1eb inputs: en, kr and tw 15.6.1, jp 15.7.2, from BCData on Forgejo; D50 to D53). Rerun on it: vendored sample (new `tools/vendor_sample.py`), 200 regression cases (no value changed), formula pages, readings scans of all four regions (en forms 2,062 -> 2,155, readings disagree 7,924 -> 8,226, share 0.88% unchanged), the 13 attack-cycle wiki cases (new `tools/wiki_cycle_cases.py`; all agree), the 30 golden candidates (same outcomes; C24 renamed with the data). 6 of the 61 input columns are now `cross-checked*` in bc-dataset, 55 `single-source`; JSON shows them as `"cross-checked"` with true. No ability is new in 15.x; unit file cells 117 and 118 are unknown (Q25). BCData credit added wherever data is shown or shipped (D51). Commits 4fbfc9a, 2bd708f, 20388eb and the one recording this; all listed in docs/AUDIT.md, "Post-audit changes after the delta audit" (not audited). The local v0.1.0 tag stays on fb48e7f (D49).
 - The Stage 2 notes below are kept as written. Its acceptance items 2, 5 and 6 were partly met when audited (docs/AUDIT.md step 2).
 
 ## Stage 2 record
@@ -52,9 +53,10 @@ Stretch items (JavaScript port, talents, combos): not started.
 
 ## Blockers
 
-- bc-dataset has published no release; bc-calc's full-data scans used the dev-only dry-run zips (never committed).
-- battlecats.miraheze.org is blocked from this sandbox; the wiki pass came through Andrew's browser.
+- bc-dataset has published no release; bc-calc's full-data scans used dev-only zips (never committed). bc-dataset's own delta audit of its live-data changes has not run (docs/inputs/bc-dataset/PROVENANCE.json).
+- battlecats.miraheze.org, codeberg.org and git.battlecatsmodding.org are blocked from this sandbox; wiki reads come through Andrew's browser.
+- The changes after 9052678 are not audited (docs/AUDIT.md).
 
 ## Resume prompt
 
-"Read CLAUDE.md completely, then docs/SPEC.md and docs/PROGRESS.md. Run Stage 3: the independent audit defined in your prompt."
+"Read CLAUDE.md completely, then docs/SPEC.md, docs/PROGRESS.md and docs/AUDIT.md. Run a delta audit of every commit after 9052678 (listed in docs/AUDIT.md, 'Post-audit changes after the delta audit'), as a fresh session that did not make them: treat each claim as unverified, re-derive at least 10 seeded outputs from the live dev-only zips and from raw sources where reachable, read docs/DECISIONS.md D48 to D53 only after checking the changes, fix in place with tests, and record the result at the top of docs/AUDIT.md. Do not push or retag; the local v0.1.0 tag stays on fb48e7f until launch (D49)."
