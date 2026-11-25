@@ -11,7 +11,9 @@ from bc_calc.dataset import BCDATA_CREDIT
 from tests.corpus import ROOT
 
 SHOWN = ["README.md", "NOTICE", "docs/DATASET.md", "docs/ACCURACY.md", "docs/RECON.md",
-         "tests/golden/CANDIDATES.md"]
+         "tests/golden/CANDIDATES.md",
+         # Delta audit 2: these show data values too (example output; the self-check's rows).
+         "docs/CLI.md", "docs/SELF_CHECK.md"]
 
 
 def test_the_credit_is_the_maintainers_wording():
@@ -41,3 +43,26 @@ def test_shipped_rows_carry_the_credit():
         case = json.loads(path.read_text(encoding="utf-8"))
         if case["query"].get("input_source"):
             assert BCDATA_CREDIT in case["inputs_from"], path.name
+
+
+def test_notice_lists_every_wiki_revision_bc_calc_uses():
+    """Delta audit 2: NOTICE said "the eleven cat pages" for ten pages (Madoka Cat has two
+    forms). Every wiki revision a formula cites must be named in NOTICE, and the count of cat
+    pages behind the attack-cycle wiki cases must be right."""
+    import re
+
+    notice = (ROOT / "NOTICE").read_text(encoding="utf-8")
+    formulas = json.loads((ROOT / "src" / "bc_calc" / "formulas.json").read_text(encoding="utf-8"))
+    for formula in formulas["formulas"]:
+        for source in formula["sources"]:
+            if source["tier"] == "S3":
+                oldid = re.search(r"oldid=(\d+)", source["url"]).group(1)
+                assert oldid in notice, (formula["id"], oldid)
+    pages = set()
+    for path in sorted((ROOT / "tests" / "wiki").glob("W*.json")):
+        url = json.loads(path.read_text(encoding="utf-8"))["revision_url"]
+        title = re.search(r"title=([^&]+)&", url).group(1)
+        if title not in ("Level-up", "Attack_Timings"):
+            pages.add(title)
+    words = {10: "ten", 11: "eleven", 12: "twelve"}
+    assert f"the {words[len(pages)]} cat pages" in notice

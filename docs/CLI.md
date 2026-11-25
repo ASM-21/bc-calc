@@ -1,6 +1,6 @@
 # Command line
 
-`bc-calc` has five commands. Each has `--help` with two copy-paste examples. The examples on this page run against the small real sample that ships with the repo (`fixtures/bc-dataset-sample-en`); for every unit and enemy, pass a bc-dataset release zip to `--dataset` (docs/DATASET.md).
+`bc-calc` has five commands. Each has `--help` with two copy-paste examples. The examples on this page run against the small real sample that ships with the repo (`fixtures/bc-dataset-sample-en`); for every unit and enemy, pass a bc-dataset release zip to `--dataset` (docs/DATASET.md). Credit for the data in the examples: game data sourced from BCData (https://git.battlecatsmodding.org/fieryhenry/BCData) which is hosted by fieryhenry (https://codeberg.org/fieryhenry).
 
 bc-calc never asks for, stores or sends transfer codes, confirmation codes or any account data.
 
