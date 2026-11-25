@@ -141,7 +141,6 @@ CLAIMS["input-columns-cross-checked"] = lambda: str(_input_columns()["cross-chec
 CLAIMS["input-columns-single-source"] = lambda: str(_input_columns()["single-source"])
 CLAIMS["input-columns-other"] = lambda: str(_input_columns()["other"])
 CLAIMS["input-columns-cross-checked-star-names"] = lambda: _input_columns_named("cross-checked*")
-CLAIMS["input-columns-cross-checked-names"] = lambda: _input_columns_named("cross-checked")
 
 def _inputs_version(region: str):
     """Game version of the region in the bc-dataset inputs (docs/inputs/bc-dataset/LATEST.json)."""

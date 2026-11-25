@@ -127,6 +127,10 @@ def _sample_queries() -> dict[str, tuple[dict[str, Any], str]]:
         "critical": ({**base, "quantity": "burst", "enemy": dict(red, traits=[]),
                       "cat": with_ability(cat0, "critical", chance=50),
                       "levels": {"base": 10, "plus": 0}}, synthetic),
+        "critical_hit": ({**base, "quantity": "hit_damage", "enemy": dict(red, traits=[]),
+                          "cat": with_ability(cat0, "critical", chance=50), "critical": True,
+                          "levels": {"base": 10, "plus": 0}}, synthetic
+                         + " The hit is asked for as a critical hit (`critical: true`)."),
         "metal": ({**base, "quantity": "hit_damage", "cat": cat0, "enemy": metal,
                    "levels": {"base": 10, "plus": 0}}, real
                   + " The enemy is hypothetical: only its metal trait is used."),
@@ -137,7 +141,7 @@ def _sample_queries() -> dict[str, tuple[dict[str, Any], str]]:
 # Which example shows each formula best (the first query whose steps use it).
 PREFERRED = {
     "massive_attack": "massive", "insane_attack": "insane", "resistant_defense": "resistant",
-    "insanely_tough_defense": "insanely_tough", "critical_hit": "critical",
+    "insanely_tough_defense": "insanely_tough", "critical_hit": "critical_hit",
     "expected_critical": "critical", "metal_hit": "metal", "strong_defense": "taken_strong",
     "damage_taken": "taken_strong", "attack_interval_supplied": "dps_supplied",
     "enemy_attack": "enemy_attack",

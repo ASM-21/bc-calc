@@ -57,6 +57,11 @@ Breaking changes to outputs or schemas happen only in major versions.
 
 ### Fixed
 
+- Stage 3 audit mi6: the `critical_hit` page had no worked example; it now
+  shows a real row's hit doubled as a critical hit (55 to 110).
+- Stage 3 audit mi10: 15 claim producers were unused, so every `make verify`
+  printed warnings. ACCURACY now shows the per-region refusal counts they
+  produce; one unused producer is removed.
 - Delta audit: refusal messages, the `--plain-enemy` note and help, the query
   schema and the docs said bc-dataset does not publish enemy abilities or
   star values. bc-dataset publishes both from its b584f08 build; bc-calc

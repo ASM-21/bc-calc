@@ -30,7 +30,23 @@ truncate
 
 ## Worked example
 
-No worked example: no example query reaches this formula.
+Inputs: real bc-dataset rows from the vendored sample, plus a SYNTHETIC ability added to a form that does not have it, because no form in the committed sample has this ability. The arithmetic is real; the unit is not. Credit for the real rows: game data sourced from BCData (https://git.battlecatsmodding.org/fieryhenry/BCData) which is hosted by fieryhenry (https://codeberg.org/fieryhenry). The hit is asked for as a critical hit (`critical: true`).
+
+Query: `hit_damage` (critical_hit). Steps up to this formula, as `bc-calc explain` prints them:
+
+```text
+1. Level used for scaling [level_total]: base_level = 10, plus_level = 0 -> 10
+2. Level multiplier [level_multiplier]: level = 10, growth_pct = 20,20,20,20,20,20,10,10,10,10,10,10,10,10,10,10,10,10,10,10 -> 2.8
+3. Base attack times level multiplier, rounded half up [rule_round_half_up]: base_attack = 8, level_multiplier = 2.8, product = 22.4 -> 22
+   note: readings agree: exact, BCU 32-bit, battlecatsinfo 64-bit
+4. Attack treasure factor [treasure_factor]: treasure = 300 -> 2.5
+5. Attack times treasure factor, truncated [rule_truncate]: level_attack = 22, treasure_factor = 2.5, product = 55 -> 55
+   note: readings agree: exact, BCU 32-bit, battlecatsinfo 64-bit
+6. Cat attack, hit 0 [cat_attack]: hit_index = 0, attack = 55 -> 55
+7. Critical hit: damage times 2, truncated [critical_hit]: damage = 55, factor = 2 -> 110
+   note: readings agree: exact, BCU 64-bit
+```
+
 ## Sources
 
 - S2, Battle Cats Ultimate (BCU_java_util_common) (licence unverified): [`battle/attack/AtkModelEntity.java` lines 282-283](https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/battle/attack/AtkModelEntity.java#L282-L283) at `8920447e`. Critical multiplier set to 200 (percent).
