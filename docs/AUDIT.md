@@ -167,6 +167,8 @@ After the audit commits, from a new clone (results recorded below the line when 
 
 ---
 
+At adfdaf7, from two new clones: `make verify` passed under Python 3.13.18 and under 3.12.3 (ruff clean; pytest 650 passed, 4 skipped; 9 schemas and 278 data files; sample-check, wiki-cases-check 13, regression 200, vectors, 31 formula pages, data dictionary; claims 74 markers and 10 caveats with 15 unused-producer warnings; examples 10 commands), and `make ship-check` printed "ship-check: ok, ready to ship" under both. The `dev_zip` tests passed from the new clone with the en and jp zips. The only commit after adfdaf7 adds this paragraph.
+
 ## Post-audit changes after the delta audit
 
 Made after the last audited commit, 9052678 (the delta audit's record of its final fresh-clone run, below), by the orchestrator and by build sessions. **Not audited.** A delta audit should cover 9052678..HEAD.
