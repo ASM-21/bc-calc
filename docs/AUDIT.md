@@ -1,5 +1,172 @@
 # Stage 3 audit: bc-calc
 
+## Delta audit 2: 9052678..HEAD (live data)
+
+Run from 2026-11-20 to 2026-11-25 by a fresh session that did not build or audit this repo; usage limits stopped it twice and it resumed each time from the same scratch state. Scope: every commit after 9052678 up to 30d451b: 8fee1a3 (wiki checks, D48, D49), 3216dbf (bc-dataset f48d1eb inputs), 4fbfc9a (vendored sample, regression re-record), 2bd708f (scans, wiki cases, candidates), 20388eb (docs, schemas, claims, credit; D50 to D53), 30d451b (the post-audit list below). Every "done", "verified", "matches" and "passes" in those commits was treated as unverified. docs/DECISIONS.md and docs/PROGRESS.md were read only at step 6. Sources: the four dev-only zips in docs/inputs/bc-dataset/PROVENANCE.json (`release_assets_dev_only`); Battle Cats Ultimate BCU_java_util_common at 8920447e and battlecatsinfo at 4baf8c1b (partial clones); BCData's GitHub copy at ce139aac (sparse clone of `14.7.0en` and `15.0.0jp` unit files); the orchestrator's wiki readings in the suite's captures/2026-11-06-wiki-checks.md and captures/2026-11-09-wiki-checks.md, checked for internal consistency only (the wiki is blocked from the sandbox).
+
+### Summary
+
+Verdict: **ship after the listed fixes.** The fixes are committed (below). Every number checked holds on the live data: 28 of 28 re-derived records agree with bc-calc (26 seeded, seed 20261125, plus two rounding-boundary refusals), the scans rerun on all four zips give the committed counts, the 13 attack-cycle cases match the pages, the zips and the raw 14.7.0 rows, and the 200 regression values and queries are unchanged since 9052678. The problems were in what the text says about the wiki sources added by D48 and in where the BCData credit appears.
+
+| Severity | Found | Fixed | Left open |
+|---|---|---|---|
+| Blocker | 0 | 0 | 0 |
+| Major | 0 | 0 | 0 |
+| Minor | 9 | 8 (2 in part) | 1, plus 2 open parts; reasons below |
+
+Top risks:
+
+1. The five D48 relabels rest on one reading of the wiki, through the orchestrator's capture. For `frame_rate`, `level_total` and `attack_interval` the page states the rule; for `tba_frames` and `backswing` it implies it (the cooldown is given as 2x - 1, the cycle in two forms). Under a stricter reading those two stay `single-source` and the table reads 10 and 21, not 12 and 19 (d2-mi3; Andrew's call, D48).
+2. Unchanged from the earlier audits: nothing is verified in game, every full result is `single-source`, and bc-dataset has published no release (MA4, MA5).
+3. The wiki source records name page sections that the captures do not record (d2-mi9): a provenance detail, not a number, that only a browser can settle.
+
+### Step 1 and 2: fresh clone
+
+- At 30d451b, from a new clone in the scratch folder: `make verify` passed under Python 3.13.18 and under 3.12.3 (ruff clean; pytest 644 passed, 4 skipped: the two template-only ship-check tests and two `dev_zip` tests; 9 schemas and 278 data files; sample-check ok; wiki-cases-check 13 ok; regression 200; vectors; 31 formula pages; data dictionary; claims 67 markers and 10 caveats with 16 unused-producer warnings; examples 10 commands). `make ship-check`: "ok, ready to ship".
+- `BC_DATASET_RELEASE_ZIP=<zip> pytest tests/unit/test_dataset.py` passed for each of the four zips (22 tests, none skipped), so the `dev_zip` tests, including the new `test_full_release_labels_match_bc_datasets_shown_label`, pass in en, kr, tw and jp.
+- Each zip's SHA-256 matches PROVENANCE.json `release_assets_dev_only` and LATEST.json. All 141 files in docs/inputs/bc-dataset/ match their listed SHA-256, and ID_SCHEME.md, columns.yml, DATA_DICTIONARY.md, LATEST.json and RECON.md are byte-equal to bc-dataset f48d1eb.
+- After the fixes: results under "Final fresh-clone run" at the end of this section.
+
+No failures.
+
+### Step 3: each change against what it says
+
+| Commit | Does what it says? | Test | Notes |
+|---|---|---|---|
+| 8fee1a3 (D48, D49) | Yes for the numbers and labels. Each new S3 source cites a revision present in the captures (Level-up 437316, Special Abilities 515398, Treasure 515737, Attack Timings 289931) with the quoted text the capture gives. All five relabelled formulas cite BCU at 8920447e plus the wiki and carry `independence_unproven: true`, so they show `cross-checked*`, as the suite rule of 2026-10-31 requires. The 13 cases' page values (hits, backswing, Attack CD, cycle) equal the captures for every case, and every cycle checks by hand: last hit + max(CD, backswing). The fruit factors correctly stay `single-source`. | registry tests; wiki tier | The wiki text said "states this rule" for `tba_frames` and `backswing` (d2-mi3); ACCURACY's short version and HUMAN_VERIFICATION step 10 were not updated (d2-mi1, d2-mi2). |
+| 3216dbf (inputs) | Yes: hashes above. | inputs' PROVENANCE.json | |
+| 4fbfc9a (sample, regression) | Yes. `make sample-check` fails on a changed CSV and on an extra file; `--write` changes only `copied_utc`. Regression: 0 of 200 `recorded_value` or `recorded_error` changed since 9052678, and 0 queries changed apart from `input_source`; `--write` changes only `recorded_on`. Version-bound tests now read LATEST.json; nothing weakened (the moved `level_total` note check now uses `enemy_hp`, which is still single-source). | sample-check; regression-check; `dev_zip` tests | |
+| 2bd708f (scans, wiki cases, candidates) | Yes. `tools/readings_scan.py` rerun on all four zips: counts, `input_source` and zip SHA-256 identical to docs/scans/. `tools/wiki_cycle_cases.py --write` on the en zip rebuilds the 13 cases byte for byte; the check fails (exit 1) when a case's time between attacks or foreswing is changed. The 13 rows match in en, kr, tw and jp 15.x and in raw BCData `14.7.0en` and `15.0.0jp` (unit files, BCU's indices 4, 13, 59 to 62). `docs/audit/recheck_candidates.py` on the en zip: 30 of 30 rows keep name, caps and outcome; every "highest level" row is still at the live caps. | wiki-cases-check; scan schema; claims | |
+| 20388eb (docs, schemas, claims, credit) | Mostly. The 6 of 61 input columns: in all four zips' `_columns`, exactly `unit_form_stats.hp`, `attack_1_damage`, `foreswing_frames`, `time_between_attacks_frames`, `enemy_stats.hp` and `attack_1_damage` have `verification` cross-checked, `independence_unproven` true and `verification_shown` cross-checked*; the other 55 are single-source. A `--json` result on the en zip (unit 25 form 0) labels 42 cat columns with those four as `"cross-checked"` and true. RECON section 13's ability counts hold (853 en, kr, tw and 856 jp forms with an unmodeled ability; zombie_killer 217, weaken 200, ...), every one of the 47 cat ability keys has carriers in raw `14.7.0en` and `15.0.0jp` by the registry's presence rules, and the Level-up cases' stated inputs equal the live en rows. | test_credit.py; claims | The credit was missing from two docs that show data values, NOTICE miscounted the cat pages, and the kr and tw versions were not in claims (d2-mi4 to d2-mi6). The zips' `_columns.status` field says single-source for the six while `verification` says cross-checked; bc-calc reads `verification`, which is right per bc-dataset's DATA_DICTIONARY. |
+| 30d451b | Yes (docs only). | | |
+
+No code that computes a number changed in 9052678..HEAD: in `src/` only the dataset module's docstring and the new `BCDATA_CREDIT` constant.
+
+### Step 4: re-derived records
+
+Scripts: `docs/audit/delta2_expect.py` (independent: reads the zips' CSV rows and applies the rules as read in BCU at 8920447e, `UnitLevel.getMult` in 32-bit float, `Entity.java` line 1511, `AtkModelEntity.java` line 75, `EEnemy.getDamage` lines 86-157 with `EUnit.getOrbGood` and `getOrbMassive`, `Treasure.getMASSIVESATK`, `DefaultData.getItv`, `EStage.java` lines 34 and 116; plus battlecatsinfo's 64-bit `getLevelMulti` and rounding, and exact arithmetic, to predict refusals; it does not import bc_calc) and `docs/audit/delta2_compare.py` (runs the bc-calc CLI with `--json`, or the library for enemy health). Seed **20261125**. All match.
+
+| # | Record (region, unit or enemy, form) | Inputs | By hand | bc-calc |
+|---|---|---|---|---|
+| 1 | stats en 486/0, attack | level 29+31, treasure 300, base 100 | 3200 | 3200 |
+| 2 | stats en 774/0, attack of hit 3 | 49+15, 300, base 720 | 23760 | 23760 |
+| 3 | stats en 478/1, attack | 41+0, 300, base 1835 | 41287 | 41287 |
+| 4 | stats en 118/1, attack | 16+35, 222, base 630 | 14622 | 14622 |
+| 5 | stats en 582/0, attack of hit 2 | 24+34, 0, base 300 | 3720 | 3720 |
+| 6 | stats jp 620/2, health | 30+15, 100, base 5000 | 73500 | 73500 |
+| 7 | stats jp 696/1, health | 1+38, 0, base 860 | 7396 | 7396 |
+| 8 | stats jp 801/1, attack | 5+0, 0, base 2200 | 3960 | 3960 |
+| 9 | stats en 486/0, attack | 37+56, 237, base 100 | 3375 | 3375 |
+| 10 | stats en 26/0, health | 12+0, 150, base 600 | 3360 | 3360 |
+| 11 | stats en 847/0, attack (unit new after 14.7.0) | 33+46, 237, base 240 | 7708 | 7708 |
+| 12 | stats en 834/0, attack (new after 14.7.0) | 16+0, 150, base 170 | 1190 | 1190 |
+| 13 | stats jp 860/0, health (new after 14.7.0) | 31+0, 0, base 100 | 700 | 700 |
+| 14 | burst en 205/0, Strong Against vs floating | 31+4, treasure 300, fruit 0: 14625 x 1.5 | 21937 | 21937 |
+| 15 | burst jp 784/1, Massive Damage vs black | 16+0, 0, black fruit 300: 1320 x 4 | 5280 | 5280 |
+| 16 | burst en 531/1, Insane Damage vs black | 3+0, 0, black fruit 300: 672 x 6 | 4032 | 4032 |
+| 17 | burst jp 630/0, Strong Against vs relic | 7+0, 19, no fruit for relic: 349 x 1.5 | 523 | 523 |
+| 18 | DPS en 691/0, traitless | 20+0, 300, interval 119: 25 x 30 / 119 | 6.3025 | 6.3025 |
+| 19 | DPS jp 627/1, traitless | 1+18, 300, interval 209: 2472 x 30 / 209 | 354.8325 | 354.8325 |
+| 20 | attack interval W0027, en 280/0 Fortressy | zip foreswing 52, time between attacks 0; page animation 126 | 126 (page 126) | 126 |
+| 21 | attack interval W0023, en 25/2 Awakened Bahamut | hits 5, 10, 20, time 0; animation 93 | 93 (page 93) | 93 |
+| 22 | attack interval W0022, en 25/0 Bahamut | foreswing 121, time 480; animation 151 | 121 + max(479, 30) = 600 (page 600) | 600 |
+| 23 | attack interval jp 870/0 (new after 14.7.0) | foreswing 32, time 440, animation 56 | 32 + max(439, 24) = 471 | 471 |
+| 24 | attack interval jp 852/1 (new after 14.7.0) | foreswing 36, time 0, animation 84 | 84 | 84 |
+| 25 | enemy health en 208, 700% | base 45000; the enemy is an alien | refused (alien enemies are not modeled; LIMITATIONS, Q5) | refused (UnsupportedMechanic) |
+| 26 | enemy health jp 574, 1000% | base 100000 | 1000000 | 1000000 |
+| 27 | C01, en 5/1, attack | 20+89, 300, base 165 | exact 7302, BCU 32-bit 7300: refuse | exit 4, ReadingsDisagree |
+| 28 | C04, en 75/0, attack | 60+66, 300, base 1255 | exact 53652, BCU 32-bit 53650: refuse | exit 4, ReadingsDisagree |
+
+The first run of the script did not model the alien refusal (record 25); bc-calc's refusal is the documented one, and the committed script now predicts it. Every answered stat had all three readings equal. All statuses are `single-source`, as the weakest-formula rule gives.
+
+### Step 5: headline claims and the choices behind them
+
+| Claim (README, ACCURACY) | Choice it depends on | Varied to | Survives? |
+|---|---|---|---|
+| No number has been checked in game | none | n/a | Yes: tests/golden/ holds only CANDIDATES.md. |
+| Status table 0 / 0 / 12 / 19 / 0 | D48: the wiki is a second source where it states or implies the rule; D40: asterisk; D43: battlecatsinfo is not a source | Only rules the page states in words count | **No**: `tba_frames` (the page gives 2x - 1 and says 2x is other tools' convention) and `backswing` (implied by two forms of the cycle) stay single-source: 10 and 21. |
+| | | The wiki is not counted until its independence is shown | **No**: 0 and 31. The README's asterisk row already says independence is not shown. |
+| Every full result is `single-source` | weakest-formula rule | either variation above | Yes: `rule_round_half_up`, damage order and `hit_timing` are single-source in every case. |
+| 13 attack-cycle wiki cases agree | the "- 1" in the interval | drop it, or use - 2 | 10 of 13 cases fail either way (all but Fortressy, Awakened Bahamut and Redhead Yuki Cat), so the wiki tier now tests the "- 1"; before D48 only the partly circular reference cases did. |
+| 6 of 61 input columns are `cross-checked*` | which label field is read (`verification`, not `status`); which 61 columns | read `status` instead | Yes as stated; with `status` all 61 would be single-source, but bc-dataset documents `verification` as the suite label. Same in all four zips. |
+| Data: en, kr, tw 15.6.1, jp 15.7.2, "the game can be a version ahead" | retrieval on 2026-11-12 | compare with the wiki's Game_Updates dates (orchestrator capture) | Yes with its hedge: the capture dates Japanese 16.0 to 2026-11-09, so jp data was already a version behind when fetched. |
+| Readings-disagree share 0.9% in all regions | treasures 0 and 300 | treasures 100 and 200 (en) | Yes: 8,226 of 937,998 (0.877%) again. |
+| No ability new in 15.x | the registry's presence rules | count over raw rows | Yes: all 47 keys have carriers in raw `14.7.0en` and `15.0.0jp`. |
+| DPS 44.59 (README example) | caller's interval 37, 30 frames per second | 60 frames per second; interval 38 | Only under 30 and 37 (89.19, 43.42), as the Stage 3 audit found; labeled single-source and "supplied by the caller". |
+| Unit file cells 117 and 118 are not published (Q25) | bc-dataset's survey | n/a | Not rechecked: the survey file is on a private branch; the claim is attributed to bc-dataset D-63. |
+
+### Step 6: decisions and statuses
+
+- Every post-audit change has a decision: 8fee1a3 D48 and D49; 3216dbf, 4fbfc9a and 2bd708f D50; 20388eb D50 to D53. Each states its basis. D48's basis says "the wiki states these rules" for all five, which is loose for two (d2-mi3); DECISIONS is a dated record, so it is not rewritten here.
+- Open for Andrew, each with its default: D51 (CLI output keeps its `input:` line naming "BCData (fieryhenry), Forgejo" and the commit, not the full credit, unless Andrew asks); D52 (text output does not list column labels); D49 (tag moves to the final verified commit at launch; until then v0.1.0 stays on fb48e7f, checked: the tag object points at fb48e7f).
+- ACCURACY statuses: each of the 12 `cross-checked*` formulas cites BCU at 8920447e and a wiki revision with `oldid=` that appears in the captures; each `single-source` formula cites one source family or the caller. Tier counts reproduce from the files: golden 0, reference 37, wiki 34, regression 200, vectors 271.
+
+### Step 7: legal and content sweep of the diff
+
+- No raw game files: the diff adds derived rows only (vendored sample, wiki case cat blocks) and counts. No media, no secrets, no personal data beyond the identity block, no employer. Every commit from 9052678 on, and every commit of this audit, has author and committer `Andrew Morrissey <77601626+ASM-21@users.noreply.github.com>`.
+- Non-affiliation text verbatim in README and NOTICE; docs/TAKEDOWN.md unchanged.
+- BCData credit, in fieryhenry's words: in README, NOTICE, DATASET, ACCURACY, RECON, CANDIDATES, every formula page with real rows, the vendored sample's PROVENANCE.json and the 13 rebuilt wiki cases. Missing in docs/CLI.md and docs/SELF_CHECK.md (fixed, d2-mi4). The 200 regression files and tests/vectors/vectors.json name the source (`BCData (fieryhenry), Forgejo` and its URL) but not the credit sentence; NOTICE carries the credit for them. The inputs' PROVENANCE.json (the orchestrator's file) has "hosted by" without "which is", which is "to that effect".
+- Copied code: no function that computes a number changed in the diff. The three most complex changed functions are tooling: `wiki_cycle_cases.rebuild` and `page_problems`, `vendor_sample`'s check and write, and the claims producer `_input_column_labels`; none has a Battle Cats Ultimate counterpart and none shares text with it. The formula the diff relabels most, `timing.attack_interval`, against BCU `DefaultData.getItv` (`getLongPre() + Math.max(getTBA() - 1, getPost())`): same rule, which it must be, but bc-calc's function validates inputs, computes named steps and notes which term decides; no shared text.
+
+### Step 8: docs
+
+- `make examples`: 10 commands pass. Also run by hand: `tools/readings_scan.py`, `tools/wiki_cycle_cases.py --dataset ... --write`, `tools/vendor_sample.py --write`, `tools/regression.py --write`, `docs/audit/recheck_candidates.py`: all work as their docs say.
+- `tools/claims.py --lint-numbers`: README's loose numbers are the same accepted set as before (heading "30 seconds", example inputs, Python literals, licence version). After the fixes: 74 markers, 10 caveats.
+- docs/LAUNCH_CHECKLIST.md now matches the state: this audit done, tag local on fb48e7f, moves to the final commit at launch (D49), push after bc-dataset publishes.
+- CLI: `--help` of all five commands and the top level exit 0; error paths on the live zip (missing dataset 3; unknown unit or form, level 0 or 999, treasure 301, interval 0, missing query file, fruit for relic 2; unknown enemy abilities, no animation length, unmodeled wave 4) all print what, why and what to do, with no stack trace.
+
+### Findings
+
+#### Minor
+
+| # | Finding | Evidence and reproduction | Status |
+|---|---|---|---|
+| d2-mi1 | ACCURACY's short version said everything except the level, treasure, critical and Metal formulas rests on BCU alone; after D48 the frame rate and the attack-cycle rules are `cross-checked*` too. | docs/ACCURACY.md at 30d451b, first paragraph, against `bc-calc formulas`. | Fixed c9019ed; `test_accuracy_short_version_names_every_cross_checked_formula`. |
+| d2-mi2 | HUMAN_VERIFICATION step 10 said "the seven formulas" and named only the D40 pages; 12 formulas now rest on BCU plus the wiki, including Attack Timings. | Step 10 at 30d451b. | Fixed c9019ed (count now a claim); `test_human_verification_step_10_covers_every_page_the_wiki_formulas_rest_on`. |
+| d2-mi3 | `tba_frames` and `backswing` said "The wiki states this rule". Per the capture, Attack Timings gives the cooldown as 2x - 1 (and calls 2x other tools' convention) and the cycle in two forms; the two rules follow from that but are not stated. | captures/2026-11-06 finding 1 and 2026-11-09 "bc-calc"; `wiki_check` in formulas.json. | Wording fixed c9019ed; `test_wiki_notes_say_the_wiki_states_a_rule_only_where_it_does`. Open part: whether implied rules count as a second source (D48) is Andrew's call; the status is unchanged. |
+| d2-mi4 | The BCData credit was missing from docs/CLI.md (example output from the sample) and docs/SELF_CHECK.md (BCData rows), though D51 requires it wherever data values are shown. | `grep -L "which is hosted by fieryhenry" docs/CLI.md docs/SELF_CHECK.md` at 30d451b. | Fixed 2036fca; both added to `test_docs_that_show_data_carry_the_credit`. Open part: CLI output itself (D51 default, Andrew). |
+| d2-mi5 | NOTICE said "the eleven cat pages" behind W0024 to W0034; they are ten pages (Madoka Cat's two forms share revision 504560), and the wiki row named only the Level-up examples as test cases. | Distinct `revision_url` titles in tests/wiki/. | Fixed 2036fca; `test_notice_lists_every_wiki_revision_bc_calc_uses`. |
+| d2-mi6 | "en, kr and tw 15.6.1" in README and ACCURACY was checked only against en's version and in LIMITATIONS only against kr's; tw was checked nowhere (producer `inputs-tw-version` unused). | claims warnings at 30d451b. | Fixed 6745f9a; claims check. |
+| d2-mi7 | DATASET.md said bc-dataset's own audit had passed without PROVENANCE's hedge that its live-data delta audit had not run; ACCURACY said that audit "has not run yet", which is no longer true (bc-dataset audit 4, 2026-11-25, changed none of the copied files). | docs/inputs/bc-dataset/PROVENANCE.json notes; bc-dataset docs/AUDIT.md "Audit 4". | Fixed c8df3be and a9ebc5b (docs). |
+| d2-mi8 | LAUNCH_CHECKLIST said bc-calc cites three wiki page revisions, and asked for this audit. | Formula S3 sources: four pages, six revisions; wiki cases: ten cat pages. | Fixed c8df3be and a9ebc5b (docs). |
+| d2-mi9 | The 2026-11-11 S3 sources give section names the captures do not record ("Special Abilities, section frames", "Attack Timings, section attack cycle"; "Level-up, section Level Caps" fits the section list of the 2026-10-23 capture but is not confirmed for the quote). | formulas.json `path` fields against the captures. | Open: a provenance detail, not a number; needs the page (browser item 2). |
+
+Not findings, noted: the zips' `_columns.source_paths` for `units.region` still cite BCData's GitHub copy, and bc-dataset's audit 4 lists metadata in the zips that is behind its code (its A4-m2, A4-m6); bc-calc reads neither. 15 unused claim producers still print warnings (mi10 of the Stage 3 audit).
+
+### Fixes (author and committer `Andrew Morrissey <77601626+ASM-21@users.noreply.github.com>`)
+
+| Commit | Fix | Test |
+|---|---|---|
+| c9019ed | D48 statements: ACCURACY short version, HUMAN_VERIFICATION step 10, `tba_frames` and `backswing` notes | three new tests in tests/unit/test_registry.py (each fails before the fix) |
+| 2036fca | Credit in CLI.md and SELF_CHECK.md; NOTICE wiki row and vectors | test_credit.py (fails before the fix) |
+| 6745f9a | Each region's data version in its own claim | claims check (74 markers) |
+| c8df3be | DATASET and LAUNCH_CHECKLIST stale lines | docs only |
+| a9ebc5b | ACCURACY bc-dataset audit line; LAUNCH "Before anything"; CHANGELOG [Unreleased] | docs only |
+| the commit adding this section | this section, docs/PROGRESS.md, docs/audit/delta2_expect.py and delta2_compare.py | lint |
+
+No status, formula, result or headline number changed. No test was weakened. The v0.1.0 tag stays on fb48e7f (D49).
+
+### Open items
+
+1. d2-mi3 (Andrew): keep `tba_frames` and `backswing` as `cross-checked*` on an implied rule (D48, the current default), or make them `single-source` (counts 10 and 21).
+2. d2-mi9: record the section headings of the 2026-11-11 quotes.
+3. D51 (Andrew): CLI output keeps the short `input:` line (default) or adds the full credit.
+4. Unchanged: bc-dataset publishes a release (MA4), then rerun FIRST_RUN_CHECKLIST item 11; an in-game look at any CANDIDATES row (MA5); the wiki page history (HUMAN_VERIFICATION step 10); Q25 needs a source that reads unit file cells 117 and 118.
+5. Orchestrator: bc-dataset is now at a06b9be (audit 4 done, verdict ship); none of the files bc-calc copied changed after f48d1eb, so no new snapshot is needed for bc-calc's inputs, but PROVENANCE.json's note that the delta audit "has not run yet" is the orchestrator's to update.
+
+### Needs a browser or a human
+
+1. Wiki page histories (HUMAN_VERIFICATION step 10): Level-up, Special Abilities, Treasure and Attack Timings. Decides whether the 12 `cross-checked*` formulas can become plain `cross-checked`.
+2. On Special Abilities 515398, Attack Timings 289931 and Level-up 437316: note the section heading above each quote bc-calc cites (d2-mi9).
+3. In the game: C01 to C06 in tests/golden/CANDIDATES.md (records 27 and 28 above are C01 and C04), or any other row.
+4. Andrew: items 1 and 3 of the open items; D49 at launch.
+
+### Final fresh-clone run
+
+After the audit commits, from a new clone (results recorded below the line when the run finishes):
+
+---
+
 ## Post-audit changes after the delta audit
 
 Made after the last audited commit, 9052678 (the delta audit's record of its final fresh-clone run, below), by the orchestrator and by build sessions. **Not audited.** A delta audit should cover 9052678..HEAD.
