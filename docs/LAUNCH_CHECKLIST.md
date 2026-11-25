@@ -21,7 +21,7 @@ Coordinate first with:
 
 - the battlecatsinfo maintainers (github.com/battlecatsinfo/battlecatsinfo.github.io): bc-calc uses a small sample of their numbers as consistency cases under their MIT licence; their main developer answered the independence question on issue 50 (Q2, D43), so a thank-you there is due;
 - the Battle Cats Ultimate maintainers (github.com/battlecatsultimate): bc-calc learned its formulas from their code (read only, no licence found, nothing copied) and cites it file by file;
-- the Battle Cats Wiki editors on Miraheze: bc-calc cites three page revisions and asks players to submit in-game values;
+- the Battle Cats Wiki editors on Miraheze: bc-calc cites revisions of its Level-up, Special Abilities, Treasure and Attack Timings pages as formula sources, uses ten cat pages for wiki test cases (all listed in NOTICE), and asks players to submit in-game values;
 - fieryhenry, whose BCData is bc-dataset's raw source. He agreed on 2026-11-09 to automated fetches and to published releases that carry his credit (bc-dataset D-57). README.md and NOTICE carry it, and so must any post that shows numbers from the data: "game data sourced from BCData (https://git.battlecatsmodding.org/fieryhenry/BCData) which is hosted by fieryhenry (https://codeberg.org/fieryhenry)".
 
 ## Where to announce
