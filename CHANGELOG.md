@@ -9,6 +9,11 @@ Breaking changes to outputs or schemas happen only in major versions.
 
 ### Changed
 
+- `tba_frames` and `backswing` are `single-source` again: the wiki implies
+  them through its 2x - 1 cooldown convention but does not state them, and a
+  wiki page counts as a second source only where it states a rule (D54).
+  Status counts: cross-checked* 10, single-source 21. No result changes;
+  every full calculation was already `single-source`.
 - Data: bc-dataset's live-data inputs (f48d1eb): en, kr and tw 15.6.1 and jp
   15.7.2, from BCData on fieryhenry's Forgejo (before: 14.7.0 and jp 15.0.0
   from BCData's GitHub copy). The vendored sample, the regression cases' input
@@ -27,8 +32,8 @@ Breaking changes to outputs or schemas happen only in major versions.
   "Jeanne, type ψ" (same stats).
 - The Battle Cats Wiki is now a source for plus levels (`level_total`), the
   frame rate (`frame_rate`; Q10 closed) and the attack cycle (`attack_interval`,
-  `backswing`, `tba_frames`), all `cross-checked*` under D40 (D48). Status
-  counts: cross-checked* 12, single-source 19.
+  `backswing`, `tba_frames`), all `cross-checked*` under D40 (D48); the last
+  two went back to `single-source` by D54 (above).
 
 ### Added
 

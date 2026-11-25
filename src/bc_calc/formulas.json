@@ -1651,7 +1651,7 @@
       "basis": "derived",
       "equation": "backswing = attack_animation_frames - last_foreswing_frames",
       "id": "backswing",
-      "independence_unproven": true,
+      "independence_unproven": false,
       "inputs": [
         {
           "description": "Attack animation length.",
@@ -1715,9 +1715,9 @@
         }
       ],
       "statement": "The backswing is the part of the attack animation after the last hit.",
-      "status": "cross-checked",
+      "status": "single-source",
       "title": "Backswing",
-      "wiki_check": "Read 2026-11-11 through Andrew's browser (docs/RECON.md section 12). The wiki does not state this rule in words: it gives the attack cycle in two forms, max(animation, last hit + cooldown) and last hit + max(backswing, cooldown), which are equal for every cooldown only when backswing = animation - last hit, and its cat pages show backswing values that fit. On that basis the wiki is the second source (D48), shown as cross-checked* because it is not shown to be independent of Battle Cats Ultimate (D40)."
+      "wiki_check": "Read 2026-11-11 through Andrew's browser (docs/RECON.md section 12). The wiki does not state this rule in words: it implies it through its 2x - 1 cooldown convention and its two forms of the attack cycle, max(animation, last hit + cooldown) and last hit + max(backswing, cooldown), which are equal for every cooldown only when backswing = animation - last hit; its cat pages show backswing values that fit. Under Andrew's rule of 2026-11-25 (D54), a wiki page counts as a second source only where it states a rule, not where it implies one, so this stays single-source; the wiki is cited for what it does state."
     },
     {
       "basis": "derived",
@@ -1790,7 +1790,7 @@
       "basis": "derived",
       "equation": "tba_frames = stat_file_value * 2",
       "id": "tba_frames",
-      "independence_unproven": true,
+      "independence_unproven": false,
       "inputs": [
         {
           "description": "Column 4 of the unit's stat file.",
@@ -1835,9 +1835,9 @@
         }
       ],
       "statement": "The stat file stores time between attacks in units of 2 frames.",
-      "status": "cross-checked",
+      "status": "single-source",
       "title": "Time between attacks in frames",
-      "wiki_check": "Read 2026-11-11 through Andrew's browser (docs/RECON.md section 12). The wiki does not state this rule by itself: it gives the actual cooldown as 2x - 1 frames for a TBA stat x (0 when x is 0) and says other tools use 2x. bc-calc keeps the stat file value doubled here and subtracts the 1 in attack_interval, so the two give the same frames; on that basis the wiki is the second source (D48), shown as cross-checked* because it is not shown to be independent of Battle Cats Ultimate (D40)."
+      "wiki_check": "Read 2026-11-11 through Andrew's browser (docs/RECON.md section 12). The wiki does not state this rule by itself: it implies it through its 2x - 1 cooldown convention, giving the actual cooldown as 2x - 1 frames for a TBA stat x (0 when x is 0) and saying other tools use 2x. bc-calc keeps the stat file value doubled here and subtracts the 1 in attack_interval, so the two give the same frames. Under Andrew's rule of 2026-11-25 (D54), a wiki page counts as a second source only where it states a rule, not where it implies one, so this stays single-source; the wiki is cited for what it does state."
     },
     {
       "basis": "derived",

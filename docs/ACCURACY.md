@@ -2,7 +2,7 @@
 
 How far each output of bc-calc can be trusted (CLAUDE.md A3). The status of every formula is set in one place, `src/bc_calc/formulas.json`, and every number on this page comes from `make claims` or from `tools/formula_docs.py`.
 
-Short version: no formula has been checked against the game yet. The level and plus-level formulas, the treasure factor and truncation, cat health and attack, critical and Metal hits (`level_total`, `level_multiplier`, `rule_truncate`, `treasure_factor`, `cat_hp`, `cat_attack`, `critical_hit`, `metal_hit`; D40), and the frame rate and attack-cycle rules (`frame_rate`, `tba_frames`, `backswing`, `attack_interval`; D48) agree between Battle Cats Ultimate and the Battle Cats Wiki, but the wiki is not shown to be independent of Battle Cats Ultimate, so they are `cross-checked*`. Everything else, including the rounding of a .5, the order of the damage multipliers and the timing of each hit, rests on Battle Cats Ultimate alone and is `single-source`: battlecatsinfo agrees with it, but its main developer said its formulas were at first mostly taken from Battle Cats Ultimate, so it is not a second source (D43). Where the sources disagree, bc-calc gives no number.
+Short version: no formula has been checked against the game yet. The level and plus-level formulas, the treasure factor and truncation, cat health and attack, critical and Metal hits (`level_total`, `level_multiplier`, `rule_truncate`, `treasure_factor`, `cat_hp`, `cat_attack`, `critical_hit`, `metal_hit`; D40), and the frame rate and the attack interval rule (`frame_rate`, `attack_interval`; D48) agree between Battle Cats Ultimate and the Battle Cats Wiki, but the wiki is not shown to be independent of Battle Cats Ultimate, so they are `cross-checked*`. Everything else, including the rounding of a .5, the order of the damage multipliers, the timing of each hit, the time between attacks in frames and the backswing, rests on Battle Cats Ultimate alone and is `single-source`: battlecatsinfo agrees with it, but its main developer said its formulas were at first mostly taken from Battle Cats Ultimate, so it is not a second source (D43); and the wiki counts as a second source only where it states a rule, while it only implies those last two through its 2x - 1 cooldown convention (D54). Where the sources disagree, bc-calc gives no number.
 
 ## Status counts
 
@@ -12,13 +12,13 @@ Formulas in the registry: <!-- claim:formulas-total -->31<!-- /claim -->.
 |---|---|---|
 | verified-in-game | <!-- claim:formulas-verified-in-game -->0<!-- /claim --> | Matches a value a person saw in the game, stored in tests/golden/. |
 | cross-checked | <!-- claim:formulas-cross-checked -->0<!-- /claim --> | Two sources agree and are shown to be independent. None is, yet. |
-| cross-checked* | <!-- claim:formulas-cross-checked-star -->12<!-- /claim --> | Battle Cats Ultimate and the Battle Cats Wiki agree, but the wiki is not shown to be independent of Battle Cats Ultimate. |
-| single-source | <!-- claim:formulas-single-source -->19<!-- /claim --> | Only one source supports it so far (Battle Cats Ultimate, or the caller's own number). |
+| cross-checked* | <!-- claim:formulas-cross-checked-star -->10<!-- /claim --> | Battle Cats Ultimate and the Battle Cats Wiki agree, but the wiki is not shown to be independent of Battle Cats Ultimate. |
+| single-source | <!-- claim:formulas-single-source -->21<!-- /claim --> | Only one source supports it so far (Battle Cats Ultimate, or the caller's own number). |
 | unverified | <!-- claim:formulas-unverified -->0<!-- /claim --> | Plausible, no source. These would ship disabled; there are none. |
 
 <!-- caveat:cross-checked-asterisk -->`cross-checked*` means two sources agree, Battle Cats Ultimate and the Battle Cats Wiki, but nobody has shown that the wiki worked its formulas out independently of Battle Cats Ultimate (docs/DECISIONS.md D40). If it did not, those formulas are really single-source. An in-game golden case, or evidence that the source worked independently, would settle each one. JSON results say this with `"status": "cross-checked"` and `"independence_unproven": true`.
 
-A result's status is the weakest status of the formulas its steps used. So every full calculation is still `single-source`: health and attack use `rule_round_half_up`, which rests on Battle Cats Ultimate alone (the wiki does not say how a value ending in .5 rounds); hit damage, burst damage and DPS rest on Battle Cats Ultimate alone for the order of the damage multipliers and the truncation after each one; and an attack interval computed from data uses `hit_timing`, also Battle Cats Ultimate alone. The attack interval rule itself, the backswing, time between attacks, the frame rate and plus levels are `cross-checked*` with the wiki (D48).
+A result's status is the weakest status of the formulas its steps used. So every full calculation is still `single-source`: health and attack use `rule_round_half_up`, which rests on Battle Cats Ultimate alone (the wiki does not say how a value ending in .5 rounds); hit damage, burst damage and DPS rest on Battle Cats Ultimate alone for the order of the damage multipliers and the truncation after each one; and an attack interval computed from data uses `hit_timing`, also Battle Cats Ultimate alone. The attack interval rule itself, the frame rate and plus levels are `cross-checked*` with the wiki (D48); the backswing and the time between attacks in frames are `single-source`, because the wiki implies them through its 2x - 1 cooldown convention but does not state them (D54).
 
 Basis of each output:
 
@@ -59,9 +59,9 @@ Status and the number of test cases in each tier that use the formula. Formula p
 | [`burst_damage`](formulas/burst_damage.md) | `single-source` | 0 | 0 | 0 | 19 |
 | [`expected_critical`](formulas/expected_critical.md) | `single-source` | 0 | 0 | 0 | 0 |
 | [`attack_interval_supplied`](formulas/attack_interval_supplied.md) | `single-source` | 0 | 0 | 0 | 0 |
-| [`backswing`](formulas/backswing.md) | `cross-checked*` | 0 | 12 | 13 | 0 |
+| [`backswing`](formulas/backswing.md) | `single-source` | 0 | 12 | 13 | 0 |
 | [`attack_interval`](formulas/attack_interval.md) | `cross-checked*` | 0 | 12 | 13 | 0 |
-| [`tba_frames`](formulas/tba_frames.md) | `cross-checked*` | 0 | 0 | 0 | 0 |
+| [`tba_frames`](formulas/tba_frames.md) | `single-source` | 0 | 0 | 0 | 0 |
 | [`dps`](formulas/dps.md) | `single-source` | 0 | 0 | 0 | 0 |
 | [`damage_taken`](formulas/damage_taken.md) | `single-source` | 0 | 0 | 0 | 0 |
 <!-- generated:formula-table end -->

@@ -136,3 +136,20 @@ def test_wiki_notes_say_the_wiki_states_a_rule_only_where_it_does():
         assert "states this rule" not in text.replace("does not state this rule", ""), formula_id
         assert "does not state this rule" in text, formula_id
     assert "2x - 1" in registry.get("tba_frames").raw["wiki_check"]
+
+
+def test_a_rule_the_wiki_only_implies_is_not_a_second_source():
+    """D54 (Andrew, 2026-11-25): a wiki page counts as a second source only where it states a
+    rule. tba_frames and backswing are implied by Attack Timings' 2x - 1 cooldown convention,
+    so they are single-source, and no formula whose wiki note says the page does not state its
+    rule may rest on the wiki for cross-checked."""
+    for formula_id in ("tba_frames", "backswing"):
+        formula = registry.get(formula_id)
+        assert formula.status is Status.SINGLE_SOURCE, formula_id
+        assert formula.independence_unproven is False, formula_id
+        assert "2x - 1 cooldown convention" in formula.raw["wiki_check"], formula_id
+    for formula in registry.formulas().values():
+        if "does not state this rule" in (formula.raw.get("wiki_check") or ""):
+            assert formula.status is not Status.CROSS_CHECKED, formula.id
+    counts = registry.status_counts()
+    assert (counts["cross-checked*"], counts["single-source"]) == (10, 21)
