@@ -122,7 +122,7 @@ from bc_calc.dataset import Dataset
 from bc_calc.query import evaluate
 
 ds = Dataset.open("bc-dataset-en-15.6.1.zip")
-result = evaluate({"schema_version": "1.1.0", "quantity": "cat_hp", "cat": ds.cat(0, 0),
+result = evaluate({"schema_version": "1.2.0", "quantity": "cat_hp", "cat": ds.cat(0, 0),
                    "levels": {"base": 10, "plus": 0}, "treasures": {"attack": 300, "health": 300}})
 print(result.explain())
 ```
@@ -151,7 +151,7 @@ Use the "Report a wrong value" issue form, or "Submit a golden case" for a value
 
 ## Credits, license and non-affiliation
 
-bc-calc learned its formulas by reading [Battle Cats Ultimate](https://github.com/battlecatsultimate/BCU_java_util_common) (no licence found, so no code was copied) and [battlecatsinfo](https://github.com/battlecatsinfo/battlecatsinfo.github.io) (MIT; its main developer confirmed its early formulas mostly came from Battle Cats Ultimate, so a small sample of its numbers is used as consistency test cases, not as a second source). Its data comes from bc-dataset: <!-- caveat:bcdata-credit -->game data sourced from BCData (https://git.battlecatsmodding.org/fieryhenry/BCData) which is hosted by fieryhenry (https://codeberg.org/fieryhenry). The [Battle Cats Wiki on Miraheze](https://battlecats.miraheze.org/wiki/Special_Abilities) is the community reference. Details and licences: [NOTICE](NOTICE).
+bc-calc learned its formulas by reading [Battle Cats Ultimate](https://github.com/battlecatsultimate/BCU_java_util_common) (no licence found, so no code was copied) and [battlecatsinfo](https://github.com/battlecatsinfo/battlecatsinfo.github.io) (MIT; its main developer confirmed its early formulas mostly came from Battle Cats Ultimate, so a small sample of its numbers is used as consistency test cases, not as a second source). Its data comes from bc-dataset: <!-- caveat:bcdata-credit -->game data sourced from BCData (https://git.battlecatsmodding.org/fieryhenry/BCData) which is hosted by fieryhenry (https://codeberg.org/fieryhenry). `bc-calc --version` and every `--help` print this credit, and JSON results carry it in `input_source.data_credit`. The [Battle Cats Wiki on Miraheze](https://battlecats.miraheze.org/wiki/Special_Abilities) is the community reference. Details and licences: [NOTICE](NOTICE).
 
 Code and docs are under the Apache License 2.0 ([LICENSE](LICENSE), [NOTICE](NOTICE)). Takedown requests: [docs/TAKEDOWN.md](docs/TAKEDOWN.md).
 

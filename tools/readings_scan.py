@@ -105,6 +105,7 @@ def main(argv: list[str] | None = None) -> int:
         source = ds.input_source()
         source.pop("column_status")
         source.pop("column_independence_unproven")
+        source.pop("data_credit")
         zip_sha = (hashlib.sha256(Path(path).read_bytes()).hexdigest()
                    if Path(path).is_file() else None)
         summary = {

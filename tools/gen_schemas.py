@@ -188,6 +188,7 @@ input_source = obj(
         "tables": tables,
         "column_status": column_status,
         "column_independence_unproven": column_unproven,
+        "data_credit": p("string", "The credit BCData's maintainer asked for, in his words, for the game data the dataset was built from (docs/DECISIONS.md D51, D55). The bc-dataset loader sets it, and every result bc-calc writes from a dataset carries it, also for older query files without it. Added in query and result schema 1.2.0.", None, ["game data sourced from BCData (https://git.battlecatsmodding.org/fieryhenry/BCData) which is hosted by fieryhenry (https://codeberg.org/fieryhenry)"]),
     },
     ["dataset", "dataset_repo", "region", "game_version", "dataset_schema_version", "builder_version", "source_name", "source_repo", "source_commit", "retrieved_utc", "origin", "partial", "tables", "column_status"],
 )
@@ -466,7 +467,7 @@ scan_counts = obj(
 )
 scan_counts.update({"description": "Counts from the scan.", "examples": [{}], "x-unit": None})
 scan_source = dict(input_source)
-scan_source["properties"] = {k: v for k, v in input_source["properties"].items() if k not in ("column_status", "column_independence_unproven")}
+scan_source["properties"] = {k: v for k, v in input_source["properties"].items() if k not in ("column_status", "column_independence_unproven", "data_credit")}
 scan_source["required"] = [k for k in input_source["required"] if k != "column_status"]
 readings_scan = {
     "$id": BASE + "readings_scan.schema.json",

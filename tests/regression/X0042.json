@@ -83,6 +83,7 @@
         "units.max_level": "single-source",
         "units.max_plus_level": "single-source"
       },
+      "data_credit": "game data sourced from BCData (https://git.battlecatsmodding.org/fieryhenry/BCData) which is hosted by fieryhenry (https://codeberg.org/fieryhenry)",
       "dataset": "bc-dataset",
       "dataset_repo": "https://github.com/ASM-21/bc-dataset",
       "dataset_schema_version": "1.3.3",
@@ -111,7 +112,7 @@
       "plus": 0
     },
     "quantity": "cat_attack",
-    "schema_version": "1.1.0",
+    "schema_version": "1.2.0",
     "treasures": {
       "attack": 300,
       "fruit": {},
@@ -119,7 +120,7 @@
     }
   },
   "recorded_error": null,
-  "recorded_on": "2026-11-19",
+  "recorded_on": "2026-11-25",
   "recorded_value": 25,
   "regression_only": true,
   "schema_version": "1.0.0"

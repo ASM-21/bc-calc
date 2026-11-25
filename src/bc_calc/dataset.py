@@ -278,6 +278,7 @@ class Dataset:
             "tables": {name: tab.sha256 for name, tab in sorted(self.tables.items())},
             "column_status": dict(sorted(status.items())),
             "column_independence_unproven": dict(sorted(unproven.items())),
+            "data_credit": BCDATA_CREDIT,
         }
 
     @property

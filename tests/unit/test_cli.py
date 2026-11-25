@@ -247,3 +247,75 @@ def test_enemy_refusals_do_not_say_bc_dataset_lacks_what_it_publishes(capsys):
     with pytest.raises(UnsupportedMechanic) as exc:
         check_supported(enemy, Magnification())
     assert "does not publish" not in str(exc.value) and "D44" in str(exc.value)
+
+
+# The BCData credit in CLI output (docs/DECISIONS.md D55) ---------------------------------
+
+def _flat(text: str) -> str:
+    """Help text is wrapped to the terminal; compare with whitespace collapsed."""
+    return " ".join(text.split())
+
+
+@pytest.mark.parametrize("argv", [["--help"], ["stats", "--help"], ["dps", "--help"],
+                                  ["burst", "--help"], ["explain", "--help"],
+                                  ["formulas", "--help"]])
+def test_every_help_carries_the_bcdata_credit(capsys, argv):
+    from bc_calc.dataset import BCDATA_CREDIT
+
+    with pytest.raises(SystemExit) as stop:
+        main(argv)
+    assert stop.value.code == 0
+    assert BCDATA_CREDIT in _flat(capsys.readouterr().out)
+
+
+def test_version_prints_the_version_and_the_bcdata_credit(capsys):
+    from bc_calc import __version__
+    from bc_calc.dataset import BCDATA_CREDIT
+
+    with pytest.raises(SystemExit) as stop:
+        main(["--version"])
+    assert stop.value.code == 0
+    lines = capsys.readouterr().out.splitlines()
+    assert lines[0] == f"bc-calc {__version__}"
+    assert BCDATA_CREDIT in lines[1]
+
+
+def test_json_results_and_printed_queries_carry_the_bcdata_credit(capsys):
+    from bc_calc.dataset import BCDATA_CREDIT
+
+    code, out, _ = run(capsys, "stats", *CAT0, "--json")
+    assert code == EXIT_OK
+    for result in json.loads(out):
+        assert result["input_source"]["data_credit"] == BCDATA_CREDIT
+        assert validator("result.schema.json").is_valid(result)
+    code, out, _ = run(capsys, "stats", *CAT0, "--print-query")
+    assert code == EXIT_OK
+    query = json.loads(out)
+    assert query["input_source"]["data_credit"] == BCDATA_CREDIT
+    assert validator("query.schema.json").is_valid(query)
+
+
+def test_text_results_keep_the_short_input_line(capsys):
+    """D55: plain text results name BCData in the input line; the full credit is not repeated."""
+    from bc_calc.dataset import BCDATA_CREDIT
+
+    code, out, _ = run(capsys, "stats", *CAT0)
+    assert code == EXIT_OK
+    assert BCDATA_CREDIT not in _flat(out)
+    line = next(x for x in out.splitlines() if x.startswith("input: "))
+    assert "upstream BCData (fieryhenry), Forgejo at " in line
+
+
+def test_a_result_from_an_older_query_file_still_carries_the_credit():
+    """A query saved before query schema 1.2.0 has no data_credit; its JSON result has it."""
+    from bc_calc.dataset import BCDATA_CREDIT, Dataset
+    from bc_calc.query import evaluate
+
+    source = Dataset.open(SAMPLE).input_source()
+    del source["data_credit"]
+    query = {"schema_version": "1.1.0", "quantity": "cat_hp", "cat": Dataset.open(SAMPLE).cat(0, 0),
+             "levels": {"base": 10, "plus": 0}, "treasures": {"attack": 300, "health": 300},
+             "input_source": source}
+    data = evaluate(query).to_dict()
+    assert data["input_source"]["data_credit"] == BCDATA_CREDIT
+    assert validator("result.schema.json").is_valid(data)

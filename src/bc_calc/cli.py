@@ -19,7 +19,7 @@ from pathlib import Path
 from typing import Any
 
 from bc_calc import __version__, registry
-from bc_calc.dataset import CAT_COLUMNS, ENEMY_COLUMNS, Dataset, DatasetError
+from bc_calc.dataset import BCDATA_CREDIT, CAT_COLUMNS, ENEMY_COLUMNS, Dataset, DatasetError
 from bc_calc.errors import BcCalcError, InputError, UnsupportedMechanic
 from bc_calc.labels import (
     CROSS_CHECKED_UNPROVEN,
@@ -34,6 +34,9 @@ EXIT_OK, EXIT_INPUT, EXIT_DATASET, EXIT_UNSUPPORTED = 0, 2, 3, 4
 SAMPLE = "fixtures/bc-dataset-sample-en"
 SAFETY = ("bc-calc never asks for, stores or sends transfer codes, confirmation codes or "
           "any account data.")
+# fieryhenry's credit, in his words, in --help and --version (docs/DECISIONS.md D51, D55).
+# Plain text results keep the short `input:` line; JSON carries it in input_source.data_credit.
+CREDIT_LINE = f"Data credit: {BCDATA_CREDIT}."
 
 STATS_EXAMPLES = f"""examples:
   bc-calc stats --dataset {SAMPLE} --unit 0 --form 0 --level 10
@@ -104,6 +107,18 @@ def _add_common(p: argparse.ArgumentParser, needs_enemy: bool, needs_timing: boo
                      help="print the JSON query instead of running it")
 
 
+class _VersionAction(argparse.Action):
+    """--version: the version, then the data credit on its own line (D55)."""
+
+    def __call__(self, parser, namespace, values, option_string=None):  # noqa: ANN001
+        print(f"bc-calc {__version__}\n{CREDIT_LINE}")
+        parser.exit(EXIT_OK)
+
+
+def _epilog(examples: str) -> str:
+    return f"{examples}\n{CREDIT_LINE}\n"
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="bc-calc",
@@ -111,40 +126,42 @@ def build_parser() -> argparse.ArgumentParser:
                     "formula labeled by how well it is verified. " + SAFETY,
         epilog="Exit codes: 0 ok; 2 bad input; 3 dataset missing or damaged; 4 no number on "
                "purpose (unsupported mechanic, unpublished value, or sources disagree). "
-               "Docs: docs/CLI.md.",
+               "Docs: docs/CLI.md. " + CREDIT_LINE,
     )
-    parser.add_argument("--version", action="version", version=f"bc-calc {__version__}")
+    parser.add_argument("--version", action=_VersionAction, nargs=0,
+                        help="show the version and the data credit, and exit")
     sub = parser.add_subparsers(dest="command", metavar="COMMAND")
     fmt = argparse.RawDescriptionHelpFormatter
 
     p = sub.add_parser("stats", help="cat health and attack at a level, with treasures",
                        description="Cat health and the attack of each hit at a level, with "
-                                   "treasures.", epilog=STATS_EXAMPLES, formatter_class=fmt)
+                                   "treasures.", epilog=_epilog(STATS_EXAMPLES),
+                       formatter_class=fmt)
     _add_common(p, needs_enemy=False, needs_timing=False)
 
     p = sub.add_parser("dps", help="sustained damage per second against an enemy",
                        description="Damage per second against an enemy, attacking without "
                                    "interruption. Needs an attack interval or animation "
                                    "length, because bc-dataset does not publish one.",
-                       epilog=DPS_EXAMPLES, formatter_class=fmt)
+                       epilog=_epilog(DPS_EXAMPLES), formatter_class=fmt)
     _add_common(p, needs_enemy=True, needs_timing=True)
 
     p = sub.add_parser("burst", help="damage of one full attack against an enemy",
                        description="Damage of one full attack (all hits) against an enemy.",
-                       epilog=BURST_EXAMPLES, formatter_class=fmt)
+                       epilog=_epilog(BURST_EXAMPLES), formatter_class=fmt)
     _add_common(p, needs_enemy=True, needs_timing=False)
 
     p = sub.add_parser("explain", help="run a JSON query and print every step",
                        description="Run a query from a JSON file (schemas/query.schema.json) "
                                    "and print every step.",
-                       epilog=EXPLAIN_EXAMPLES, formatter_class=fmt)
+                       epilog=_epilog(EXPLAIN_EXAMPLES), formatter_class=fmt)
     p.add_argument("--query", required=True, metavar="FILE",
                    help="JSON query file; '-' reads standard input")
     p.add_argument("--json", action="store_true", help="print the JSON result")
 
     p = sub.add_parser("formulas", help="list every formula with its status",
                        description="List every formula with its verification status.",
-                       epilog=FORMULAS_EXAMPLES, formatter_class=fmt)
+                       epilog=_epilog(FORMULAS_EXAMPLES), formatter_class=fmt)
     p.add_argument("--json", action="store_true", help="print JSON")
     return parser
 

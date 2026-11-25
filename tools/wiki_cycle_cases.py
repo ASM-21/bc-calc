@@ -32,7 +32,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from bc_calc.dataset import BCDATA_CREDIT, CAT_COLUMNS, Dataset, DatasetError  # noqa: E402
-from bc_calc.query import evaluate  # noqa: E402
+from bc_calc.query import QUERY_SCHEMA_VERSION, evaluate  # noqa: E402
 
 WIKI = ROOT / "tests" / "wiki"
 # case id: (unit_id, form, the page's hit times in frames, backswing, Attack CD, cycle)
@@ -85,6 +85,7 @@ def rebuild(case_id: str, ds: Dataset, zip_name: str, zip_sha: str | None,
     cat["attack_animation_frames"] = hits[-1] + backswing
     case["query"]["cat"] = cat
     case["query"]["input_source"] = ds.input_source(CAT_COLUMNS)
+    case["query"]["schema_version"] = QUERY_SCHEMA_VERSION
     tba = cat["time_between_attacks_frames"]
     zip_text = f"{zip_name}, SHA-256 {zip_sha}" if zip_sha else zip_name
     case["inputs_from"] = (

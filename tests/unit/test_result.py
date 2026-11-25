@@ -77,7 +77,8 @@ def test_json_carries_unproven_independence():
     assert data["status"] == "cross-checked"
     assert data["independence_unproven"] is True
     assert result.status_label == "cross-checked*"
-    assert data["schema_version"] == "1.1.0"
+    # independence_unproven came in with result schema 1.1.0 and stays (1.2.0 adds data_credit).
+    assert tuple(int(x) for x in data["schema_version"].split(".")) >= (1, 1, 0)
     assert validator("result.schema.json").is_valid(data)
 
 

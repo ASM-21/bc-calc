@@ -15,9 +15,9 @@ from bc_calc.errors import InputError
 from bc_calc.model import CatForm, Enemy, Levels, Magnification, Matchup, Treasures
 from bc_calc.result import Result
 
-QUERY_SCHEMA_VERSION = "1.1.0"
+QUERY_SCHEMA_VERSION = "1.2.0"
 # Earlier minor versions of the same major version are still read (additive changes only).
-READABLE_QUERY_VERSIONS = ("1.0.0", "1.1.0")
+READABLE_QUERY_VERSIONS = ("1.0.0", "1.1.0", "1.2.0")
 QUANTITIES = (
     "level_multiplier",
     "cat_hp",

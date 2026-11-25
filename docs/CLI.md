@@ -1,6 +1,6 @@
 # Command line
 
-`bc-calc` has five commands. Each has `--help` with two copy-paste examples. The examples on this page run against the small real sample that ships with the repo (`fixtures/bc-dataset-sample-en`); for every unit and enemy, pass a bc-dataset release zip to `--dataset` (docs/DATASET.md). Credit for the data in the examples: game data sourced from BCData (https://git.battlecatsmodding.org/fieryhenry/BCData) which is hosted by fieryhenry (https://codeberg.org/fieryhenry).
+`bc-calc` has five commands. Each has `--help` with two copy-paste examples. The examples on this page run against the small real sample that ships with the repo (`fixtures/bc-dataset-sample-en`); for every unit and enemy, pass a bc-dataset release zip to `--dataset` (docs/DATASET.md). Credit for the data in the examples: game data sourced from BCData (https://git.battlecatsmodding.org/fieryhenry/BCData) which is hosted by fieryhenry (https://codeberg.org/fieryhenry). The CLI prints the same credit in every `--help` and in `--version`, and JSON output carries it in `input_source.data_credit`; plain text results keep the short `input:` line, which names BCData (fieryhenry) and its commit (docs/DECISIONS.md D55).
 
 bc-calc never asks for, stores or sends transfer codes, confirmation codes or any account data.
 
@@ -22,10 +22,12 @@ positional arguments:
 
 options:
   -h, --help  show this help message and exit
-  --version   show program's version number and exit
+  --version   show the version and the data credit, and exit
 
 Exit codes: 0 ok; 2 bad input; 3 dataset missing or damaged; 4 no number on purpose (unsupported
-mechanic, unpublished value, or sources disagree). Docs: docs/CLI.md.
+mechanic, unpublished value, or sources disagree). Docs: docs/CLI.md. Data credit: game data
+sourced from BCData (https://git.battlecatsmodding.org/fieryhenry/BCData) which is hosted by
+fieryhenry (https://codeberg.org/fieryhenry).
 ```
 
 ## Commands
@@ -54,9 +56,9 @@ mechanic, unpublished value, or sources disagree). Docs: docs/CLI.md.
 | `--interval FRAMES` | Attack interval from another tool, used as given (dps only). |
 | `--animation-frames FRAMES` | Attack animation length; bc-calc computes the interval from it (dps only). |
 | `--query FILE` | Read the whole query from JSON instead; `-` reads standard input. |
-| `--json` | Print the result as JSON (schemas/result.schema.json). |
+| `--json` | Print the result as JSON (schemas/result.schema.json). With `--dataset`, its `input_source.data_credit` holds the BCData credit. |
 | `--explain` | Print every step. |
-| `--print-query` | Print the JSON query instead of running it, to save, edit and rerun with `bc-calc explain`. |
+| `--print-query` | Print the JSON query instead of running it, to save, edit and rerun with `bc-calc explain`. With `--dataset`, its `input_source.data_credit` holds the BCData credit. |
 
 Trait names are bc-dataset's: red, floating, black, metal, traitless, angel, alien, zombie, relic, aku, witch, eva, colossus, behemoth, sage.
 

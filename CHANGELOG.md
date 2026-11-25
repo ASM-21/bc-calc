@@ -9,6 +9,12 @@ Breaking changes to outputs or schemas happen only in major versions.
 
 ### Changed
 
+- The CLI prints fieryhenry's BCData credit in every `--help` and in
+  `--version`, and JSON results and `--print-query` files carry it in
+  `input_source.data_credit`; plain text results keep the short `input:` line
+  (D55). Query and result schema 1.2.0 (1.0.0 and 1.1.0 queries are still
+  read). The regression and attack-cycle wiki cases were re-recorded for the
+  new field; no value changed.
 - `tba_frames` and `backswing` are `single-source` again: the wiki implies
   them through its 2x - 1 cooldown convention but does not state them, and a
   wiki page counts as a second source only where it states a rule (D54).

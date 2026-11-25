@@ -15,7 +15,7 @@ from typing import Any
 from bc_calc import registry
 from bc_calc.labels import Basis, Status, weakest_status
 
-RESULT_SCHEMA_VERSION = "1.1.0"
+RESULT_SCHEMA_VERSION = "1.2.0"
 Number = int | Fraction
 
 
@@ -188,7 +188,7 @@ class Result:
             "steps": [s.to_dict() for s in self.steps],
             "expected": self.expected.to_dict() if self.expected else None,
             "notes": list(self.notes),
-            "input_source": dict(self.input_source) if self.input_source is not None else None,
+            "input_source": _with_credit(self.input_source),
             "bc_calc_version": __version__,
         }
 
@@ -213,6 +213,16 @@ class Result:
         if self.input_source is not None:
             lines.append(f"input: {source_line(self.input_source)}")
         return "\n".join(lines)
+
+
+def _with_credit(source: Mapping[str, Any] | None) -> dict[str, Any] | None:
+    """The input source for JSON, with BCData's credit (D55). A query file written before
+    query schema 1.2.0 has no data_credit; the result still carries it."""
+    if source is None:
+        return None
+    from bc_calc.dataset import BCDATA_CREDIT
+
+    return {**source, "data_credit": source.get("data_credit") or BCDATA_CREDIT}
 
 
 def source_line(source: Mapping[str, Any]) -> str:
