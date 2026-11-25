@@ -56,4 +56,4 @@ The same holds for cat abilities that only protect the cat or give money: the im
 
 ## The data itself
 
-bc-calc's real data is bc-dataset's: en, kr and tw <!-- claim:inputs-kr-version -->15.6.1<!-- /claim --> and jp <!-- claim:inputs-jp-version -->15.7.2<!-- /claim -->, built from BCData on fieryhenry's Forgejo, the newest versions BCData held when bc-dataset built them. The game can be a version ahead (Q14); a unit added or changed since then is missing or out of date. bc-calc does not check bc-dataset's values; bc-dataset's own column labels travel with each result.
+bc-calc's real data is bc-dataset's: en <!-- claim:inputs-en-version -->15.6.1<!-- /claim -->, kr <!-- claim:inputs-kr-version -->15.6.1<!-- /claim -->, tw <!-- claim:inputs-tw-version -->15.6.1<!-- /claim --> and jp <!-- claim:inputs-jp-version -->15.7.2<!-- /claim -->, built from BCData on fieryhenry's Forgejo, the newest versions BCData held when bc-dataset built them. The game can be a version ahead (Q14); a unit added or changed since then is missing or out of date. bc-calc does not check bc-dataset's values; bc-dataset's own column labels travel with each result.
