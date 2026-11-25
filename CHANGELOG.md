@@ -59,6 +59,13 @@ Breaking changes to outputs or schemas happen only in major versions.
   (audit not run, bc-dataset audit not finished, column labels from the
   sample, tag state) corrected; tests added for the scan's zip fields and the
   README's Python example.
+- Delta audit 2: ACCURACY's short version, HUMAN_VERIFICATION step 10 and the
+  `tba_frames` and `backswing` wiki notes still described the wiki sources as
+  they were before D48 (or said the wiki states rules it only implies); the
+  BCData credit was missing from docs/CLI.md and docs/SELF_CHECK.md; NOTICE
+  counted eleven cat pages for ten; the kr and tw data versions were not
+  checked by a claim; DATASET.md and LAUNCH_CHECKLIST.md had stale lines. No
+  status, number or result changed.
 
 ## [0.1.0] - 2026-11-05
 

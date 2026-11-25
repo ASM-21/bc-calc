@@ -4,7 +4,7 @@ What Andrew does by hand when the repo is ready to go public (CLAUDE.md section 
 
 ## Before anything
 
-- The Stage 3 audit has run and its fixes are in: done on 2026-10-30, with a delta audit of the later changes (docs/AUDIT.md, "Delta audit: post-audit changes"). Not yet audited: the changes after 9052678 (the 2026-11-11 wiki checks and the move to the live data, docs/AUDIT.md, "Post-audit changes after the delta audit"). Run that delta audit before launch.
+- The Stage 3 audit has run and its fixes are in: done on 2026-10-30, with a delta audit of the later changes (docs/AUDIT.md, "Delta audit: post-audit changes"). The changes after 9052678 (the 2026-11-11 wiki checks and the move to the live data) had a second delta audit on 2026-11-25 (docs/AUDIT.md, "Delta audit 2: 9052678..HEAD (live data)"); its fixes are committed. Anything committed after that audit's record is not audited.
 - Name check by hand: search GitHub for "bc-calc", "bc-math" and "bc-mechanics" with "battle cats". The Stage 1 search was partial (docs/STAGE1_REPORT.md).
 
 ## Repo settings
