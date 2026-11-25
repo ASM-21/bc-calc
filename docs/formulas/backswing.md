@@ -67,7 +67,7 @@ Query: `dps` (dps). Steps up to this formula, as `bc-calc explain` prints them:
 
 ## What a wiki read could settle
 
-Read 2026-11-11 through Andrew's browser (docs/RECON.md section 12). The wiki states this rule, so it is the second source; shown as cross-checked* because the wiki is not shown to be independent of Battle Cats Ultimate (D40).
+Read 2026-11-11 through Andrew's browser (docs/RECON.md section 12). The wiki does not state this rule in words: it gives the attack cycle in two forms, max(animation, last hit + cooldown) and last hit + max(backswing, cooldown), which are equal for every cooldown only when backswing = animation - last hit, and its cat pages show backswing values that fit. On that basis the wiki is the second source (D48), shown as cross-checked* because it is not shown to be independent of Battle Cats Ultimate (D40).
 
 ## Tests
 

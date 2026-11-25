@@ -47,7 +47,7 @@ No worked example: bc-dataset applies this step itself when it builds unit_form_
 
 ## What a wiki read could settle
 
-Read 2026-11-11 through Andrew's browser (docs/RECON.md section 12). The wiki states this rule, so it is the second source; shown as cross-checked* because the wiki is not shown to be independent of Battle Cats Ultimate (D40).
+Read 2026-11-11 through Andrew's browser (docs/RECON.md section 12). The wiki does not state this rule by itself: it gives the actual cooldown as 2x - 1 frames for a TBA stat x (0 when x is 0) and says other tools use 2x. bc-calc keeps the stat file value doubled here and subtracts the 1 in attack_interval, so the two give the same frames; on that basis the wiki is the second source (D48), shown as cross-checked* because it is not shown to be independent of Battle Cats Ultimate (D40).
 
 ## Tests
 

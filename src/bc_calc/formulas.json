@@ -1717,7 +1717,7 @@
       "statement": "The backswing is the part of the attack animation after the last hit.",
       "status": "cross-checked",
       "title": "Backswing",
-      "wiki_check": "Read 2026-11-11 through Andrew's browser (docs/RECON.md section 12). The wiki states this rule, so it is the second source; shown as cross-checked* because the wiki is not shown to be independent of Battle Cats Ultimate (D40)."
+      "wiki_check": "Read 2026-11-11 through Andrew's browser (docs/RECON.md section 12). The wiki does not state this rule in words: it gives the attack cycle in two forms, max(animation, last hit + cooldown) and last hit + max(backswing, cooldown), which are equal for every cooldown only when backswing = animation - last hit, and its cat pages show backswing values that fit. On that basis the wiki is the second source (D48), shown as cross-checked* because it is not shown to be independent of Battle Cats Ultimate (D40)."
     },
     {
       "basis": "derived",
@@ -1837,7 +1837,7 @@
       "statement": "The stat file stores time between attacks in units of 2 frames.",
       "status": "cross-checked",
       "title": "Time between attacks in frames",
-      "wiki_check": "Read 2026-11-11 through Andrew's browser (docs/RECON.md section 12). The wiki states this rule, so it is the second source; shown as cross-checked* because the wiki is not shown to be independent of Battle Cats Ultimate (D40)."
+      "wiki_check": "Read 2026-11-11 through Andrew's browser (docs/RECON.md section 12). The wiki does not state this rule by itself: it gives the actual cooldown as 2x - 1 frames for a TBA stat x (0 when x is 0) and says other tools use 2x. bc-calc keeps the stat file value doubled here and subtracts the 1 in attack_interval, so the two give the same frames; on that basis the wiki is the second source (D48), shown as cross-checked* because it is not shown to be independent of Battle Cats Ultimate (D40)."
     },
     {
       "basis": "derived",

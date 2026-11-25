@@ -92,3 +92,47 @@ def test_wiki_notes_do_not_promise_an_asterisk_a_formula_does_not_have():
         text = formula.raw.get("wiki_check") or ""
         if formula.status_label != "cross-checked*":
             assert "asterisk" not in text, formula.id
+
+
+DOCS = SRC.parents[1] / "docs"
+
+
+def _wiki_pages(formula) -> set[str]:
+    """Titles of the wiki pages a formula cites (from the oldid URL)."""
+    return {re.search(r"title=([^&]+)&", s["url"]).group(1)
+            for s in formula.raw["sources"] if s["tier"] == "S3"}
+
+
+def test_accuracy_short_version_names_every_cross_checked_formula():
+    """Delta audit 2: after D48 the short version still said that everything but the level,
+    treasure, critical and Metal formulas rests on Battle Cats Ultimate alone."""
+    text = (DOCS / "ACCURACY.md").read_text(encoding="utf-8")
+    short = next(p for p in text.split("\n\n") if p.startswith("Short version:"))
+    for formula in registry.formulas().values():
+        named = f"`{formula.id}`" in short
+        assert named == (formula.status is Status.CROSS_CHECKED), formula.id
+
+
+def test_human_verification_step_10_covers_every_page_the_wiki_formulas_rest_on():
+    """Delta audit 2: step 10 (where the wiki's formulas came from) still named only the pages
+    of D40 and said "seven formulas" after D48 added the frame rate and the attack cycle."""
+    text = (DOCS / "HUMAN_VERIFICATION.md").read_text(encoding="utf-8")
+    step = next(line for line in text.splitlines() if line.startswith("10. "))
+    pages = set()
+    for formula in registry.formulas().values():
+        if formula.status is Status.CROSS_CHECKED:
+            pages |= _wiki_pages(formula)
+    assert pages
+    for page in pages:
+        assert page.replace("_", " ") in step.replace("_", " "), page
+    assert "seven" not in step
+
+
+def test_wiki_notes_say_the_wiki_states_a_rule_only_where_it_does():
+    """Delta audit 2: the wiki gives the cooldown as 2x - 1 and the attack cycle in two forms;
+    it does not state tba_frames (2x) or backswing (animation - last hit) by themselves."""
+    for formula_id in ("tba_frames", "backswing"):
+        text = registry.get(formula_id).raw["wiki_check"]
+        assert "states this rule" not in text.replace("does not state this rule", ""), formula_id
+        assert "does not state this rule" in text, formula_id
+    assert "2x - 1" in registry.get("tba_frames").raw["wiki_check"]
