@@ -96,3 +96,37 @@ def test_dev_only_zips_are_named_by_file_name_only():
                       .read_text(encoding="utf-8"))
     for key, asset in prov.get("release_assets_dev_only", {}).items():
         assert "/" not in asset["path"] and asset["path"].endswith(".zip"), key
+
+
+def test_synthetic_worked_examples_say_truly_why_they_are_synthetic():
+    """Delta audit 3 d3-mi5: the pages said no form in the committed sample has the ability,
+    but the sample's ability rows list critical for en unit 6 form 2, whose stats row is past
+    the sample's first 20 rows. The claim now names forms whose stats are in the sample, and
+    this checks it against the sample for every ability an example adds synthetically."""
+    import csv
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("formula_docs",
+                                                  ROOT / "tools" / "formula_docs.py")
+    formula_docs = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(formula_docs)
+    sample = ROOT / "fixtures" / "bc-dataset-sample-en"
+    with (sample / "unit_form_stats.csv").open(encoding="utf-8", newline="") as f:
+        with_stats = {(r["unit_id"], r["form"]) for r in csv.DictReader(f)}
+    with (sample / "unit_form_abilities.csv").open(encoding="utf-8", newline="") as f:
+        carriers: dict[str, set] = {}
+        for r in csv.DictReader(f):
+            carriers.setdefault(r["ability"], set()).add((r["unit_id"], r["form"]))
+    assert carriers.get("critical") and not carriers["critical"] & with_stats
+    checked = set()
+    for query, text in formula_docs._sample_queries().values():
+        if "a SYNTHETIC ability added" not in text:
+            continue
+        assert "no form whose stats are in the committed sample has this ability" in text
+        for ability in query["cat"]["abilities"]:
+            assert not carriers.get(ability["name"], set()) & with_stats, ability["name"]
+            checked.add(ability["name"])
+    assert {"critical", "massive_damage", "insane_damage", "resistant",
+            "insanely_tough"} <= checked
+    for page in sorted((ROOT / "docs" / "formulas").glob("*.md")):
+        assert "no form in the committed sample has" not in page.read_text(encoding="utf-8")

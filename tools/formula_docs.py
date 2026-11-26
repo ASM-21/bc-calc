@@ -72,8 +72,9 @@ def _sample_queries() -> dict[str, tuple[dict[str, Any], str]]:
         return out
 
     synthetic = ("Inputs: real bc-dataset rows from the vendored sample, plus a SYNTHETIC "
-                 "ability added to a form that does not have it, because no form in the "
-                 "committed sample has this ability. The arithmetic is real; the unit is not. "
+                 "ability added to a form that does not have it, because no form whose stats "
+                 "are in the committed sample has this ability. The arithmetic is real; the "
+                 "unit is not. "
                  f"Credit for the real rows: {BCDATA_CREDIT}.")
     qs: dict[str, tuple[dict[str, Any], str]] = {
         "cat_hp": ({**base, "quantity": "cat_hp", "cat": cat0,
