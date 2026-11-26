@@ -1,5 +1,64 @@
 # Stage 3 audit: bc-calc
 
+## Delta audit 3: a5286c5..HEAD, before going public
+
+Run on 2026-11-26 by a fresh session that made none of these commits. Scope: 21e9692 (D54), f8a3c22 (D55), 24e3257 (audit leftovers), f7dbb10 (docs), a855ce9 (D56), listed under "Post-audit changes after delta audit 2" below, plus a public-readiness sweep of the whole repo and its history. Every "done" and "passes" was treated as unverified. Sources: the orchestrator's wiki reading in the suite's captures/2026-11-26-wiki-checks.md section 3, taken as the orchestrator's claim (the wiki is blocked here); fieryhenry's reply in captures/2026-11-09-fieryhenry-reply.md for the credit wording; the four dev-only zips in docs/inputs/bc-dataset/PROVENANCE.json (SHA-256 equal to the listed values).
+
+### Summary
+
+Verdict: **push public when bc-dataset's first release is out.** The five fixes below are committed. Before the first push Andrew decides on the old build paths in git history (d3-mi1); at launch the two "not published" caveats are rewritten, which a test now enforces (d3-mi3). No formula, status, number or result changed in a5286c5..HEAD or in this audit.
+
+| Severity | Found | Fixed | Left open |
+|---|---|---|---|
+| Blocker | 0 | 0 | 0 |
+| Major | 0 | 0 | 0 |
+| Minor | 5 | 5 (1 in part) | the history part of d3-mi1 (Andrew) |
+
+Counts after the audit: formulas verified-in-game 0, cross-checked 0, cross-checked* 11, single-source 20, unverified 0; every full result `single-source`; cases golden 0, reference 37, wiki 34, regression 200, vectors 271.
+
+### Step 1: fresh clone
+
+At a855ce9, from a new clone in the scratch folder, Python 3.13.18: `make verify` passed (ruff clean; pytest 662 passed, 4 skipped: the two template-only ship-check tests and two `dev_zip` tests; 9 schemas and 278 data files; sample-check; wiki-cases-check 13; regression 200; vectors; 31 formula pages; data dictionary; claims 90 markers and 10 caveats, no unused-producer warnings; examples 10 commands). `make ship-check`: "ok, ready to ship". `BC_DATASET_RELEASE_ZIP=<zip> pytest tests/unit/test_dataset.py`: 22 passed for each of en, jp, kr and tw. No failures.
+
+### Step 2: each commit against what it says
+
+| Commit | Holds? | Checked how |
+|---|---|---|
+| 21e9692 (D54), a855ce9 (D56) | Yes, apart from d3-mi4. Under Andrew's rule (a wiki page counts where it states a rule) and the capture: `frame_rate` (Notes: "1f (frame) is a 1/30 second"), `level_total` (Explanation), `attack_interval` (Derived terms > Attack Cycle) and `backswing` (stated in words in Derived terms > Backswing and in Attack Cycle) are `cross-checked*`; `tba_frames` is `single-source`, since the page gives 2x only as other tools' convention and the cooldown as 2x - 1. | `registry.status_counts()` gives 0, 0, 11, 20, 0; the same 11 and 20 in README, ACCURACY (table, short version, status paragraph), FORMULAS, HUMAN_VERIFICATION step 10 and CHANGELOG. Statuses recomputed over every case: wiki 34 and regression 179 answered all `single-source` (21 regression refusals as recorded), reference 33 `single-source` and 4 `cross-checked*` (level-only quantities), as before. |
+| f8a3c22 (D55) | Yes. The credit equals fieryhenry's suggested wording (links as plain URLs) in `--version` (its own line), in each command's `--help` (one line), in the top-level `--help` (wrapped by argparse; words exact) and in `input_source.data_credit` of JSON results and `--print-query` files; plain text keeps the short `input:` line. | CLI run from the clone and from a clean 3.12 install. A 1.0.0 query (X0001 at b54129a) and a 1.1.0 query (X0001 at a5286c5) run through `explain --json`: 1.2.0 results with the credit. A strict validator of a5286c5's result or query schema rejects a 1.2.0 file only for `data_credit` (the object is closed); without it the file passes. Only the local, unpublished v0.1.0 tag carries 1.1.0 and it moves at launch (D49), so no published consumer exists. The 200 regression cases, 34 wiki cases and 271 vectors differ from a5286c5 only in query schema version and `data_credit` (compared by script). |
+| 24e3257 | Numbers yes; wording d3-mi5. Worked example recomputed from the sample: unit 0 form 0 base attack 8, level 10 multiplier 2.8, 8 x 2.8 = 22.4, rounded half up 22; treasure 300 gives 2.5, 22 x 2.5 = 55; critical 55 x 2 = 110, and BCU's double reading (int)(55 x 0.01 x 200) is 110, so the readings agree as printed. | Per-region ACCURACY table equals docs/scans/*.json; each region's burst counts sum to its forms (en 1,230 + 811 + 114 + 0 = 2,155). |
+| f7dbb10 | Yes (docs only). | |
+
+### Step 3: public-readiness sweep
+
+- Secrets, personal data, employer: none beyond the identity block. Build-machine paths: d3-mi1. The captures/ files cited in formulas.json and RECON are the orchestrator's notes outside this repo (the convention since RECON section 12); the cited sources are the wiki revision links. The inputs' PROVENANCE notes and RECON.md (byte copy of bc-dataset f48d1eb) name Andrew's private repo ASM-21/bc-suite-wip: a name, not a secret.
+- Commits: all 73 up to a855ce9 and this audit's have author and committer `Andrew Morrissey <77601626+ASM-21@users.noreply.github.com>`, as does the v0.1.0 tagger; the only session link in any message is the trailer.
+- Non-affiliation text verbatim in README, NOTICE and TAKEDOWN; TAKEDOWN says how to reach the maintainer; NOTICE lists every source with its licence status.
+- A stranger's install, simulated in a clean Python 3.12.3 venv from a clone of HEAD: `bc-calc --version` prints the credit, `stats` on the en zip works, the README library example prints 700; the quick start's sample command without a clone exits 3 (d3-mi2). Before bc-dataset publishes, README and DATASET say plainly that only the shipped sample works; after, nothing made them change (d3-mi3).
+- docs/LAUNCH_CHECKLIST.md now records this audit, the step for when bc-dataset publishes, the history decision and the credit in CLI output.
+
+### Findings
+
+| # | Finding | Evidence | Status |
+|---|---|---|---|
+| d3-mi1 | docs/inputs/bc-dataset/PROVENANCE.json named where the dev-only zips sat on the build machine (four absolute sandbox paths). Git history keeps such paths in 64 of the 73 commits up to a855ce9, from f21f495 on, including fb48e7f (v0.1.0); the older ones include a session folder id. | `git grep` of HEAD and of every commit. | Fixed 45479ec: file names only, with a note; `test_no_tracked_file_names_a_path_or_session_of_the_build_machine`, `test_dev_only_zips_are_named_by_file_name_only`. Open part: history (Andrew, LAUNCH_CHECKLIST). |
+| d3-mi2 | README's quick start installed from the tag, then ran commands on fixtures/, which a pip install does not bring; no clone command, and no link to where release zips are. | Clean-venv run: exit 3. | Fixed 2177d14: clone lines before the first command, Releases link in README and DATASET; `test_readme_quick_start_clones_before_the_sample_commands`. |
+| d3-mi3 | bc-calc goes public right after bc-dataset's first release, but the caveats `readme-no-dataset-release` and `dataset-not-yet-published` say there is none, and nothing tied them to the inputs; the launch checklist had no step for them. | caveats.txt; LAUNCH_CHECKLIST at a855ce9. | Fixed e1c7afa: `test_not_published_caveats_follow_the_inputs` fails once the inputs are from a published release while either caveat stays; checklist step added. |
+| d3-mi4 | D56 wrote that the frame-rate quote "is in Notes and is still present at revision 519918" on the source citing 515398; the capture read 519918 only. | capture section 3; its header (revision ids at read time). | Fixed e9ee119 (note and RECON); `test_a_section_read_at_a_later_revision_says_so`. |
+| d3-mi5 | Six formula pages, among them the new `critical_hit` example, said the ability is SYNTHETIC because "no form in the committed sample has this ability"; the sample lists critical for en unit 6 form 2, whose stats row is not in it. | fixtures/bc-dataset-sample-en/unit_form_abilities.csv. | Fixed e695bfb ("no form whose stats are in the committed sample"); `test_synthetic_worked_examples_say_truly_why_they_are_synthetic` checks it against the sample. |
+
+Noted, not findings: piping output to `head` prints a BrokenPipeError traceback (since M3, outside the range); `input_source.data_credit` is added to any query's input source, also one typed by hand, while every input source the loader writes is bc-dataset's, built from BCData; library results without an input source carry no credit (D55 is about CLI output); D55's "no release ever carried 1.1.0" means no published release.
+
+### Open items
+
+1. d3-mi1, history: accept the old build paths or rewrite history before the first push (Andrew). The orchestrator's input feed writes those paths; the new test fails if a later copy brings them back.
+2. At launch (LAUNCH_CHECKLIST): new inputs from the published bc-dataset release, the two caveats rewritten, CHANGELOG folded into 0.1.0, the tag moved (D49).
+3. Unchanged from delta audit 2: nothing checked in game (MA5), wiki page history (HUMAN_VERIFICATION step 10), Q25.
+
+### Final fresh-clone run
+
+At e695bfb, from a new clone: `make verify` passed under Python 3.13.18 and 3.12.3 (pytest 669 passed, 4 skipped; claims 90 markers, 10 caveats; everything else as in step 1), and `make ship-check`: "ok, ready to ship". The commit recording this section changes docs only.
+
 ## Post-audit changes after delta audit 2
 
 Made after a5286c5 (delta audit 2's record of its final fresh-clone run, below) by a build session, on Andrew's decisions of 2026-11-25 on that audit's open items. **Not audited.**
