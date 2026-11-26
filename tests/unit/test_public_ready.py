@@ -1,0 +1,48 @@
+"""Public-readiness checks (delta audit 3, docs/AUDIT.md): what a stranger sees once the repo
+is public."""
+
+from __future__ import annotations
+
+import json
+import subprocess
+
+import pytest
+
+from tests.corpus import ROOT
+
+# Built from parts so that this file does not match itself.
+SANDBOX_MARKERS = ("/home/" + "claude", "/tmp/" + "claude", "/root/" + ".", "claude.ai/code/"
+                   + "session_")
+
+
+def _tracked_text_files() -> list:
+    try:
+        out = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, capture_output=True,
+                             check=True).stdout
+    except (OSError, subprocess.CalledProcessError):
+        pytest.skip("not a git checkout")
+    files = []
+    for name in out.decode("utf-8").split("\0"):
+        path = ROOT / name
+        if not name or not path.is_file():
+            continue
+        try:
+            files.append((name, path.read_text(encoding="utf-8")))
+        except UnicodeDecodeError:
+            continue  # binary (the social preview)
+    return files
+
+
+def test_no_tracked_file_names_a_path_or_session_of_the_build_machine():
+    """Delta audit 3: the inputs' PROVENANCE.json named where the dev-only zips sat on the
+    build machine. Session links belong in commit trailers only."""
+    found = [f"{name}: {marker}" for name, text in _tracked_text_files()
+             for marker in SANDBOX_MARKERS if marker in text]
+    assert not found, found
+
+
+def test_dev_only_zips_are_named_by_file_name_only():
+    prov = json.loads((ROOT / "docs" / "inputs" / "bc-dataset" / "PROVENANCE.json")
+                      .read_text(encoding="utf-8"))
+    for key, asset in prov.get("release_assets_dev_only", {}).items():
+        assert "/" not in asset["path"] and asset["path"].endswith(".zip"), key
