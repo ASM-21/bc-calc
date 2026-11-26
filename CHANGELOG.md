@@ -60,6 +60,10 @@ Breaking changes to outputs or schemas happen only in major versions.
 
 ### Fixed
 
+- Delta audit 3 d3-mi3: nothing tied the two "bc-dataset has not published"
+  caveats to the inputs, and the launch checklist had no step for them; a test
+  now fails once the inputs come from a published release while they remain,
+  and the checklist says what to do then.
 - Delta audit 3 d3-mi2: the README's quick start ran commands against the
   shipped sample without saying how to get it after a pip install; it now gives
   the `git clone` first, and README and DATASET link bc-dataset's Releases page.

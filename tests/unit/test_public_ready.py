@@ -57,6 +57,40 @@ def test_readme_quick_start_clones_before_the_sample_commands():
         assert "https://github.com/ASM-21/bc-dataset/releases" in text, path
 
 
+NOT_PUBLISHED_CAVEATS = ("readme-no-dataset-release", "dataset-not-yet-published")
+
+
+def stale_caveats(published: bool, caveat_ids: list[str]) -> list[str]:
+    """The not-published caveats must stand while bc-dataset has no release and go once the
+    inputs come from a published one (docs/LAUNCH_CHECKLIST.md)."""
+    if published:
+        return [f"{c}: bc-dataset has published; rewrite this caveat and drop it from "
+                "caveats.txt" for c in NOT_PUBLISHED_CAVEATS if c in caveat_ids]
+    return [f"{c}: bc-dataset has not published; keep this caveat"
+            for c in NOT_PUBLISHED_CAVEATS if c not in caveat_ids]
+
+
+def _inputs_published() -> bool:
+    inputs = ROOT / "docs" / "inputs" / "bc-dataset"
+    prov = json.loads((inputs / "PROVENANCE.json").read_text(encoding="utf-8"))
+    latest = json.loads((inputs / "LATEST.json").read_text(encoding="utf-8"))
+    return bool(prov.get("published")) or any(
+        r.get("published") or r.get("asset_url") for r in latest["regions"].values())
+
+
+def test_not_published_caveats_follow_the_inputs():
+    """Delta audit 3 d3-mi3: bc-calc goes public right after bc-dataset's first release, and
+    then README and DATASET must stop saying there is none."""
+    lines = (ROOT / "caveats.txt").read_text(encoding="utf-8").splitlines()
+    ids = [x.strip() for x in lines if x.strip() and not x.startswith("#")]
+    assert stale_caveats(_inputs_published(), ids) == []
+
+
+def test_stale_caveats_catches_both_directions():
+    assert stale_caveats(True, list(NOT_PUBLISHED_CAVEATS)) and stale_caveats(False, [])
+    assert stale_caveats(True, []) == [] and stale_caveats(False, list(NOT_PUBLISHED_CAVEATS)) == []
+
+
 def test_dev_only_zips_are_named_by_file_name_only():
     prov = json.loads((ROOT / "docs" / "inputs" / "bc-dataset" / "PROVENANCE.json")
                       .read_text(encoding="utf-8"))
