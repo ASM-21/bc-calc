@@ -4,7 +4,7 @@ bc-calc computes from bc-dataset's tables (https://github.com/ASM-21/bc-dataset)
 
 ## Getting the data
 
-bc-dataset publishes one zip per region and game version as a GitHub release asset, named like `bc-dataset-en-15.6.1.zip`. Download the one you want from bc-dataset's Releases page and pass its path to `--dataset`, or extract it and pass the folder. Its `LATEST.json` lists the newest release per region.
+bc-dataset publishes one zip per region and game version as a GitHub release asset, named like `bc-dataset-en-15.6.1.zip`. Download the one you want from bc-dataset's Releases page (https://github.com/ASM-21/bc-dataset/releases) and pass its path to `--dataset`, or extract it and pass the folder. Its `LATEST.json` lists the newest release per region.
 
 <!-- caveat:dataset-not-yet-published -->At the time of writing bc-dataset has not published any release yet (its `LATEST.json` has no asset URLs), although its own independent audits have passed; its delta audit of the move to the live data had not run when the snapshot bc-calc reads was taken (docs/inputs/bc-dataset/PROVENANCE.json). Until it publishes, the only data that ships with bc-calc is the small real sample in `fixtures/bc-dataset-sample-en/`: the first 20 rows of each en <!-- claim:sample-en-version -->15.6.1<!-- /claim --> table, copied from bc-dataset's committed samples by `tools/vendor_sample.py` (`make sample`; `make verify` checks the copy), with a PROVENANCE.json. Results from it are labeled `partial`. Credit: game data sourced from BCData (https://git.battlecatsmodding.org/fieryhenry/BCData) which is hosted by fieryhenry (https://codeberg.org/fieryhenry).
 

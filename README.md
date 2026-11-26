@@ -14,7 +14,14 @@ Install from a git tag (no PyPI; Python 3.12 or later):
 pip install git+https://github.com/ASM-21/bc-calc@v0.1.0
 ```
 
-From a clone of this repo, the commands below run against a small real sample of bc-dataset that ships with the repo. For every unit and enemy you need a bc-dataset release zip, passed to `--dataset` (docs/DATASET.md).
+The commands below run against a small real sample of bc-dataset that ships with the repo, so run them from a clone:
+
+```sh
+git clone https://github.com/ASM-21/bc-calc
+cd bc-calc
+```
+
+For every unit and enemy you need a bc-dataset release zip from [bc-dataset's Releases page](https://github.com/ASM-21/bc-dataset/releases), passed to `--dataset` (docs/DATASET.md).
 
 <!-- caveat:readme-no-dataset-release -->bc-dataset has not published a release yet, so for now only the shipped sample (the first few units and enemies of en <!-- claim:sample-en-version -->15.6.1<!-- /claim -->) works. Until it does, bc-calc is useful for the formulas and their sources, not for looking up arbitrary units.
 

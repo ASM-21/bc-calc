@@ -41,6 +41,22 @@ def test_no_tracked_file_names_a_path_or_session_of_the_build_machine():
     assert not found, found
 
 
+def test_readme_quick_start_clones_before_the_sample_commands():
+    """Delta audit 3 d3-mi2: the quick start's commands read fixtures/, which a pip install
+    from the tag does not bring, so the README gives the clone before the first such command
+    and says where the full data comes from."""
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    quick = readme.split("## Use it in 30 seconds", 1)[1].split("\n## ", 1)[0]
+    clone = quick.find("git clone https://github.com/ASM-21/bc-calc\ncd bc-calc\n")
+    first_sample_command = quick.find("$ bc-calc ")
+    assert clone != -1 and first_sample_command != -1
+    assert clone < first_sample_command
+    assert "fixtures/bc-dataset-sample-en" in quick[first_sample_command:]
+    for path in ("README.md", "docs/DATASET.md"):
+        text = (ROOT / path).read_text(encoding="utf-8")
+        assert "https://github.com/ASM-21/bc-dataset/releases" in text, path
+
+
 def test_dev_only_zips_are_named_by_file_name_only():
     prov = json.loads((ROOT / "docs" / "inputs" / "bc-dataset" / "PROVENANCE.json")
                       .read_text(encoding="utf-8"))

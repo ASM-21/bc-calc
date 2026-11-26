@@ -60,6 +60,11 @@ Breaking changes to outputs or schemas happen only in major versions.
 
 ### Fixed
 
+- Delta audit 3 d3-mi2: the README's quick start ran commands against the
+  shipped sample without saying how to get it after a pip install; it now gives
+  the `git clone` first, and README and DATASET link bc-dataset's Releases page.
+- Delta audit 3 d3-mi1: the inputs' PROVENANCE.json named where the dev-only
+  zips sat on the build machine; it now names them by file name.
 - Delta audit 2 d2-mi9: the wiki sources named sections the page reading did
   not record; they now cite the sections read on 2026-11-26 (frame rate in
   Special Abilities, Notes; plus levels in Level-up, Explanation; the attack
