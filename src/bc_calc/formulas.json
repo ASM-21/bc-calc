@@ -38,8 +38,8 @@
           "licence": "CC BY-SA 4.0",
           "lines": null,
           "name": "Battle Cats Wiki (Miraheze), Special Abilities",
-          "note": "\"1f (frame) is a 1/30 second, thus 30f is 1 second\". Cat pages show frames and seconds side by side at that rate.",
-          "path": "Special Abilities, section frames",
+          "note": "\"1f (frame) is a 1/30 second, thus 30f is 1 second\". Cat pages show frames and seconds side by side at that rate. Section read 2026-11-26 through Andrew's browser (captures/2026-11-26-wiki-checks.md section 3): the statement is in Notes and is still present at revision 519918.",
+          "path": "Special Abilities, section Notes",
           "tier": "S3",
           "url": "https://battlecats.miraheze.org/w/index.php?title=Special_Abilities&oldid=515398"
         }
@@ -98,8 +98,8 @@
           "licence": "CC BY-SA 4.0",
           "lines": null,
           "name": "Battle Cats Wiki (Miraheze), Level-up",
-          "note": "\"Each plus level is equivalent to a natural level\" (Tank Cat's cap given as 20+90).",
-          "path": "Level-up, section Level Caps",
+          "note": "\"Each plus level is equivalent to a natural level\" (Tank Cat's cap given as 20+90). Section read 2026-11-26 through Andrew's browser (captures/2026-11-26-wiki-checks.md section 3): the statement is in Explanation, not Level Caps.",
+          "path": "Level-up, section Explanation",
           "tier": "S3",
           "url": "https://battlecats.miraheze.org/w/index.php?title=Level-up&oldid=437316"
         }
@@ -1651,7 +1651,7 @@
       "basis": "derived",
       "equation": "backswing = attack_animation_frames - last_foreswing_frames",
       "id": "backswing",
-      "independence_unproven": false,
+      "independence_unproven": true,
       "inputs": [
         {
           "description": "Attack animation length.",
@@ -1708,16 +1708,16 @@
           "licence": "CC BY-SA 4.0",
           "lines": null,
           "name": "Battle Cats Wiki (Miraheze), Attack Timings",
-          "note": "Its two forms of the cycle, max(animation, last hit + cooldown) = last hit + max(backswing, cooldown), make backswing = animation - last hit.",
-          "path": "Attack Timings, section attack cycle",
+          "note": "States the rule in words: \"Backswing is the amount of time between the attack dealing damage and the attack animation ending.\" (Derived terms > Backswing) and \"backswing is just calculated as anim − attlength\" (Derived terms > Attack Cycle); sections read 2026-11-26 through Andrew's browser (captures/2026-11-26-wiki-checks.md section 3).",
+          "path": "Attack Timings, sections Derived terms > Backswing and Derived terms > Attack Cycle",
           "tier": "S3",
           "url": "https://battlecats.miraheze.org/w/index.php?title=Attack_Timings&oldid=289931"
         }
       ],
       "statement": "The backswing is the part of the attack animation after the last hit.",
-      "status": "single-source",
+      "status": "cross-checked",
       "title": "Backswing",
-      "wiki_check": "Read 2026-11-11 through Andrew's browser (docs/RECON.md section 12). The wiki does not state this rule in words: it implies it through its 2x - 1 cooldown convention and its two forms of the attack cycle, max(animation, last hit + cooldown) and last hit + max(backswing, cooldown), which are equal for every cooldown only when backswing = animation - last hit; its cat pages show backswing values that fit. Under Andrew's rule of 2026-11-25 (D54), a wiki page counts as a second source only where it states a rule, not where it implies one, so this stays single-source; the wiki is cited for what it does state."
+      "wiki_check": "Read 2026-11-11 through Andrew's browser (docs/RECON.md section 12); sections read 2026-11-26 (captures/2026-11-26-wiki-checks.md section 3). The wiki states this rule in words, in two sections: \"Backswing is the amount of time between the attack dealing damage and the attack animation ending.\" and \"backswing is just calculated as anim − attlength\". Under Andrew's rule of 2026-11-25 (D54) a wiki page counts as a second source where it states a rule, so the wiki is the second source; D56 corrects D54, which had taken the rule to be only implied. Shown as cross-checked* because the wiki is not shown to be independent of Battle Cats Ultimate (D40)."
     },
     {
       "basis": "derived",
@@ -1775,8 +1775,8 @@
           "licence": "CC BY-SA 4.0",
           "lines": null,
           "name": "Battle Cats Wiki (Miraheze), Attack Timings",
-          "note": "attack cycle = max(animation, last hit + cooldown) = last hit + max(backswing, cooldown), with cooldown 2x - 1 for a TBA stat x and 0 when x is 0. With bc-calc's time between attacks t = 2x this is last foreswing + max(t - 1, backswing); for x = 0, max(-1, backswing) = max(0, backswing). Worked examples and eleven cat-page cycles are in tests/wiki/.",
-          "path": "Attack Timings, section attack cycle",
+          "note": "attack cycle = max(animation, last hit + cooldown) = last hit + max(backswing, cooldown), with cooldown 2x - 1 for a TBA stat x and 0 when x is 0. With bc-calc's time between attacks t = 2x this is last foreswing + max(t - 1, backswing); for x = 0, max(-1, backswing) = max(0, backswing). Worked examples and eleven cat-page cycles are in tests/wiki/. Section read 2026-11-26 through Andrew's browser (captures/2026-11-26-wiki-checks.md section 3).",
+          "path": "Attack Timings, section Derived terms > Attack Cycle",
           "tier": "S3",
           "url": "https://battlecats.miraheze.org/w/index.php?title=Attack_Timings&oldid=289931"
         }
@@ -1828,8 +1828,8 @@
           "licence": "CC BY-SA 4.0",
           "lines": null,
           "name": "Battle Cats Wiki (Miraheze), Attack Timings",
-          "note": "The actual cooldown is 2x - 1 frames for a TBA stat x (0 if x is 0) and other tools use 2x: the stat file value doubled, as here, and bc-calc's interval subtracts the 1 (attack_interval).",
-          "path": "Attack Timings, section attack cycle",
+          "note": "The actual cooldown is 2x - 1 frames for a TBA stat x (0 if x is 0) and other tools use 2x: the stat file value doubled, as here, and bc-calc's interval subtracts the 1 (attack_interval). Section read 2026-11-26 through Andrew's browser (captures/2026-11-26-wiki-checks.md section 3).",
+          "path": "Attack Timings, section Terms > Time Between Attacks",
           "tier": "S3",
           "url": "https://battlecats.miraheze.org/w/index.php?title=Attack_Timings&oldid=289931"
         }

@@ -39,7 +39,7 @@ Statuses (CLAUDE.md A3):
 | [`burst_damage`](formulas/burst_damage.md) | Burst damage of one attack | `single-source` | `derived` | 0 | 0 | 0 | 19 |
 | [`expected_critical`](formulas/expected_critical.md) | Expected damage with a critical chance | `single-source` | `modeled` | 0 | 0 | 0 | 0 |
 | [`attack_interval_supplied`](formulas/attack_interval_supplied.md) | Attack interval supplied by the caller | `single-source` | `source` | 0 | 0 | 0 | 0 |
-| [`backswing`](formulas/backswing.md) | Backswing | `single-source` | `derived` | 0 | 12 | 13 | 0 |
+| [`backswing`](formulas/backswing.md) | Backswing | `cross-checked*` | `derived` | 0 | 12 | 13 | 0 |
 | [`attack_interval`](formulas/attack_interval.md) | Attack interval | `cross-checked*` | `derived` | 0 | 12 | 13 | 0 |
 | [`tba_frames`](formulas/tba_frames.md) | Time between attacks in frames | `single-source` | `derived` | 0 | 0 | 0 | 0 |
 | [`dps`](formulas/dps.md) | Damage per second | `single-source` | `derived` | 0 | 0 | 0 | 0 |

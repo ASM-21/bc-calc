@@ -304,6 +304,8 @@ The attack-cycle rule equals bc-calc's: with t = 2x, last foreswing + max(t - 1,
 
 Update 2026-11-25 (D54): the page states the attack interval rule but only implies `tba_frames` and `backswing` (through its 2x - 1 cooldown convention and its two forms of the cycle). Under Andrew's rule that a wiki page counts only where it states a rule, those two are `single-source` again; the table's "Effect" column above records what D48 did on 2026-11-11.
 
+Update 2026-11-26 (D56; captures/2026-11-26-wiki-checks.md section 3): read again, the page does state the backswing rule in words ("Backswing is the amount of time between the attack dealing damage and the attack animation ending.", section Derived terms > Backswing; "backswing is just calculated as anim − attlength", Derived terms > Attack Cycle), so `backswing` is `cross-checked*` again; `tba_frames` stays `single-source`. Sections of the quotes: frame rate, Special Abilities > Notes (still present at revision 519918); plus levels, Level-up > Explanation; attack cycle, Attack Timings > Derived terms > Attack Cycle; time between attacks, Terms > Time Between Attacks.
+
 ## 13. Live data (2026-11-19)
 
 The orchestrator copied bc-dataset f48d1eb into docs/inputs/bc-dataset/ (3216dbf): en, kr and tw 15.6.1 and jp 15.7.2, built in GitHub Actions from BCData on fieryhenry's Forgejo at 8644713 (retrieved 2026-11-12), table schema 1.3.3, registry schema 1.3.0. Before: bc-dataset b584f08, en, kr and tw 14.7.0 and jp 15.0.0 from BCData's GitHub copy at ce139aa. The dev-only zips were checked against PROVENANCE.json and LATEST.json (same SHA-256). Credit: game data sourced from BCData (https://git.battlecatsmodding.org/fieryhenry/BCData) which is hosted by fieryhenry (https://codeberg.org/fieryhenry).

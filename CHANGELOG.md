@@ -9,17 +9,20 @@ Breaking changes to outputs or schemas happen only in major versions.
 
 ### Changed
 
+- `backswing` is `cross-checked*` again: the wiki's Attack Timings page states
+  the rule in words, so D54's premise did not hold for it (D56). `tba_frames`
+  stays `single-source`. Status counts: cross-checked* 11, single-source 20.
+  No result changes.
 - The CLI prints fieryhenry's BCData credit in every `--help` and in
   `--version`, and JSON results and `--print-query` files carry it in
   `input_source.data_credit`; plain text results keep the short `input:` line
   (D55). Query and result schema 1.2.0 (1.0.0 and 1.1.0 queries are still
   read). The regression and attack-cycle wiki cases were re-recorded for the
   new field; no value changed.
-- `tba_frames` and `backswing` are `single-source` again: the wiki implies
-  them through its 2x - 1 cooldown convention but does not state them, and a
-  wiki page counts as a second source only where it states a rule (D54).
-  Status counts: cross-checked* 10, single-source 21. No result changes;
-  every full calculation was already `single-source`.
+- `tba_frames` and `backswing` went back to `single-source` on the premise that
+  the wiki implies them, because a wiki page counts as a second source only
+  where it states a rule (D54); corrected for `backswing` by D56 (above).
+  No result changes; every full calculation was already `single-source`.
 - Data: bc-dataset's live-data inputs (f48d1eb): en, kr and tw 15.6.1 and jp
   15.7.2, from BCData on fieryhenry's Forgejo (before: 14.7.0 and jp 15.0.0
   from BCData's GitHub copy). The vendored sample, the regression cases' input
@@ -38,8 +41,8 @@ Breaking changes to outputs or schemas happen only in major versions.
   "Jeanne, type ψ" (same stats).
 - The Battle Cats Wiki is now a source for plus levels (`level_total`), the
   frame rate (`frame_rate`; Q10 closed) and the attack cycle (`attack_interval`,
-  `backswing`, `tba_frames`), all `cross-checked*` under D40 (D48); the last
-  two went back to `single-source` by D54 (above).
+  `backswing`, `tba_frames`), all `cross-checked*` under D40 (D48); `tba_frames`
+  is `single-source` since D54, and `backswing` is `cross-checked*` (D56).
 
 ### Added
 
@@ -57,6 +60,10 @@ Breaking changes to outputs or schemas happen only in major versions.
 
 ### Fixed
 
+- Delta audit 2 d2-mi9: the wiki sources named sections the page reading did
+  not record; they now cite the sections read on 2026-11-26 (frame rate in
+  Special Abilities, Notes; plus levels in Level-up, Explanation; the attack
+  cycle, time between attacks and backswing in Attack Timings' own sections).
 - Stage 3 audit mi6: the `critical_hit` page had no worked example; it now
   shows a real row's hit doubled as a critical hit (55 to 110).
 - Stage 3 audit mi10: 15 claim producers were unused, so every `make verify`

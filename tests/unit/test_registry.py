@@ -129,27 +129,56 @@ def test_human_verification_step_10_covers_every_page_the_wiki_formulas_rest_on(
 
 
 def test_wiki_notes_say_the_wiki_states_a_rule_only_where_it_does():
-    """Delta audit 2: the wiki gives the cooldown as 2x - 1 and the attack cycle in two forms;
-    it does not state tba_frames (2x) or backswing (animation - last hit) by themselves."""
-    for formula_id in ("tba_frames", "backswing"):
-        text = registry.get(formula_id).raw["wiki_check"]
-        assert "states this rule" not in text.replace("does not state this rule", ""), formula_id
-        assert "does not state this rule" in text, formula_id
-    assert "2x - 1" in registry.get("tba_frames").raw["wiki_check"]
+    """Delta audit 2: the wiki gives the cooldown as 2x - 1 and calls 2x other tools'
+    convention; it does not state tba_frames (2x) by itself. D56: it does state backswing in
+    words (Attack Timings, Derived terms > Backswing; captures/2026-11-26-wiki-checks.md)."""
+    text = registry.get("tba_frames").raw["wiki_check"]
+    assert "states this rule" not in text.replace("does not state this rule", "")
+    assert "does not state this rule" in text
+    assert "2x - 1" in text
+    backswing = registry.get("backswing").raw["wiki_check"]
+    assert "states this rule in words" in backswing
+    assert "does not state" not in backswing
+    assert "Backswing is the amount of time between the attack dealing damage" in backswing
 
 
 def test_a_rule_the_wiki_only_implies_is_not_a_second_source():
     """D54 (Andrew, 2026-11-25): a wiki page counts as a second source only where it states a
-    rule. tba_frames and backswing are implied by Attack Timings' 2x - 1 cooldown convention,
-    so they are single-source, and no formula whose wiki note says the page does not state its
-    rule may rest on the wiki for cross-checked."""
-    for formula_id in ("tba_frames", "backswing"):
-        formula = registry.get(formula_id)
-        assert formula.status is Status.SINGLE_SOURCE, formula_id
-        assert formula.independence_unproven is False, formula_id
-        assert "2x - 1 cooldown convention" in formula.raw["wiki_check"], formula_id
+    rule. tba_frames is implied by Attack Timings' 2x - 1 cooldown convention, so it is
+    single-source. D56 (2026-11-26) corrects D54 for backswing: the page states it in words, so
+    it is cross-checked* (BCU plus the wiki). No formula whose wiki note says the page does not
+    state its rule may rest on the wiki for cross-checked."""
+    tba = registry.get("tba_frames")
+    assert tba.status is Status.SINGLE_SOURCE and tba.independence_unproven is False
+    assert "2x - 1 cooldown convention" in tba.raw["wiki_check"]
+    backswing = registry.get("backswing")
+    assert backswing.status is Status.CROSS_CHECKED and backswing.independence_unproven is True
+    assert backswing.status_label == "cross-checked*"
     for formula in registry.formulas().values():
         if "does not state this rule" in (formula.raw.get("wiki_check") or ""):
             assert formula.status is not Status.CROSS_CHECKED, formula.id
     counts = registry.status_counts()
-    assert (counts["cross-checked*"], counts["single-source"]) == (10, 21)
+    assert (counts["cross-checked*"], counts["single-source"]) == (11, 20)
+
+
+def test_wiki_sections_are_the_ones_read_on_2026_11_26():
+    """d2-mi9: the section names of the 2026-11-11 quotes, as read on 2026-11-26
+    (captures/2026-11-26-wiki-checks.md section 3)."""
+    want = {
+        "frame_rate": "Special Abilities, section Notes",
+        "level_total": "Level-up, section Explanation",
+        "attack_interval": "Attack Timings, section Derived terms > Attack Cycle",
+        "tba_frames": "Attack Timings, section Terms > Time Between Attacks",
+        "backswing": ("Attack Timings, sections Derived terms > Backswing and Derived terms > "
+                      "Attack Cycle"),
+    }
+    for formula_id, path in want.items():
+        paths = [s["path"] for s in registry.get(formula_id).raw["sources"] if s["tier"] == "S3"]
+        assert path in paths, (formula_id, paths)
+    for formula in registry.formulas().values():
+        for s in formula.raw["sources"]:
+            assert s["path"] not in ("Special Abilities, section frames",
+                                     "Level-up, section Level Caps",
+                                     "Attack Timings, section attack cycle"), formula.id
+    frame = next(s for s in registry.get("frame_rate").raw["sources"] if s["tier"] == "S3")
+    assert "519918" in frame["note"] and "515398" in frame["url"]

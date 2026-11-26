@@ -43,7 +43,7 @@ Query: `cat_hp` (cat_hp). Steps up to this formula, as `bc-calc explain` prints 
 
 - S2, Battle Cats Ultimate (BCU_java_util_common) (licence unverified): [`util/unit/EForm.java` lines 41](https://github.com/battlecatsultimate/BCU_java_util_common/blob/8920447e73bea56289a2da5a2a9294e24ff08c67/util/unit/EForm.java#L41) at `8920447e`
 - S2, battlecatsinfo (licence MIT): [`template/js/unit.mjs` lines 1457-1462](https://github.com/battlecatsinfo/battlecatsinfo.github.io/blob/4baf8c1b468230a14f9350d646f60d888e3fe75d/template/js/unit.mjs#L1457-L1462) at `4baf8c1b`. battlecatsinfo's main developer said its formulas were at first mostly referenced from Battle Cats Ultimate (github.com/battlecatsinfo/battlecatsinfo.github.io/issues/50), so its agreement is not an independent second source (D43); kept as a consistency check.
-- S3, Battle Cats Wiki (Miraheze), Level-up (licence CC BY-SA 4.0): [Level-up, section Level Caps](https://battlecats.miraheze.org/w/index.php?title=Level-up&oldid=437316) (permanent revision link). "Each plus level is equivalent to a natural level" (Tank Cat's cap given as 20+90).
+- S3, Battle Cats Wiki (Miraheze), Level-up (licence CC BY-SA 4.0): [Level-up, section Explanation](https://battlecats.miraheze.org/w/index.php?title=Level-up&oldid=437316) (permanent revision link). "Each plus level is equivalent to a natural level" (Tank Cat's cap given as 20+90). Section read 2026-11-26 through Andrew's browser (captures/2026-11-26-wiki-checks.md section 3): the statement is in Explanation, not Level Caps.
 
 ## Known limits
 
