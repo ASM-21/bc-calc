@@ -60,6 +60,9 @@ Breaking changes to outputs or schemas happen only in major versions.
 
 ### Fixed
 
+- Delta audit 3 d3-mi4: the frame rate's wiki source said its quote is in
+  Special Abilities' Notes section at the cited revision 515398; the section
+  was read at the later revision 519918, and the note now says so.
 - Delta audit 3 d3-mi3: nothing tied the two "bc-dataset has not published"
   caveats to the inputs, and the launch checklist had no step for them; a test
   now fails once the inputs come from a published release while they remain,

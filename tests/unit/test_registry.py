@@ -182,3 +182,14 @@ def test_wiki_sections_are_the_ones_read_on_2026_11_26():
                                      "Attack Timings, section attack cycle"), formula.id
     frame = next(s for s in registry.get("frame_rate").raw["sources"] if s["tier"] == "S3")
     assert "519918" in frame["note"] and "515398" in frame["url"]
+
+
+def test_a_section_read_at_a_later_revision_says_so():
+    """Delta audit 3 d3-mi4: the 2026-11-26 read of Special Abilities was of revision 519918;
+    bc-calc cites 515398, which nobody reopened, so the note must not say the section was seen
+    there (captures/2026-11-26-wiki-checks.md section 3)."""
+    frame = next(s for s in registry.get("frame_rate").raw["sources"] if s["tier"] == "S3")
+    assert "oldid=515398" in frame["url"]
+    assert "at revision 519918" in frame["note"]
+    assert "515398 was not reopened" in frame["note"]
+    assert "is in Notes and is still present" not in frame["note"]
