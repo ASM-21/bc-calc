@@ -5,9 +5,7 @@ regression-proves-nothing
 cross-checked-asterisk
 no-golden-cases
 dps-is-uninterrupted
-dataset-not-yet-published
 self-check-is-not-the-audit
 bcu-witch-eva-regression
-readme-no-dataset-release
 reference-partly-circular
 bcdata-credit
