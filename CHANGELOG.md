@@ -9,6 +9,10 @@ Breaking changes to outputs or schemas happen only in major versions.
 
 ### Changed
 
+- Data: inputs copied from bc-dataset's main after its first published
+  releases (en, kr and tw 15.6.1, jp 15.7.2; table schema 1.4.0). The README
+  and docs/DATASET.md no longer say bc-dataset has not published. The
+  regression cases' input source was re-recorded; no value changed.
 - `backswing` is `cross-checked*` again: the wiki's Attack Timings page states
   the rule in words, so D54's premise did not hold for it (D56). `tba_frames`
   stays `single-source`. Status counts: cross-checked* 11, single-source 20.
