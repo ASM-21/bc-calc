@@ -2,17 +2,17 @@
 
 How far each output of bc-calc can be trusted (CLAUDE.md A3). The status of every formula is set in one place, `src/bc_calc/formulas.json`, and every number on this page comes from `make claims` or from `tools/formula_docs.py`.
 
-Short version: no formula has been checked against the game yet. The level and plus-level formulas, the treasure factor and truncation, cat health and attack, critical and Metal hits (`level_total`, `level_multiplier`, `rule_truncate`, `treasure_factor`, `cat_hp`, `cat_attack`, `critical_hit`, `metal_hit`; D40), and the frame rate, the attack interval rule and the backswing (`frame_rate`, `attack_interval`, `backswing`; D48, D56) agree between Battle Cats Ultimate and the Battle Cats Wiki, but the wiki is not shown to be independent of Battle Cats Ultimate, so they are `cross-checked*`. Everything else, including the rounding of a .5, the order of the damage multipliers, the timing of each hit and the time between attacks in frames, rests on Battle Cats Ultimate alone and is `single-source`: battlecatsinfo agrees with it, but its main developer said its formulas were at first mostly taken from Battle Cats Ultimate, so it is not a second source (D43); and the wiki counts as a second source only where it states a rule, while it only implies the time between attacks in frames through its 2x - 1 cooldown convention (D54). Where the sources disagree, bc-calc gives no number.
+Short version: no formula has been checked against the game yet. The level and plus-level formulas, the treasure factor and truncation, cat health and attack, critical and Metal hits (`level_total`, `level_multiplier`, `rule_truncate`, `treasure_factor`, `cat_hp`, `cat_attack`, `critical_hit`, `metal_hit`; D40), and the frame rate, the attack interval rule the backswing (`frame_rate`, `attack_interval`, `backswing`; D48, D56), and the Witch Killer and EVA Angel Killer factors (`witch_killer_attack`, `eva_killer_attack`, `witch_killer_defense`, `eva_killer_defense`; D58, from Battle Cats Ultimate before its March 2026 change, D39) agree between Battle Cats Ultimate and the Battle Cats Wiki, but the wiki is not shown to be independent of Battle Cats Ultimate, so they are `cross-checked*`. Everything else, including the rounding of a .5, the order of the damage multipliers, the timing of each hit and the time between attacks in frames, rests on Battle Cats Ultimate alone and is `single-source`: battlecatsinfo agrees with it, but its main developer said its formulas were at first mostly taken from Battle Cats Ultimate, so it is not a second source (D43); and the wiki counts as a second source only where it states a rule, while it only implies the time between attacks in frames through its 2x - 1 cooldown convention (D54). Where the sources disagree, bc-calc gives no number.
 
 ## Status counts
 
-Formulas in the registry: <!-- claim:formulas-total -->31<!-- /claim -->.
+Formulas in the registry: <!-- claim:formulas-total -->35<!-- /claim -->.
 
 | Status | Formulas | What it means |
 |---|---|---|
 | verified-in-game | <!-- claim:formulas-verified-in-game -->0<!-- /claim --> | Matches a value a person saw in the game, stored in tests/golden/. |
 | cross-checked | <!-- claim:formulas-cross-checked -->0<!-- /claim --> | Two sources agree and are shown to be independent. None is, yet. |
-| cross-checked* | <!-- claim:formulas-cross-checked-star -->11<!-- /claim --> | Battle Cats Ultimate and the Battle Cats Wiki agree, but the wiki is not shown to be independent of Battle Cats Ultimate. |
+| cross-checked* | <!-- claim:formulas-cross-checked-star -->15<!-- /claim --> | Battle Cats Ultimate and the Battle Cats Wiki agree, but the wiki is not shown to be independent of Battle Cats Ultimate. |
 | single-source | <!-- claim:formulas-single-source -->20<!-- /claim --> | Only one source supports it so far (Battle Cats Ultimate, or the caller's own number). |
 | unverified | <!-- claim:formulas-unverified -->0<!-- /claim --> | Plausible, no source. These would ship disabled; there are none. |
 
@@ -51,6 +51,10 @@ Status and the number of test cases in each tier that use the formula. Formula p
 | [`strong_defense`](formulas/strong_defense.md) | `single-source` | 0 | 0 | 0 | 0 |
 | [`resistant_defense`](formulas/resistant_defense.md) | `single-source` | 0 | 0 | 0 | 0 |
 | [`insanely_tough_defense`](formulas/insanely_tough_defense.md) | `single-source` | 0 | 0 | 0 | 0 |
+| [`witch_killer_attack`](formulas/witch_killer_attack.md) | `cross-checked*` | 0 | 0 | 0 | 0 |
+| [`eva_killer_attack`](formulas/eva_killer_attack.md) | `cross-checked*` | 0 | 0 | 0 | 0 |
+| [`witch_killer_defense`](formulas/witch_killer_defense.md) | `cross-checked*` | 0 | 0 | 0 | 0 |
+| [`eva_killer_defense`](formulas/eva_killer_defense.md) | `cross-checked*` | 0 | 0 | 0 | 0 |
 | [`damage_multiplier_step`](formulas/damage_multiplier_step.md) | `single-source` | 0 | 0 | 0 | 6 |
 | [`critical_hit`](formulas/critical_hit.md) | `cross-checked*` | 0 | 0 | 0 | 0 |
 | [`metal_hit`](formulas/metal_hit.md) | `cross-checked*` | 0 | 0 | 0 | 0 |

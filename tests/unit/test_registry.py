@@ -158,7 +158,8 @@ def test_a_rule_the_wiki_only_implies_is_not_a_second_source():
         if "does not state this rule" in (formula.raw.get("wiki_check") or ""):
             assert formula.status is not Status.CROSS_CHECKED, formula.id
     counts = registry.status_counts()
-    assert (counts["cross-checked*"], counts["single-source"]) == (11, 20)
+    # 15 since D58 (2026-12-14) added the four Witch and EVA Angel Killer factors.
+    assert (counts["cross-checked*"], counts["single-source"]) == (15, 20)
 
 
 def test_wiki_sections_are_the_ones_read_on_2026_11_26():

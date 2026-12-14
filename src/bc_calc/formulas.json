@@ -1288,6 +1288,258 @@
     },
     {
       "basis": "derived",
+      "equation": "factor = 0.05 * (100 + 0) = 5",
+      "id": "witch_killer_attack",
+      "independence_unproven": true,
+      "inputs": [],
+      "limits": [
+        "No combos (not v1). With a combo the wiki gives x25.",
+        "Applies to every hit, whatever the per-hit ability flags (BCU passes the form's abilities to every hit; battlecatsinfo does the same).",
+        "Raises ReadingsDisagree when the same hit also gets a trait ability, a critical hit or the metal rule: BCU applies each in turn, battlecatsinfo applies the killer alone (Q26)."
+      ],
+      "open_questions": [
+        "Q26"
+      ],
+      "output_unit": "multiplier",
+      "rounding": "none",
+      "sources": [
+        {
+          "commit": "b9ef4f7a7ffecda577a34ccf1b74df8f0d958f52",
+          "licence": "unverified",
+          "lines": "449-453",
+          "name": "Battle Cats Ultimate (BCU_java_util_common)",
+          "note": "getWKAtk with no combo. Battle Cats Ultimate before commit cd980f2 (2026-03-31), which swapped the two damage-taken values and dropped the attack factor's base of 100 (D39); later commits, including the pin 8920447e, must not be used for these values.",
+          "path": "battle/Treasure.java",
+          "tier": "S2",
+          "url": "https://github.com/battlecatsultimate/BCU_java_util_common"
+        },
+        {
+          "commit": "b9ef4f7a7ffecda577a34ccf1b74df8f0d958f52",
+          "licence": "unverified",
+          "lines": "104-105",
+          "name": "Battle Cats Ultimate (BCU_java_util_common)",
+          "note": "Applied after the trait abilities and before the critical step.",
+          "path": "battle/entity/EEnemy.java",
+          "tier": "S2",
+          "url": "https://github.com/battlecatsultimate/BCU_java_util_common"
+        },
+        {
+          "commit": "4baf8c1b468230a14f9350d646f60d888e3fe75d",
+          "licence": "MIT",
+          "lines": "1666-1667",
+          "name": "battlecatsinfo",
+          "note": "Multiplies attack by 5 and returns. battlecatsinfo's main developer said its formulas were at first mostly referenced from Battle Cats Ultimate (github.com/battlecatsinfo/battlecatsinfo.github.io/issues/50), so its agreement is not an independent second source (D43); kept as a consistency check.",
+          "path": "template/js/unit.mjs",
+          "tier": "S2",
+          "url": "https://github.com/battlecatsinfo/battlecatsinfo.github.io"
+        },
+        {
+          "commit": null,
+          "licence": "CC BY-SA 4.0",
+          "lines": null,
+          "name": "Battle Cats Wiki (Miraheze), Special Abilities",
+          "note": "\"deals x5 damage to and takes 1/10 damage from Witches\". Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9).",
+          "path": "Special Abilities, section Witch Killer",
+          "tier": "S3",
+          "url": "https://battlecats.miraheze.org/w/index.php?title=Special_Abilities&oldid=512855"
+        }
+      ],
+      "statement": "A cat with Witch Killer does 5 times damage to a Witch enemy, whatever traits it targets.",
+      "status": "cross-checked",
+      "title": "Witch Killer: attack factor",
+      "wiki_check": "Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). The wiki states the value, so it is the second source; shown as cross-checked* because the wiki is not shown to be independent of Battle Cats Ultimate (D40). No in-game look yet (D38, D58)."
+    },
+    {
+      "basis": "derived",
+      "equation": "factor = 0.05 * (100 + 0) = 5",
+      "id": "eva_killer_attack",
+      "independence_unproven": true,
+      "inputs": [],
+      "limits": [
+        "No combos (not v1). With a combo the wiki gives x25.",
+        "Applies to every hit, whatever the per-hit ability flags (BCU passes the form's abilities to every hit; battlecatsinfo does the same).",
+        "Raises ReadingsDisagree when the same hit also gets a trait ability, a critical hit or the metal rule: BCU applies each in turn, battlecatsinfo applies the killer alone (Q26)."
+      ],
+      "open_questions": [
+        "Q26"
+      ],
+      "output_unit": "multiplier",
+      "rounding": "none",
+      "sources": [
+        {
+          "commit": "b9ef4f7a7ffecda577a34ccf1b74df8f0d958f52",
+          "licence": "unverified",
+          "lines": "269-273",
+          "name": "Battle Cats Ultimate (BCU_java_util_common)",
+          "note": "getEKAtk with no combo. Battle Cats Ultimate before commit cd980f2 (2026-03-31), which swapped the two damage-taken values and dropped the attack factor's base of 100 (D39); later commits, including the pin 8920447e, must not be used for these values.",
+          "path": "battle/Treasure.java",
+          "tier": "S2",
+          "url": "https://github.com/battlecatsultimate/BCU_java_util_common"
+        },
+        {
+          "commit": "b9ef4f7a7ffecda577a34ccf1b74df8f0d958f52",
+          "licence": "unverified",
+          "lines": "106-107",
+          "name": "Battle Cats Ultimate (BCU_java_util_common)",
+          "note": "Applied after Witch Killer and before the critical step.",
+          "path": "battle/entity/EEnemy.java",
+          "tier": "S2",
+          "url": "https://github.com/battlecatsultimate/BCU_java_util_common"
+        },
+        {
+          "commit": "4baf8c1b468230a14f9350d646f60d888e3fe75d",
+          "licence": "MIT",
+          "lines": "1663-1664",
+          "name": "battlecatsinfo",
+          "note": "Multiplies attack by 5 and returns. battlecatsinfo's main developer said its formulas were at first mostly referenced from Battle Cats Ultimate (github.com/battlecatsinfo/battlecatsinfo.github.io/issues/50), so its agreement is not an independent second source (D43); kept as a consistency check.",
+          "path": "template/js/unit.mjs",
+          "tier": "S2",
+          "url": "https://github.com/battlecatsinfo/battlecatsinfo.github.io"
+        },
+        {
+          "commit": null,
+          "licence": "CC BY-SA 4.0",
+          "lines": null,
+          "name": "Battle Cats Wiki (Miraheze), Special Abilities",
+          "note": "\"deals x5 damage to and takes 1/5 damage from EVA Angels\". Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9).",
+          "path": "Special Abilities, section EVA Angel Killer",
+          "tier": "S3",
+          "url": "https://battlecats.miraheze.org/w/index.php?title=Special_Abilities&oldid=512855"
+        }
+      ],
+      "statement": "A cat with EVA Angel Killer does 5 times damage to an EVA Angel enemy, whatever traits it targets.",
+      "status": "cross-checked",
+      "title": "EVA Angel Killer: attack factor",
+      "wiki_check": "Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). The wiki states the value, so it is the second source; shown as cross-checked* because the wiki is not shown to be independent of Battle Cats Ultimate (D40). No in-game look yet (D38, D58)."
+    },
+    {
+      "basis": "derived",
+      "equation": "factor = 10 / (100 + 0) = 1/10",
+      "id": "witch_killer_defense",
+      "independence_unproven": true,
+      "inputs": [],
+      "limits": [
+        "No combos (not v1).",
+        "Raises ReadingsDisagree when the same hit also gets a trait defense ability: BCU applies each in turn, battlecatsinfo applies the killer alone (Q26)."
+      ],
+      "open_questions": [
+        "Q6",
+        "Q26"
+      ],
+      "output_unit": "multiplier",
+      "rounding": "none",
+      "sources": [
+        {
+          "commit": "b9ef4f7a7ffecda577a34ccf1b74df8f0d958f52",
+          "licence": "unverified",
+          "lines": "456-460",
+          "name": "Battle Cats Ultimate (BCU_java_util_common)",
+          "note": "getWKDef with no combo. Battle Cats Ultimate before commit cd980f2 (2026-03-31), which swapped the two damage-taken values and dropped the attack factor's base of 100 (D39); later commits, including the pin 8920447e, must not be used for these values.",
+          "path": "battle/Treasure.java",
+          "tier": "S2",
+          "url": "https://github.com/battlecatsultimate/BCU_java_util_common"
+        },
+        {
+          "commit": "b9ef4f7a7ffecda577a34ccf1b74df8f0d958f52",
+          "licence": "unverified",
+          "lines": "310-311",
+          "name": "Battle Cats Ultimate (BCU_java_util_common)",
+          "note": "Applied after the trait defense abilities.",
+          "path": "battle/entity/EUnit.java",
+          "tier": "S2",
+          "url": "https://github.com/battlecatsultimate/BCU_java_util_common"
+        },
+        {
+          "commit": "4baf8c1b468230a14f9350d646f60d888e3fe75d",
+          "licence": "MIT",
+          "lines": "1507-1508",
+          "name": "battlecatsinfo",
+          "note": "Multiplies effective health by 10. battlecatsinfo's main developer said its formulas were at first mostly referenced from Battle Cats Ultimate (github.com/battlecatsinfo/battlecatsinfo.github.io/issues/50), so its agreement is not an independent second source (D43); kept as a consistency check.",
+          "path": "template/js/unit.mjs",
+          "tier": "S2",
+          "url": "https://github.com/battlecatsinfo/battlecatsinfo.github.io"
+        },
+        {
+          "commit": null,
+          "licence": "CC BY-SA 4.0",
+          "lines": null,
+          "name": "Battle Cats Wiki (Miraheze), Special Abilities",
+          "note": "\"deals x5 damage to and takes 1/10 damage from Witches\". Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9).",
+          "path": "Special Abilities, section Witch Killer",
+          "tier": "S3",
+          "url": "https://battlecats.miraheze.org/w/index.php?title=Special_Abilities&oldid=512855"
+        }
+      ],
+      "statement": "A cat with Witch Killer takes a tenth of the damage from a Witch enemy's hits.",
+      "status": "cross-checked",
+      "title": "Witch Killer: damage-taken factor",
+      "wiki_check": "Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). The wiki states the value, so it is the second source; shown as cross-checked* because the wiki is not shown to be independent of Battle Cats Ultimate (D40). No in-game look yet (D38, D58)."
+    },
+    {
+      "basis": "derived",
+      "equation": "factor = 20 / (100 + 0) = 1/5",
+      "id": "eva_killer_defense",
+      "independence_unproven": true,
+      "inputs": [],
+      "limits": [
+        "No combos (not v1).",
+        "Raises ReadingsDisagree when the same hit also gets a trait defense ability: BCU applies each in turn, battlecatsinfo applies the killer alone (Q26)."
+      ],
+      "open_questions": [
+        "Q6",
+        "Q26"
+      ],
+      "output_unit": "multiplier",
+      "rounding": "none",
+      "sources": [
+        {
+          "commit": "b9ef4f7a7ffecda577a34ccf1b74df8f0d958f52",
+          "licence": "unverified",
+          "lines": "276-280",
+          "name": "Battle Cats Ultimate (BCU_java_util_common)",
+          "note": "getEKDef with no combo. Battle Cats Ultimate before commit cd980f2 (2026-03-31), which swapped the two damage-taken values and dropped the attack factor's base of 100 (D39); later commits, including the pin 8920447e, must not be used for these values.",
+          "path": "battle/Treasure.java",
+          "tier": "S2",
+          "url": "https://github.com/battlecatsultimate/BCU_java_util_common"
+        },
+        {
+          "commit": "b9ef4f7a7ffecda577a34ccf1b74df8f0d958f52",
+          "licence": "unverified",
+          "lines": "312-313",
+          "name": "Battle Cats Ultimate (BCU_java_util_common)",
+          "note": "Applied after Witch Killer.",
+          "path": "battle/entity/EUnit.java",
+          "tier": "S2",
+          "url": "https://github.com/battlecatsultimate/BCU_java_util_common"
+        },
+        {
+          "commit": "4baf8c1b468230a14f9350d646f60d888e3fe75d",
+          "licence": "MIT",
+          "lines": "1509-1510",
+          "name": "battlecatsinfo",
+          "note": "Multiplies effective health by 5. battlecatsinfo's main developer said its formulas were at first mostly referenced from Battle Cats Ultimate (github.com/battlecatsinfo/battlecatsinfo.github.io/issues/50), so its agreement is not an independent second source (D43); kept as a consistency check.",
+          "path": "template/js/unit.mjs",
+          "tier": "S2",
+          "url": "https://github.com/battlecatsinfo/battlecatsinfo.github.io"
+        },
+        {
+          "commit": null,
+          "licence": "CC BY-SA 4.0",
+          "lines": null,
+          "name": "Battle Cats Wiki (Miraheze), Special Abilities",
+          "note": "\"deals x5 damage to and takes 1/5 damage from EVA Angels\". Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9).",
+          "path": "Special Abilities, section EVA Angel Killer",
+          "tier": "S3",
+          "url": "https://battlecats.miraheze.org/w/index.php?title=Special_Abilities&oldid=512855"
+        }
+      ],
+      "statement": "A cat with EVA Angel Killer takes a fifth of the damage from an EVA Angel enemy's hits.",
+      "status": "cross-checked",
+      "title": "EVA Angel Killer: damage-taken factor",
+      "wiki_check": "Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). The wiki states the value, so it is the second source; shown as cross-checked* because the wiki is not shown to be independent of Battle Cats Ultimate (D40). No in-game look yet (D38, D58)."
+    },
+    {
+      "basis": "derived",
       "equation": "damage = truncate(damage * factor), once per factor, in order",
       "id": "damage_multiplier_step",
       "independence_unproven": false,
@@ -1333,7 +1585,7 @@
           "url": "https://github.com/battlecatsultimate/BCU_java_util_common"
         }
       ],
-      "statement": "Damage is cut to a whole number after each multiplier, in the order Strong, Massive, Insane, then critical (attack) or Strong, Resistant, Insanely Tough (defense).",
+      "statement": "Damage is cut to a whole number after each multiplier, in the order Strong, Massive, Insane, Witch Killer, EVA Angel Killer, then critical (attack) or Strong, Resistant, Insanely Tough, Witch Killer, EVA Angel Killer (defense).",
       "status": "single-source",
       "title": "Rule: truncate after each damage multiplier",
       "wiki_check": "An in-game golden case where truncation order matters would settle it; the wiki may describe it."

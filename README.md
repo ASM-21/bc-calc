@@ -107,7 +107,7 @@ No number from bc-calc has been checked against the game yet. Statuses (details 
 |---|---|---|
 | verified-in-game | <!-- claim:formulas-verified-in-game -->0<!-- /claim --> | Matches a value a person saw in the game. |
 | cross-checked | <!-- claim:formulas-cross-checked -->0<!-- /claim --> | Two sources agree and are shown to be independent. None is, yet. |
-| cross-checked* | <!-- claim:formulas-cross-checked-star -->11<!-- /claim --> | Battle Cats Ultimate and the Battle Cats Wiki agree; the wiki is not shown to be independent of it. |
+| cross-checked* | <!-- claim:formulas-cross-checked-star -->15<!-- /claim --> | Battle Cats Ultimate and the Battle Cats Wiki agree; the wiki is not shown to be independent of it. |
 | single-source | <!-- claim:formulas-single-source -->20<!-- /claim --> | One source so far. Includes everything where only battlecatsinfo agrees with Battle Cats Ultimate, since battlecatsinfo took most of its formulas from it. |
 | unverified | <!-- claim:formulas-unverified -->0<!-- /claim --> | No source. Would ship disabled. |
 

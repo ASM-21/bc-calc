@@ -11,6 +11,10 @@ Defense (enemy with a trait the cat targets hits the cat), share of damage taken
 - resistant:       0.25 - t/6000       (battlecatsinfo: 1/(4 + t/300); equal only at t = 0 or 300)
 - insanely_tough:  1/6 - t/12600       (battlecatsinfo: 1/(6 + t/300); equal only at t = 0 or 300)
 
+Killers (D58), against an enemy with the matching trait whatever the cat targets:
+- witch_killer:    attack x5, damage taken 1/10 (Witch enemies)
+- eva_killer:      attack x5, damage taken 1/5  (EVA Angel enemies)
+
 A factor is used only when both sources give the same exact value; otherwise
 ReadingsDisagree. Each factor also has a 32-bit float version that follows
 BCU's order of operations, used to check the integer steps in damage.py.
@@ -123,6 +127,65 @@ def insanely_tough_defense(t: int) -> Factor:
     value32 = f32_sub(f32_div(1.0, 6), f32_mul(f32_div(1.0, 126), _fruit32(t)))
     return Factor(exact, value32, Step("Insanely Tough damage-taken factor",
                                        "insanely_tough_defense", {"fruit_treasure": t}, exact))
+
+
+# Killers. Values from BCU before commit cd980f2 (b9ef4f7, battle/Treasure.java
+# lines 269-280 and 449-460; docs/DECISIONS.md D39), the wiki (Special Abilities
+# 512855) and battlecatsinfo (unit.mjs lines 1507-1510, 1663-1667). No combos.
+def witch_killer_attack() -> Factor:
+    exact = Fraction(5)
+    _check_killer("Witch Killer attack", exact, Fraction(5))
+    # BCU getWKAtk at b9ef4f7: 0.05f * (100 + 0)
+    value32 = f32_mul(f32(0.05), 100)
+    return Factor(exact, value32, Step("Witch Killer attack factor", "witch_killer_attack",
+                                       {}, exact))
+
+
+def eva_killer_attack() -> Factor:
+    exact = Fraction(5)
+    _check_killer("EVA Angel Killer attack", exact, Fraction(5))
+    # BCU getEKAtk at b9ef4f7: 0.05f * (100 + 0)
+    value32 = f32_mul(f32(0.05), 100)
+    return Factor(exact, value32, Step("EVA Angel Killer attack factor", "eva_killer_attack",
+                                       {}, exact))
+
+
+def witch_killer_defense() -> Factor:
+    exact = Fraction(10, 100)  # BCU's form
+    _check_killer("Witch Killer damage taken", exact, 1 / Fraction(10))  # battlecatsinfo: hp x 10
+    # BCU getWKDef at b9ef4f7: 10f / (100 + 0)
+    value32 = f32_div(10.0, 100)
+    return Factor(exact, value32, Step("Witch Killer damage-taken factor",
+                                       "witch_killer_defense", {}, exact))
+
+
+def eva_killer_defense() -> Factor:
+    exact = Fraction(20, 100)  # BCU's form
+    _check_killer("EVA Angel Killer damage taken", exact, 1 / Fraction(5))  # battlecatsinfo: hp x 5
+    # BCU getEKDef at b9ef4f7: 20f / (100 + 0)
+    value32 = f32_div(20.0, 100)
+    return Factor(exact, value32, Step("EVA Angel Killer damage-taken factor",
+                                       "eva_killer_defense", {}, exact))
+
+
+def _check_killer(name: str, bcu: Fraction, bcinfo: Fraction) -> None:
+    if bcu != bcinfo:
+        raise ReadingsDisagree(name, {"BCU": str(bcu), "battlecatsinfo": str(bcinfo)}, "Q6")
+
+
+# (ability, enemy trait it needs, attack factor, damage-taken factor), in BCU's
+# order (EEnemy.getDamage lines 104-107 and EUnit.getDamage lines 310-313 at b9ef4f7;
+# the same place at 8920447e, lines 130-133 and 337-340).
+KILLERS: tuple[tuple[str, str, Callable[[], Factor], Callable[[], Factor]], ...] = (
+    ("witch_killer", "witch", witch_killer_attack, witch_killer_defense),
+    ("eva_killer", "eva", eva_killer_attack, eva_killer_defense),
+)
+
+
+def killers_that_apply(cat: CatForm, enemy: Enemy) -> list[tuple[str, str, Callable[[], Factor],
+                                                                   Callable[[], Factor]]]:
+    """The cat's killer abilities whose trait the enemy has. The cat's targets do not matter."""
+    return [k for k in KILLERS if cat.ability(k[0]) and k[1] in enemy.traits]
 
 
 # In BCU's order (EEnemy.getDamage lines 98-122; EUnit.getDamage lines 306-330).

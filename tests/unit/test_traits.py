@@ -9,6 +9,7 @@ import pytest
 from bc_calc import traits
 from bc_calc.errors import ReadingsDisagree
 from bc_calc.model import Treasures
+from bc_calc.rounding import f32
 from tests.unit.helpers import ability, synthetic_cat, synthetic_enemy
 
 
@@ -60,3 +61,13 @@ def test_more_than_one_ability_per_group_raises():
     cat = synthetic_cat(abilities=(ability("strong_against"), ability("massive_damage")))
     with pytest.raises(ReadingsDisagree, match="Q18"):
         traits.check_one_per_group(cat, traits.OFFENSE, "trait attack")
+
+
+def test_killer_factors_and_bcu_32_bit_values():
+    """D58: BCU before cd980f2 (0.05f * 100, 10f / 100, 20f / 100), the wiki and battlecatsinfo."""
+    assert traits.witch_killer_attack().exact == 5 == traits.eva_killer_attack().exact
+    assert traits.witch_killer_attack().bcu_f32 == 5.0
+    assert traits.witch_killer_defense().exact == Fraction(1, 10)
+    assert traits.eva_killer_defense().exact == Fraction(1, 5)
+    assert traits.witch_killer_defense().bcu_f32 == f32(0.1)
+    assert traits.eva_killer_defense().bcu_f32 == f32(0.2)

@@ -17,7 +17,7 @@ from __future__ import annotations
 from fractions import Fraction
 
 from bc_calc.enemy import enemy_attack
-from bc_calc.errors import InputError, UnsupportedMechanic
+from bc_calc.errors import InputError, ReadingsDisagree, UnsupportedMechanic
 from bc_calc.frames import FRAMES_PER_SECOND
 from bc_calc.labels import Basis
 from bc_calc.model import (
@@ -38,6 +38,7 @@ from bc_calc.traits import (
     Factor,
     check_one_per_group,
     fruit_value,
+    killers_that_apply,
     shared_traits,
 )
 
@@ -88,6 +89,27 @@ def check_enemy_abilities(enemy: Enemy) -> list[str]:
             "(docs/LIMITATIONS.md). It could change the damage, so bc-calc gives no number."
         )
     return notes
+
+
+def _killer_notes(cat: CatForm, enemy: Enemy) -> list[str]:
+    applied = {name for name, *_ in killers_that_apply(cat, enemy)}
+    return [
+        f"{name} not applied: {enemy.label} does not have the {trait} trait."
+        for name, trait in (("witch_killer", "witch"), ("eva_killer", "eva"))
+        if cat.ability(name) and name not in applied
+    ]
+
+
+def _check_killer_alone(cat: CatForm, killers: list, others: list[str]) -> None:
+    """battlecatsinfo applies a killer alone; BCU applies each step in turn (Q26)."""
+    if killers and others:
+        raise ReadingsDisagree(
+            f"{cat.label}: {', '.join(k[0] for k in killers)} together with "
+            f"{', '.join(others)}",
+            {"BCU": "applies each in turn",
+             "battlecatsinfo": "applies the killer alone and skips the rest"},
+            "Q26",
+        )
 
 
 def _apply_factor(ans: int, factor: Factor, what: str) -> tuple[int, Step]:
@@ -149,6 +171,13 @@ def hit_damage(matchup: Matchup, hit_index: int = 0, critical: bool = False) -> 
 
     shared = shared_traits(cat, enemy)
     trait_abilities = [(name, fn) for name, fn in OFFENSE if cat.ability(name)]
+    killers = killers_that_apply(cat, enemy)
+    metal = "metal" in enemy.traits
+    _check_killer_alone(cat, killers, (
+        ([", ".join(n for n, _ in trait_abilities)] if trait_abilities and shared else [])
+        + (["a critical hit"] if critical else [])
+        + (["a metal enemy"] if metal else [])))
+    notes.extend(_killer_notes(cat, enemy))
     if trait_abilities:
         if shared:
             check_one_per_group(cat, OFFENSE, "trait attack")
@@ -164,8 +193,12 @@ def hit_damage(matchup: Matchup, hit_index: int = 0, critical: bool = False) -> 
                 f"{', '.join(n for n, _ in trait_abilities)} not applied: {enemy.label} has none "
                 f"of the traits {cat.label} targets."
             )
+    for _name, _trait, attack_fn, _defense_fn in killers:
+        factor = attack_fn()
+        steps.append(factor.step)
+        ans, step = _apply_factor(ans, factor, factor.step.label)
+        steps.append(step)
 
-    metal = "metal" in enemy.traits
     if critical:
         ans, step = _critical(ans)
         steps.append(step)
@@ -271,6 +304,10 @@ def damage_taken(matchup: Matchup, hit_index: int = 0) -> Result:
     ans = hit.value
     shared = shared_traits(cat, enemy)
     defenses = [(name, fn) for name, fn in DEFENSE if cat.ability(name)]
+    killers = killers_that_apply(cat, enemy)
+    _check_killer_alone(cat, killers, (
+        [", ".join(n for n, _ in defenses)] if defenses and shared else []))
+    notes.extend(_killer_notes(cat, enemy))
     if defenses:
         if shared:
             check_one_per_group(cat, DEFENSE, "trait defense")
@@ -286,6 +323,11 @@ def damage_taken(matchup: Matchup, hit_index: int = 0) -> Result:
                 f"{', '.join(n for n, _ in defenses)} not applied: {enemy.label} has none of the "
                 f"traits {cat.label} targets."
             )
+    for _name, _trait, _attack_fn, defense_fn in killers:
+        factor = defense_fn()
+        steps.append(factor.step)
+        ans, step = _apply_factor(ans, factor, factor.step.label)
+        steps.append(step)
     steps.append(Step(f"Damage taken from enemy hit {hit_index}", "damage_taken",
                       {"hit_index": hit_index}, ans))
     return Result("damage_taken", ans, "damage", tuple(steps), notes=tuple(dict.fromkeys(notes)))

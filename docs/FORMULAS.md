@@ -31,6 +31,10 @@ Statuses (CLAUDE.md A3):
 | [`strong_defense`](formulas/strong_defense.md) | Strong Against: share of damage taken | `single-source` | `derived` | 0 | 0 | 0 | 0 |
 | [`resistant_defense`](formulas/resistant_defense.md) | Resistant: share of damage taken | `single-source` | `derived` | 0 | 0 | 0 | 0 |
 | [`insanely_tough_defense`](formulas/insanely_tough_defense.md) | Insanely Tough: share of damage taken | `single-source` | `derived` | 0 | 0 | 0 | 0 |
+| [`witch_killer_attack`](formulas/witch_killer_attack.md) | Witch Killer: attack factor | `cross-checked*` | `derived` | 0 | 0 | 0 | 0 |
+| [`eva_killer_attack`](formulas/eva_killer_attack.md) | EVA Angel Killer: attack factor | `cross-checked*` | `derived` | 0 | 0 | 0 | 0 |
+| [`witch_killer_defense`](formulas/witch_killer_defense.md) | Witch Killer: damage-taken factor | `cross-checked*` | `derived` | 0 | 0 | 0 | 0 |
+| [`eva_killer_defense`](formulas/eva_killer_defense.md) | EVA Angel Killer: damage-taken factor | `cross-checked*` | `derived` | 0 | 0 | 0 | 0 |
 | [`damage_multiplier_step`](formulas/damage_multiplier_step.md) | Rule: truncate after each damage multiplier | `single-source` | `derived` | 0 | 0 | 0 | 6 |
 | [`critical_hit`](formulas/critical_hit.md) | Critical hit | `cross-checked*` | `derived` | 0 | 0 | 0 | 0 |
 | [`metal_hit`](formulas/metal_hit.md) | Metal enemies: hits that are not critical | `cross-checked*` | `derived` | 0 | 0 | 0 | 0 |
