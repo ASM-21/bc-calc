@@ -94,7 +94,7 @@ ok: 1 file(s) already canonical
 
 ## How often bc-calc refuses on real data
 
-`tools/readings_scan.py` ran over every form in the four bc-dataset releases of the live game data (dev-only builds of bc-dataset f48d1eb from BCData on Forgejo at 8644713, not yet published; each summary in `docs/scans/` records its zip's SHA-256). It computed health and the attack of every hit at every level from 1 to the form's maximum, with treasures 0 and 300. Summaries are in `docs/scans/`. The earlier builds (en, kr and tw 14.7.0, jp 15.0.0) had fewer forms and the same share; docs/RECON.md section 13 has the old and new counts side by side. Credit: game data sourced from BCData (https://git.battlecatsmodding.org/fieryhenry/BCData) which is hosted by fieryhenry (https://codeberg.org/fieryhenry).
+`tools/readings_scan.py` ran over every form in the four bc-dataset releases of the live game data (dev-only builds of bc-dataset f48d1eb from BCData on Forgejo at 8644713, whose tables the first published releases equal table for table, bc-dataset D-72; each summary in `docs/scans/` records its zip's SHA-256). It computed health and the attack of every hit at every level from 1 to the form's maximum, with treasures 0 and 300. Summaries are in `docs/scans/`. The earlier builds (en, kr and tw 14.7.0, jp 15.0.0) had fewer forms and the same share; docs/RECON.md section 13 has the old and new counts side by side. Credit: game data sourced from BCData (https://git.battlecatsmodding.org/fieryhenry/BCData) which is hosted by fieryhenry (https://codeberg.org/fieryhenry).
 
 | Region and version | Forms | Stat calculations | Readings disagree | Share | Forms with burst damage |
 |---|---|---|---|---|---|
