@@ -23,7 +23,7 @@ cd bc-calc
 
 For every unit and enemy you need a bc-dataset release zip from [bc-dataset's Releases page](https://github.com/ASM-21/bc-dataset/releases), passed to `--dataset` (docs/DATASET.md).
 
-<!-- caveat:readme-no-dataset-release -->bc-dataset has not published a release yet, so for now only the shipped sample (the first few units and enemies of en <!-- claim:sample-en-version -->15.6.1<!-- /claim -->) works. Until it does, bc-calc is useful for the formulas and their sources, not for looking up arbitrary units.
+The shipped sample (the first few units and enemies of en <!-- claim:sample-en-version -->15.6.1<!-- /claim -->) runs the examples below without a download; for any other unit or enemy, download the release zip for your region.
 
 DPS of unit 0 (the Cat, in bc-dataset's ID scheme) at level 10 against a traitless enemy, with the attack interval of <!-- claim:readme-dps-interval-frames -->37<!-- /claim --> frames that battlecatsinfo gives for this form (tests/reference/R0026.json):
 
