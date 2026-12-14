@@ -41,8 +41,8 @@ Status and the number of test cases in each tier that use the formula. Formula p
 | [`treasure_factor`](formulas/treasure_factor.md) | `cross-checked*` | 0 | 21 | 21 | 179 |
 | [`cat_hp`](formulas/cat_hp.md) | `cross-checked*` | 0 | 7 | 16 | 80 |
 | [`cat_attack`](formulas/cat_attack.md) | `cross-checked*` | 0 | 14 | 5 | 99 |
-| [`enemy_magnification`](formulas/enemy_magnification.md) | `single-source` | 0 | 0 | 0 | 0 |
-| [`enemy_hp`](formulas/enemy_hp.md) | `single-source` | 0 | 0 | 0 | 0 |
+| [`enemy_magnification`](formulas/enemy_magnification.md) | `single-source` | 0 | 0 | 0 | 20 |
+| [`enemy_hp`](formulas/enemy_hp.md) | `single-source` | 0 | 0 | 0 | 20 |
 | [`enemy_attack`](formulas/enemy_attack.md) | `single-source` | 0 | 0 | 0 | 0 |
 | [`fruit_value`](formulas/fruit_value.md) | `single-source` | 0 | 0 | 0 | 6 |
 | [`strong_attack`](formulas/strong_attack.md) | `single-source` | 0 | 0 | 0 | 6 |

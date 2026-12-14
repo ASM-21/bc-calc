@@ -15,11 +15,11 @@ rows is loaded as a partial sample and labeled so. Anything else fails closed
 with DatasetError.
 
 What bc-dataset does not publish stays unknown here (docs/DECISIONS.md D31):
-per-hit ability flags and attack animation length. Enemy abilities and star
-values are published from bc-dataset b584f08 (the enemy_abilities table and
-enemies.star_code) but not read by bc-calc 0.1.0 (D44), so they stay unknown
-too. bc-calc raises when a calculation needs one of them, unless the caller
-states it.
+per-hit ability flags and attack animation length. bc-calc raises when a
+calculation needs one of them, unless the caller states it. An enemy's star
+value and abilities are read from enemies.star_code and the enemy_abilities
+table when the release has them (D57); where it cannot say, for example past
+the cut of a sample, they stay unknown and bc-calc raises as before.
 
 Names follow bc-dataset's ID scheme (docs/inputs/bc-dataset/ID_SCHEME.md):
 ``unit_id`` 0 is the Cat, ``form`` 0 to 3, ``enemy_id`` is the row of t_unit.csv.
@@ -69,7 +69,10 @@ REQUIRED_COLUMNS: dict[str, tuple[str, ...]] = {
     "enemy_stats": ("region", "game_version", "enemy_id", "hp", "attack_1_damage",
                     "attack_2_damage", "attack_3_damage"),
 }
-OPTIONAL_TABLES = ("_columns", "names", "unit_forms")
+OPTIONAL_TABLES = ("_columns", "names", "unit_forms", "enemy_abilities")
+OPTIONAL_COLUMNS: dict[str, tuple[str, ...]] = {
+    "enemy_abilities": ("region", "game_version", "enemy_id", "ability"),
+}
 
 # Columns whose suite verification label is copied into input_source.column_status.
 UNIT_TARGET_TRAITS = ("red", "floating", "black", "metal", "traitless", "angel", "alien",
@@ -84,6 +87,8 @@ ENEMY_COLUMNS = (
     [("enemy_stats", c) for c in REQUIRED_COLUMNS["enemy_stats"][3:]]
     + [("enemies", f"trait_{t}") for t in TRAITS]
 )
+# Read when the release has them (D57): the enemy's star and its abilities.
+ENEMY_DATA_COLUMNS = (("enemies", "star_code"), ("enemy_abilities", "ability"))
 
 
 class DatasetError(BcCalcError):
@@ -163,7 +168,8 @@ class Dataset:
                             "bc-dataset writes UTF-8 CSV", "download the release again") from None
             reader = csv.DictReader(io.StringIO(text, newline=""))
             header = reader.fieldnames or []
-            missing = [c for c in REQUIRED_COLUMNS.get(name, ()) if c not in header]
+            missing = [c for c in REQUIRED_COLUMNS.get(name, OPTIONAL_COLUMNS.get(name, ()))
+                       if c not in header]
             if missing:
                 raise _fail(
                     f"table {name} in {origin} lacks column(s) {', '.join(missing)}",
@@ -377,8 +383,45 @@ class Dataset:
             "abilities": abilities,
         }
 
+    def enemy_star(self, enemy_id: int) -> int | None:
+        """bc-dataset's star_code for this enemy, or None if the release has no such column
+        or the cell is empty (D57)."""
+        row = self._one("enemies", f"enemy_id {enemy_id}", enemy_id=enemy_id)
+        value = (row.get("star_code") or "").strip()
+        if not value:
+            return None
+        try:
+            star = int(value)
+        except ValueError:
+            raise _fail(f"enemies.star_code of enemy_id {enemy_id} in {self.origin} is "
+                        f"{value!r}", "it is a whole number from 0 to 4",
+                        "download the release again") from None
+        return star
+
+    def enemy_abilities(self, enemy_id: int) -> list[str] | None:
+        """Names of the enemy's abilities from bc-dataset's enemy_abilities table, or None
+        when the table cannot say (D57).
+
+        A complete table answers for every enemy: no row means no ability. A partial
+        table (a sample cut from the top) answers only for enemy IDs below the last ID it
+        holds, and only if its rows are in enemy_id order; the last ID's rows may have
+        been cut, and any other enemy may have rows past the cut.
+        """
+        tab = self.tables.get("enemy_abilities")
+        if tab is None:
+            return None
+        rows = self._rows("enemy_abilities", enemy_id=enemy_id)
+        listed = self.versions.get("enemy_abilities")
+        complete = listed is not None and len(tab.rows) == int(listed["rows"])
+        if not complete:
+            ids = [int(r["enemy_id"]) for r in tab.rows]
+            if not ids or ids != sorted(ids) or enemy_id >= ids[-1]:
+                return None
+        return sorted({r["ability"] for r in rows})
+
     def enemy(self, enemy_id: int) -> dict[str, Any]:
-        """The query's enemy block. Star and abilities stay unknown (null)."""
+        """The query's enemy block. Star and abilities are null where the release cannot
+        say (D57)."""
         what = f"enemy_id {enemy_id}"
         stats = self._one("enemy_stats", what, enemy_id=enemy_id)
         traits_row = self._one("enemies", what, enemy_id=enemy_id)
@@ -393,8 +436,8 @@ class Dataset:
             "hp": _int(stats, "hp"),
             "hits": hits,
             "traits": [t for t in TRAITS if _bool(traits_row, f"trait_{t}")],
-            "star": None,
-            "abilities": None,
+            "star": self.enemy_star(enemy_id),
+            "abilities": self.enemy_abilities(enemy_id),
         }
 
 

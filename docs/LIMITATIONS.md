@@ -16,7 +16,7 @@ Sources, statuses and open questions are in `src/bc_calc/formulas.json` and docs
 | Witch, EVA Angel, Colossus, Behemoth and Sage killers or slayers | Any such ability raises. | Not v1. The sources now agree on Witch and EVA Angel Killer (x5; 1/10 and 1/5 damage taken): BCU's different values are a regression from 2026-03-31 (Q6, Q7, D39). They stay out of v1 by decision (D38). |
 | Savage blow, base destroyer, other abilities | Any ability name bc-calc does not know raises. | Not sourced for v1. |
 | Crown multipliers other than 100% | Enemy stats raise. | The two sources combine crowns and magnification differently (Q5). |
-| Alien and starred-alien enemies | Their magnified stats raise. | Their treasure factor enters the two sources' rounding at different points (Q4, Q5). |
+| Alien and starred-alien enemies, and the Cat God bosses (star 2 to 4) | Their magnified stats raise. | Their treasure factor enters the two sources' rounding at different points (Q4, Q5). |
 | Attack interval without an animation length | DPS and attack interval raise unless the caller supplies the animation length or the interval. | No reachable data source has the attack animation length yet (Q3, D6 and D10). |
 | Full battle simulation | Not attempted. | DPS assumes the cat attacks without interruption: no walking, knockback, waves, surges or other battle events. |
 | Talent orbs, combos and Cat Base upgrades on stats | Not inputs. | Not v1. |
@@ -24,14 +24,14 @@ Sources, statuses and open questions are in `src/bc_calc/formulas.json` and docs
 
 ## Values bc-calc does not get from bc-dataset (raise until you state them)
 
-Per-hit ability flags are not published by bc-dataset. Enemy abilities and star values are published (b584f08 inputs) but not read by bc-calc 0.1.0 (docs/DECISIONS.md D44).
+Per-hit ability flags are not published by bc-dataset. Enemy abilities and star values are read from the dataset when it has them (docs/DECISIONS.md D57); a sample answers only for enemies before its cut.
 
 | Value | What happens | What to do |
 |---|---|---|
 | Attack animation length | DPS and attack interval raise. | Pass `--interval` (an attack interval from another tool) or `--animation-frames`. Q3. |
 | Per-hit ability flags | Burst and DPS raise for a form with critical. | Pass `--ability-hits`, for example `0`, after checking which hits the form's abilities apply to. Q21. |
-| Enemy abilities | Every damage calculation against a dataset enemy raises. | Check the enemy on the wiki; if it has no ability bc-calc does not model, pass `--plain-enemy`. Q23. |
-| Enemy star value | Enemy health and attack raise for a dataset enemy. | The same `--plain-enemy`, if the enemy is not starred. Q22. |
+| Enemy abilities, where the dataset cannot say | A damage calculation against that enemy raises. This happens only with a partial sample (an enemy past its cut) or a dataset without the `enemy_abilities` table. | Check the enemy on the wiki; if it has no ability bc-calc does not model, pass `--plain-enemy`. Q23, D57. |
+| Enemy star value, where the dataset cannot say | Enemy health and attack raise for that enemy. | The same `--plain-enemy`, if the enemy is not starred. Q22, D57. |
 | Stage magnification | Not part of bc-dataset's v1. | Give it in a JSON query (`magnification`). |
 
 Anything you state is copied into the result's notes, so a reader can see what the number rests on.

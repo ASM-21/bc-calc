@@ -68,12 +68,34 @@ def test_target_traits_and_abilities():
     assert cat["abilities"] == [{"name": "strong_against", "chance_pct": None}]
 
 
-def test_enemy_block_leaves_unknowns_null():
-    enemy = Dataset.open(SAMPLE).enemy(0)
+def test_enemy_block_reads_star_and_abilities():
+    """D57: star from enemies.star_code; abilities from enemy_abilities. The sample is cut
+    from the top of each table, in enemy_id order: its enemy_abilities rows start at enemy 32
+    and end at enemy 83, so enemies below 83 have known abilities (none below 32)."""
+    ds = Dataset.open(SAMPLE)
+    enemy = ds.enemy(0)
     assert enemy["hp"] == 90 and enemy["hits"] == [{"attack": 8}]
     assert enemy["traits"] == ["traitless"]
+    assert enemy["star"] == 0 and enemy["abilities"] == []
+    assert Enemy.from_dict(enemy).abilities == frozenset()
+    assert ds.enemy_abilities(34) == ["base_destroyer", "wave"]
+    assert ds.enemy_abilities(33) == []
+    assert ds.enemy_abilities(83) is None  # the last ID: its rows may be cut
+    assert ds.enemy_abilities(500) is None  # past the cut
+
+
+def test_enemy_unknowns_stay_null_without_the_tables(tmp_path):
+    ds = _copy(tmp_path)
+    (ds / "enemy_abilities.csv").unlink()
+    _rewrite(ds / "enemies.csv", lambda rows: [r[:-1] for r in rows])  # drop star_code
+    enemy = Dataset.open(ds).enemy(0)
     assert enemy["star"] is None and enemy["abilities"] is None  # Q22, Q23
-    assert Enemy.from_dict(enemy).abilities is None
+
+
+def test_partial_enemy_abilities_out_of_order_answers_nothing(tmp_path):
+    ds = _copy(tmp_path)
+    _rewrite(ds / "enemy_abilities.csv", lambda rows: [rows[0], *reversed(rows[1:])])
+    assert Dataset.open(ds).enemy_abilities(0) is None
 
 
 def test_missing_ids_are_input_errors():
@@ -112,6 +134,7 @@ def test_dataset_cat_with_unknown_enemy_raises_until_stated():
     query = {"schema_version": QUERY_SCHEMA_VERSION, "quantity": "hit_damage",
              "cat": ds.cat(0, 0), "levels": {"base": 10, "plus": 0},
              "treasures": {"attack": 300, "health": 300}, "enemy": ds.enemy(0)}
+    query["enemy"].update(star=None, abilities=None)  # as if the release could not say
     with pytest.raises(UnsupportedMechanic, match="Q23"):
         evaluate(query)
     query["enemy"].update(star=0, abilities=[])

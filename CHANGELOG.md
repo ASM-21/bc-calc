@@ -7,6 +7,17 @@ Breaking changes to outputs or schemas happen only in major versions.
 
 ## [Unreleased]
 
+### Added
+
+- bc-calc reads each enemy's star value (`enemies.star_code`) and abilities
+  (the `enemy_abilities` table) from the dataset, so a calculation against a
+  real enemy no longer needs `--plain-enemy` after a wiki check (D57). Where
+  the dataset cannot say (an enemy past the cut of a sample), it raises as
+  before. `--plain-enemy` is refused when it contradicts the dataset. Star 2
+  to 4 (the Cat God bosses) raise with their own message. Regression cases
+  re-recorded: 20 cases against dataset enemies that refused now give a
+  number; every case's input source lists the `enemy_abilities` table.
+
 ### Changed
 
 - `backswing` is `cross-checked*` again: the wiki's Attack Timings page states

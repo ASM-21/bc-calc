@@ -52,7 +52,7 @@ fieryhenry (https://codeberg.org/fieryhenry).
 | `--ability-hits LIST` | Hits (from 0) the form's abilities apply to. bc-dataset does not publish this; needed for critical. |
 | `--enemy ID` | An enemy from the dataset. Its abilities and star are unknown, so add `--plain-enemy` after checking it on the wiki. |
 | `--enemy-traits LIST` | A hypothetical enemy with only these traits (burst and DPS do not use enemy health). |
-| `--plain-enemy` | You state that the `--enemy` has no star and no ability bc-calc does not model. Recorded in the result. |
+| `--plain-enemy` | You state that the `--enemy` has no star and no ability bc-calc does not model, for when the dataset cannot say (for example an enemy past the cut of a sample). A full release gives both, so it is rarely needed; it is refused if it contradicts the dataset (D57). Recorded in the result. |
 | `--interval FRAMES` | Attack interval from another tool, used as given (dps only). |
 | `--animation-frames FRAMES` | Attack animation length; bc-calc computes the interval from it (dps only). |
 | `--query FILE` | Read the whole query from JSON instead; `-` reads standard input. |
@@ -66,7 +66,7 @@ Trait names are bc-dataset's: red, floating, black, metal, traitless, angel, ali
 
 ```console example
 $ bc-calc burst --dataset fixtures/bc-dataset-sample-en --unit 2 --form 0 --level 20 \
->     --enemy 4 --plain-enemy
+>     --enemy 4
 unit 2 form 0: level 20 (base 20, plus 0); treasures attack 300, health 300, fruit 0 for every trait
 against Pigge (traits: red)
 input: bc-dataset en 15.6.1 (from bc-dataset-sample-en; upstream BCData (fieryhenry), Forgejo at 864471324996); partial tables (a sample)
@@ -75,7 +75,6 @@ result        value  unit    status         basis
 burst damage    450  damage  single-source  derived
 
 single-source: Only one source supports it so far.
-note: Stated by the caller: enemy 4 has no star and no ability bc-calc does not model (bc-calc 0.1.0 does not read these from bc-dataset, D44).
 Run with --explain to see every step.
 ```
 
@@ -86,7 +85,7 @@ Run with --explain to see every step.
 | 0 | OK. |
 | 2 | Bad arguments or input, for example a level above the unit's maximum. |
 | 3 | The dataset is missing, damaged, or in a format this bc-calc does not read. |
-| 4 | No number on purpose: the calculation needs a mechanic bc-calc does not model, a value bc-dataset does not publish or this version does not read yet, or the sources disagree. |
+| 4 | No number on purpose: the calculation needs a mechanic bc-calc does not model, a value the dataset does not give, or the sources disagree. |
 
 Every error says what happened, why, and what to do, with no stack trace:
 

@@ -239,9 +239,9 @@ class CatForm:
 class Enemy:
     """An enemy's base stats as plain data.
 
-    abilities None and star None mean unknown: bc-calc 0.1.0 does not read bc-dataset's
-    enemy abilities or star_code yet (docs/DECISIONS.md D44; docs/OPEN_QUESTIONS.md Q22,
-    Q23). Calculations that need them raise.
+    abilities None and star None mean unknown: the dataset did not give them
+    (docs/DECISIONS.md D57; docs/OPEN_QUESTIONS.md Q22, Q23). Calculations that need them
+    raise.
     """
 
     hp: int
