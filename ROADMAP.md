@@ -14,7 +14,8 @@ Scope grows only after the current version is accurate and passes its audit.
 - Attack interval from data, once a source publishes the attack animation length (Q3).
 - Per-hit ability flags, once bc-dataset publishes them (Q21). Enemy abilities and star values are read since D57.
 - Witch and EVA Angel Killer: done (D58). An in-game look would make them `verified-in-game` (docs/HUMAN_VERIFICATION.md item 13).
-- Enemy abilities that cannot change damage per hit (immunities, base_destroyer on the enemy side), with a sourced rule like D33.
+- Abilities that cannot change damage per hit, on either side: done (D60).
+- Colossus, Behemoth and Sage slayers and Metal Killer against their own trait; savage blow and strengthen; then waves and surges. These are what still refuse (D60 lists the counts).
 
 ## Later (experimental, after the definition of done)
 
