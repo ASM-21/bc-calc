@@ -9,6 +9,18 @@ Breaking changes to outputs or schemas happen only in major versions.
 
 ### Added
 
+- Witch Killer and EVA Angel Killer (D58, lifting D38). A cat with one does
+  5 times damage to an enemy with the `witch` or `eva` trait and takes 1/10
+  (Witch) or 1/5 (EVA Angel) of its damage, after the trait abilities and
+  before critical and Metal, on every hit. Values from Battle Cats Ultimate
+  before its March 2026 change (D39), the wiki and battlecatsinfo; the four
+  new formulas are `cross-checked*`. A killer together with a trait ability
+  on a shared trait, a critical hit or a Metal enemy raises `ReadingsDisagree`
+  (Q26), because battlecatsinfo applies the killer alone; no current form is
+  affected. Of the 55 forms with a killer in the 15.6.1 en data, 26 that
+  refused every calculation now give a number. No regression case changed (the
+  vendored sample has no killer form).
+
 - bc-calc reads each enemy's star value (`enemies.star_code`) and abilities
   (the `enemy_abilities` table) from the dataset, so a calculation against a
   real enemy no longer needs `--plain-enemy` after a wiki check (D57). Where

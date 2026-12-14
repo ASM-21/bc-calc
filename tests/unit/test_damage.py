@@ -190,3 +190,61 @@ def test_critical_raises_where_bcu_double_arithmetic_is_not_exactly_double(attac
             damage.hit_damage(m, critical=True)
     else:
         assert damage.hit_damage(m, critical=True).value == 2 * attack
+
+
+# Witch Killer and EVA Angel Killer (D58): x5 attack, 1/10 and 1/5 damage taken.
+WITCH = synthetic_enemy(traits=frozenset({"witch"}), hit_attacks=(101,))
+EVA = synthetic_enemy(traits=frozenset({"eva"}), hit_attacks=(101,))
+
+
+@pytest.mark.parametrize(
+    ("name", "enemy", "attack", "taken"),
+    [("witch_killer", WITCH, 350, 10),  # 70 * 5; 101 / 10 = 10.1 -> 10
+     ("eva_killer", EVA, 350, 20)],     # 70 * 5; 101 / 5 = 20.2 -> 20
+)
+def test_killer_factors_against_their_trait(name, enemy, attack, taken):
+    m = matchup(synthetic_cat(abilities=(ability(name),)), enemy)
+    hit = damage.hit_damage(m)
+    assert hit.value == attack
+    assert f"{name}_attack" in {s.formula_id for s in hit.steps}
+    assert damage.damage_taken(m).value == taken
+
+
+def test_killer_needs_the_enemy_trait_not_the_cat_target():
+    # The cat targets no trait; the killer still applies to a Witch ...
+    cat = synthetic_cat(abilities=(ability("witch_killer"),))
+    assert damage.hit_damage(matchup(cat, WITCH)).value == 350
+    # ... and not to an EVA Angel, with a note saying so.
+    result = damage.hit_damage(matchup(cat, EVA))
+    assert result.value == 70
+    assert any("witch_killer not applied" in n for n in result.notes)
+    assert damage.damage_taken(matchup(cat, EVA)).value == 101
+
+
+def test_killer_applies_to_hits_whose_ability_flag_is_off():
+    cat = synthetic_cat(hits=(CatHit(10, 5, True), CatHit(10, 10, False)),
+                        abilities=(ability("eva_killer"),))
+    assert damage.burst(matchup(cat, EVA)).value == 350 + 350
+
+
+def test_killer_with_a_trait_ability_on_a_shared_trait_raises():
+    cat = synthetic_cat(target_traits=frozenset({"witch"}),
+                        abilities=(ability("witch_killer"), ability("strong_against")))
+    with pytest.raises(ReadingsDisagree, match="Q26"):
+        damage.hit_damage(matchup(cat, WITCH))
+    with pytest.raises(ReadingsDisagree, match="Q26"):
+        damage.damage_taken(matchup(cat, WITCH))
+    # On a trait the enemy does not have, Strong Against does nothing and the killer applies.
+    red = synthetic_cat(target_traits=frozenset({"red"}),
+                        abilities=(ability("witch_killer"), ability("strong_against")))
+    assert damage.hit_damage(matchup(red, WITCH)).value == 350
+
+
+def test_killer_with_a_critical_hit_raises():
+    cat = synthetic_cat(abilities=(ability("witch_killer"), ability("critical", 10)))
+    with pytest.raises(ReadingsDisagree, match="Q26"):
+        damage.hit_damage(matchup(cat, WITCH), critical=True)
+    with pytest.raises(ReadingsDisagree, match="Q26"):
+        damage.burst(matchup(cat, WITCH))
+    # Against an enemy the killer does not apply to, critical works as before.
+    assert damage.burst(matchup(cat, EVA)).value == 70

@@ -31,6 +31,7 @@ FRUIT_TRAITS = ("red", "floating", "black", "metal", "angel", "alien", "zombie")
 # name raises UnsupportedMechanic where it could matter.
 MODELED_CAT_ABILITIES = frozenset({
     "strong_against", "massive_damage", "insane_damage", "resistant", "insanely_tough", "critical",
+    "witch_killer", "eva_killer",
 })
 IGNORED_FOR_DAMAGE = frozenset({"knockback", "freeze", "slow"})
 # Cat abilities that only protect the cat from enemy effects, or give money, or

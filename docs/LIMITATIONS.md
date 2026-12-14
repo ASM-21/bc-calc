@@ -13,7 +13,9 @@ Sources, statuses and open questions are in `src/bc_calc/formulas.json` and docs
 | Orbs | Not an input. | Not v1 (spec section 4). |
 | Waves, mini-waves, surges, mini-surges, explosions | Any such ability on the cat raises. | Not v1 (spec section 4). |
 | Barriers, shields and other enemy defenses | Any enemy ability other than knockback, freeze or slow raises. | Not v1 (spec section 4). |
-| Witch, EVA Angel, Colossus, Behemoth and Sage killers or slayers | Any such ability raises. | Not v1. The sources now agree on Witch and EVA Angel Killer (x5; 1/10 and 1/5 damage taken): BCU's different values are a regression from 2026-03-31 (Q6, Q7, D39). They stay out of v1 by decision (D38). |
+| Colossus, Behemoth and Sage slayers, Zombie Killer and Metal Killer | Any such ability raises. | Not sourced yet. Witch Killer and EVA Angel Killer are modeled since D58 (x5 attack; 1/10 and 1/5 damage taken). |
+| Witch Killer or EVA Angel Killer together with a trait ability on a shared trait, a critical hit or a Metal enemy, on the same hit | Raises `ReadingsDisagree`. | Battle Cats Ultimate applies each step in turn; battlecatsinfo applies the killer alone (Q26). No current form targets Witch or EVA Angel enemies with a trait ability, and no killer form has critical, so this affects no form in the 15.6.1 en data. |
+| Witch Killer and EVA Angel Killer combos | Not an input. | Combos are not v1. With a combo the wiki gives x25 attack. |
 | Savage blow, base destroyer, other abilities | Any ability name bc-calc does not know raises. | Not sourced for v1. |
 | Crown multipliers other than 100% | Enemy stats raise. | The two sources combine crowns and magnification differently (Q5). |
 | Alien and starred-alien enemies, and the Cat God bosses (star 2 to 4) | Their magnified stats raise. | Their treasure factor enters the two sources' rounding at different points (Q4, Q5). |

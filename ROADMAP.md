@@ -12,8 +12,9 @@ Scope grows only after the current version is accurate and passes its audit.
 
 - Talents (Q13).
 - Attack interval from data, once a source publishes the attack animation length (Q3).
-- Per-hit ability flags, enemy abilities and star values, once bc-dataset publishes them (Q21 to Q23).
-- Witch and EVA Angel Killer, once an in-game look settles Q6.
+- Per-hit ability flags, once bc-dataset publishes them (Q21). Enemy abilities and star values are read since D57.
+- Witch and EVA Angel Killer: done (D58). An in-game look would make them `verified-in-game` (docs/HUMAN_VERIFICATION.md item 13).
+- Enemy abilities that cannot change damage per hit (immunities, base_destroyer on the enemy side), with a sourced rule like D33.
 
 ## Later (experimental, after the definition of done)
 
