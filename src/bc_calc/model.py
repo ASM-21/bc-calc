@@ -45,6 +45,57 @@ IGNORED_CAT_ONLY = frozenset({
     "warp_immune", "curse_immune", "toxic_immune", "surge_immune", "explosion_immune",
     "boss_wave_immune", "wave_block", "extra_money", "survive",
 })
+# Cat abilities that act on the enemy's state or on the battle, never on one hit's
+# damage in the code bc-calc follows (BCU EEnemy.getDamage lines 86-157,
+# EUnit.getDamage lines 298-365, Entity.critCalc lines 2495-2517 and Entity.damaged
+# lines 1565-1874, at 8920447e). Each is ignored with its own note
+# (docs/DECISIONS.md D60). The value says why.
+IGNORED_CAT_EFFECTS = {
+    "zombie_killer": "it only stops a Zombie enemy reviving (BCU Entity.java line 1139); "
+                     "bc-calc does not count kills, and an enemy that revives is noted",
+    "soulstrike": "it only lets the cat hit a Zombie's corpse (BCU Entity.getTouch, "
+                  "Entity.java lines 2730-2734)",
+    "barrier_breaker": "it only breaks a barrier (BCU Entity.java lines 1680-1695); an enemy "
+                       "with a barrier is refused",
+    "shield_pierce": "it only breaks an Aku shield (BCU Entity.java lines 1708-1722); an enemy "
+                     "with a shield is refused",
+    "curse": "it only switches off the enemy's own trait-targeted abilities, and no enemy "
+             "ability bc-calc accepts is one",
+    "base_destroyer": "it only changes damage to the enemy base (BCU EEnemy.java lines "
+                      "127-128, isBase), and bc-calc's enemies are never a base",
+    "weaken": "it lowers the enemy's attack after it lands; damage taken here is from an enemy "
+              "that is not weakened",
+    "dodge": "it makes the cat untouchable for a while after it procs (BCU Entity.java lines "
+             "1627-1636); damage taken here is a hit that lands",
+}
+# Cat abilities that change damage only against an enemy with one trait. Against
+# any other enemy they are ignored with a note; against that trait they raise,
+# because bc-calc does not model them yet (D60).
+TRAIT_ONLY_CAT_ABILITIES = {
+    "colossus_slayer": "colossus",
+    "behemoth_slayer": "behemoth",
+    "sage_slayer": "sage",
+    "metal_killer": "metal",
+}
+# Enemy abilities that never change the damage of one hit either way (D60).
+IGNORED_ENEMY_ABILITIES = {
+    **{name: "it only protects the enemy from a cat effect bc-calc does not count, or refuses"
+       for name in ("freeze_immune", "slow_immune", "knockback_immune", "weaken_immune",
+                    "wave_immune", "surge_immune", "warp_immune", "curse_immune",
+                    "explosion_immune")},
+    "base_destroyer": "it only changes damage to the cat base, never to a cat",
+    "warp": "it moves the cat, like knockback",
+    "burrow": "it moves the enemy underground for a while, where it cannot be hit",
+    "revive": "it brings the enemy back after it dies; bc-calc does not count kills",
+    "survive": "it lets the enemy live through a lethal hit; bc-calc does not count kills",
+    "kamikaze": "the enemy dies after its attack; bc-calc does not count kills",
+    "weaken": "it lowers the cat's attack after it lands; damage here is from a cat that is "
+              "not weakened",
+    "curse": "it switches off the cat's trait abilities after it lands; damage here is for a "
+             "cat that is not cursed",
+    "dodge": "it makes the enemy untouchable for a while after it procs; damage here is a hit "
+             "that lands",
+}
 CHANCE_ABILITIES = frozenset({"critical"})
 
 MAX_TREASURE = 300  # BCU util/Data.java line 1183 default; single-source (Q11)

@@ -144,9 +144,9 @@
       "health": 300
     }
   },
-  "recorded_error": "UnsupportedMechanic",
+  "recorded_error": null,
   "recorded_on": "2026-12-14",
-  "recorded_value": null,
+  "recorded_value": 3960,
   "regression_only": true,
   "schema_version": "1.0.0"
 }
