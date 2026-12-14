@@ -27,6 +27,7 @@ from bc_calc.labels import (
     STATUS_EXPLANATION,
     Status,
 )
+from bc_calc.model import IGNORED_FOR_DAMAGE
 from bc_calc.query import QUERY_SCHEMA_VERSION, evaluate
 from bc_calc.result import Result, exact_text, source_line
 
@@ -44,7 +45,7 @@ STATS_EXAMPLES = f"""examples:
 """
 DPS_EXAMPLES = f"""examples:
   bc-calc dps --dataset {SAMPLE} --unit 2 --form 0 --level 20 --enemy-traits black --interval 40
-  bc-calc dps --dataset {SAMPLE} --unit 0 --form 0 --level 10 --enemy 0 --plain-enemy \\
+  bc-calc dps --dataset {SAMPLE} --unit 0 --form 0 --level 10 --enemy 0 \\
       --animation-frames 18 --explain
 """
 BURST_EXAMPLES = f"""examples:
@@ -89,8 +90,8 @@ def _add_common(p: argparse.ArgumentParser, needs_enemy: bool, needs_timing: boo
                              "example red,floating (its health does not matter here)")
         en.add_argument("--plain-enemy", action="store_true",
                         help="state that the --enemy has no star and no ability bc-calc does "
-                             "not model (this version does not read them from bc-dataset; "
-                             "check the wiki)")
+                             "not model, where the dataset cannot say (for example past the "
+                             "cut of a sample; check the wiki). A full release says it itself")
     if needs_timing:
         tm = p.add_argument_group("attack timing (one is needed; bc-dataset has neither)")
         tm.add_argument("--interval", type=int, metavar="FRAMES",
@@ -247,15 +248,37 @@ def _add_enemy(args: argparse.Namespace, query: dict[str, Any], ds: Dataset,
         raise InputError("give --enemy or --enemy-traits, not both.")
     if args.enemy is not None:
         enemy = ds.enemy(args.enemy)
+        columns = list(ENEMY_COLUMNS)
+        if enemy["star"] is not None:
+            columns.append(("enemies", "star_code"))
+        if enemy["abilities"] is not None:
+            columns.append(("enemy_abilities", "ability"))
         if args.plain_enemy:
-            enemy["star"] = 0
-            enemy["abilities"] = []
-            assumptions.append(
-                f"enemy {args.enemy} has no star and no ability bc-calc does not model "
-                "(bc-calc 0.1.0 does not read these from bc-dataset, D44)."
-            )
+            unmodeled = [a for a in enemy["abilities"] or [] if a not in IGNORED_FOR_DAMAGE]
+            if enemy["star"] or unmodeled:
+                found = []
+                if enemy["star"]:
+                    found.append(f"star_code {enemy['star']}")
+                if unmodeled:
+                    found.append("abilities " + ", ".join(unmodeled))
+                raise InputError(
+                    f"--plain-enemy says enemy {args.enemy} has no star and no ability, but "
+                    f"{ds.label} lists {' and '.join(found)} for it (D57). Drop --plain-enemy."
+                )
+            stated = []
+            if enemy["star"] is None:
+                enemy["star"] = 0
+                stated.append("no star")
+            if enemy["abilities"] is None:
+                enemy["abilities"] = []
+                stated.append("no ability bc-calc does not model")
+            if stated:
+                assumptions.append(
+                    f"enemy {args.enemy} has {' and '.join(stated)} (stated with "
+                    "--plain-enemy: the dataset cannot say, D57)."
+                )
         query["enemy"] = enemy
-        return list(ENEMY_COLUMNS)
+        return columns
     if args.plain_enemy:
         raise InputError("--plain-enemy goes with --enemy ID.")
     traits = [t.strip() for t in (args.enemy_traits or "").split(",") if t.strip()]

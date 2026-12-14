@@ -68,8 +68,9 @@ def check_enemy_abilities(enemy: Enemy) -> list[str]:
     """Raise for any enemy ability that could change damage; note ignored ones."""
     if enemy.abilities is None:
         raise UnsupportedMechanic(
-            f"{enemy.label}: its abilities are unknown to bc-calc. This version does not read "
-            "bc-dataset's enemy abilities yet (docs/DECISIONS.md D44), and some (barrier, shield, "
+            f"{enemy.label}: its abilities are unknown to bc-calc. The dataset cannot say (no "
+            "enemy_abilities table, or the enemy is past the cut of a sample; "
+            "docs/DECISIONS.md D57), and some (barrier, shield, "
             "dodge and others) would change the damage (docs/OPEN_QUESTIONS.md Q23). "
             "What to do: check the enemy on the wiki; if it has "
             "none of them, state that with --plain-enemy (CLI) or set enemy.abilities to []."

@@ -85,15 +85,17 @@ The second example uses a SYNTHETIC query file (plumbing test data, not game dat
 When the sources do not settle something, bc-calc gives no number and says why (exit code <!-- claim:cli-exit-no-number -->4<!-- /claim -->):
 
 ```console example exit=4
-$ bc-calc dps --dataset fixtures/bc-dataset-sample-en --unit 0 --form 0 --level 10 --enemy 0 --interval 37
-bc-calc: no number on purpose: Doge: its abilities are unknown to bc-calc. This version does not read bc-dataset's enemy abilities yet (docs/DECISIONS.md D44), and some (barrier, shield, dodge and others) would change the damage (docs/OPEN_QUESTIONS.md Q23). What to do: check the enemy on the wiki; if it has none of them, state that with --plain-enemy (CLI) or set enemy.abilities to [].
+$ bc-calc dps --dataset fixtures/bc-dataset-sample-en --unit 0 --form 0 --level 10 --enemy 0
+bc-calc: no number on purpose: unit 0 form 0: the attack interval needs the attack animation length, which no dataset bc-calc reads provides yet (docs/OPEN_QUESTIONS.md Q3). What to do: supply cat.attack_animation_frames, or cat.attack_interval_frames from another tool.
 ```
+
+With `--interval 37` added, the same command gives the DPS. The enemy's star and abilities come from the dataset (Doge has none bc-calc does not model); where the dataset cannot say, for example for an enemy past the cut of a sample, bc-calc gives no number and tells you how to state them (docs/DECISIONS.md D57).
 
 ## What it is not
 
 - Not a wiki. For what a unit or ability does, read the [Battle Cats Wiki on Miraheze](https://battlecats.miraheze.org/wiki/Special_Abilities), for example its pages on [level-up](https://battlecats.miraheze.org/wiki/Level-up) and [treasures](https://battlecats.miraheze.org/wiki/Treasure). The wiki also has a [Cat Stats Tool](https://battlecats.miraheze.org/wiki/Cat_Stats_Tool).
 - Not a battle simulator. DPS assumes the cat attacks without interruption. For full battles, see Battle Cats Ultimate.
-- Not complete. Combos, talents, orbs, waves, surges, barriers, most abilities and enemy stats with crowns or aliens are not modeled; bc-calc raises an error instead of guessing (docs/LIMITATIONS.md).
+- Not complete. Combos, talents, orbs, waves, surges, barriers, most abilities and enemy stats with crowns, aliens or Cat God bosses are not modeled; bc-calc raises an error instead of guessing (docs/LIMITATIONS.md).
 - Not a data source. Unit and enemy data come from bc-dataset, a sibling tool in this suite. Other suite tools: bc-events, bc-changes, bc-checklist and bc-counters.
 - Not a save editor and never touches an account.
 

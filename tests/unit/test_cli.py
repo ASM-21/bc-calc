@@ -45,14 +45,15 @@ def test_stats_json_is_a_valid_result_list(capsys):
 
 
 def test_print_query_is_a_valid_query(capsys):
-    code, out, _ = run(capsys, "dps", *CAT0, "--enemy", "0", "--plain-enemy",
+    code, out, _ = run(capsys, "dps", *CAT0, "--enemy", "0",
                        "--animation-frames", "18", "--print-query")
     assert code == EXIT_OK
     query = json.loads(out)
     errors = list(validator("query.schema.json").iter_errors(query))
     assert not errors, errors[0].message
-    assert query["enemy"]["star"] == 0 and query["enemy"]["abilities"] == []
-    assert query["assumptions"]
+    assert query["enemy"]["star"] == 0 and query["enemy"]["abilities"] == []  # D57
+    # The sample's _columns table is cut before the enemy columns, so no label shows here;
+    # a full release labels enemies.star_code and enemy_abilities.ability too.
 
 
 def test_explain_shows_steps(capsys):
@@ -61,14 +62,16 @@ def test_explain_shows_steps(capsys):
     assert "[level_multiplier]" in out and "[rule_truncate]" in out
 
 
-def test_dps_needs_a_stated_enemy(capsys):
-    code, _, err = run(capsys, "dps", *CAT0, "--enemy", "0", "--animation-frames", "18")
-    assert code == EXIT_UNSUPPORTED
-    assert "--plain-enemy" in err and "Traceback" not in err
+def test_dps_reads_the_enemy_from_the_dataset(capsys):
+    """D57: enemy 0 is in the sample above the cut of enemy_abilities (first row: enemy 32),
+    and its star_code is 0, so no statement is needed."""
+    code, out, err = run(capsys, "dps", *CAT0, "--enemy", "0", "--animation-frames", "18")
+    assert code == EXIT_OK, err
+    assert "Stated by the caller" not in out
     code, out, _ = run(capsys, "dps", *CAT0, "--enemy", "0", "--plain-enemy",
                        "--animation-frames", "18")
     assert code == EXIT_OK
-    assert "Stated by the caller" in out
+    assert "Stated by the caller" not in out  # nothing left to state: the data says it
 
 
 def test_dps_needs_timing(capsys):
@@ -231,22 +234,38 @@ def test_an_exact_half_is_answered_by_rounding_up_when_readings_agree(capsys):
 
 def test_enemy_refusals_do_not_say_bc_dataset_lacks_what_it_publishes(capsys):
     """Delta audit (docs/AUDIT.md): bc-dataset publishes enemy abilities and star_code from
-    b584f08; bc-calc 0.1.0 does not read them (D44). Messages must say that, not that the
-    dataset lacks them."""
+    b584f08. Since D57 bc-calc reads them; a refusal for an unknown star or ability must say
+    that the dataset could not give it here, not that bc-dataset never publishes it."""
     from bc_calc.enemy import check_supported
     from bc_calc.errors import UnsupportedMechanic
     from bc_calc.model import Enemy, Magnification
 
-    code, _, err = run(capsys, "dps", *CAT0, "--enemy", "0", "--animation-frames", "18")
-    assert code == EXIT_UNSUPPORTED
-    assert "does not publish" not in err and "D44" in err
-    code, out, _ = run(capsys, "dps", *CAT0, "--enemy", "0", "--plain-enemy",
-                       "--animation-frames", "18")
-    assert code == EXIT_OK and "does not publish" not in out and "D44" in out
     enemy = Enemy(hp=100, hit_attacks=(1,), traits=frozenset(), abilities=frozenset(), star=None)
     with pytest.raises(UnsupportedMechanic) as exc:
         check_supported(enemy, Magnification())
-    assert "does not publish" not in str(exc.value) and "D44" in str(exc.value)
+    assert "does not publish" not in str(exc.value) and "D57" in str(exc.value)
+
+
+def test_plain_enemy_refuses_to_contradict_the_dataset(capsys, tmp_path):
+    """D57: --plain-enemy cannot override what the release says about the enemy."""
+    import shutil
+
+    ds = tmp_path / "ds"
+    shutil.copytree(SAMPLE, ds)
+    path = ds / "enemies.csv"
+    lines = path.read_text(encoding="utf-8").splitlines()
+    header = lines[0].split(",")
+    star = header.index("star_code")
+    cells = lines[1].split(",")
+    cells[star] = "1"
+    lines[1] = ",".join(cells)
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    argv = ["dps", "--dataset", str(ds), "--unit", "0", "--form", "0", "--level", "10",
+            "--enemy", "0", "--animation-frames", "18"]
+    code, _, err = run(capsys, *argv)
+    assert code == EXIT_OK, err  # a star changes the enemy's own stats, not damage taken
+    code, _, err = run(capsys, *argv, "--plain-enemy")
+    assert code == EXIT_INPUT and "star_code 1" in err
 
 
 # The BCData credit in CLI output (docs/DECISIONS.md D55) ---------------------------------

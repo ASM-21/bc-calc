@@ -21,8 +21,8 @@ Statuses (CLAUDE.md A3):
 | [`treasure_factor`](formulas/treasure_factor.md) | Attack and health treasure factor | `cross-checked*` | `derived` | 0 | 21 | 21 | 179 |
 | [`cat_hp`](formulas/cat_hp.md) | Cat health | `cross-checked*` | `derived` | 0 | 7 | 16 | 80 |
 | [`cat_attack`](formulas/cat_attack.md) | Cat attack per hit | `cross-checked*` | `derived` | 0 | 14 | 5 | 99 |
-| [`enemy_magnification`](formulas/enemy_magnification.md) | Stage magnification as a multiplier | `single-source` | `derived` | 0 | 0 | 0 | 0 |
-| [`enemy_hp`](formulas/enemy_hp.md) | Enemy health under magnification | `single-source` | `derived` | 0 | 0 | 0 | 0 |
+| [`enemy_magnification`](formulas/enemy_magnification.md) | Stage magnification as a multiplier | `single-source` | `derived` | 0 | 0 | 0 | 20 |
+| [`enemy_hp`](formulas/enemy_hp.md) | Enemy health under magnification | `single-source` | `derived` | 0 | 0 | 0 | 20 |
 | [`enemy_attack`](formulas/enemy_attack.md) | Enemy attack under magnification | `single-source` | `derived` | 0 | 0 | 0 | 0 |
 | [`fruit_value`](formulas/fruit_value.md) | Fruit treasure that applies | `single-source` | `derived` | 0 | 0 | 0 | 6 |
 | [`strong_attack`](formulas/strong_attack.md) | Strong Against: attack factor | `single-source` | `derived` | 0 | 0 | 0 | 6 |

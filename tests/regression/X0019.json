@@ -98,6 +98,7 @@
         "_columns": "2741175a30cb1bb59506a0b3e59e4bcd74bf3b0301017a523b7025de79cf8e84",
         "_versions": "4ffc221be030bf280fee203e8abaeb5505f9c0784a8a080d95779e140de4b5ba",
         "enemies": "362d7ffbdc8ed0f1bab868d3ee13e166d66c1a61479b6e0d20af54cb36782c65",
+        "enemy_abilities": "c04b198a7178d1dea5ab8ac32ef4f890a066076214bd151cbdf9b900f6724815",
         "enemy_stats": "33a6758f5333376c9930accad3e153ca5ca797821d4f59001c5641096160aabd",
         "names": "880df100ff7684dce263f1cbcadce4173603f10fcc7de5e5a351e86d0b55f885",
         "unit_form_abilities": "f9a2264e080c4524c79dd4e881c720a3a253ed95f6aa3151896216e49b88aecc",
@@ -119,7 +120,7 @@
     }
   },
   "recorded_error": null,
-  "recorded_on": "2026-11-25",
+  "recorded_on": "2026-12-14",
   "recorded_value": 500,
   "regression_only": true,
   "schema_version": "1.0.0"
