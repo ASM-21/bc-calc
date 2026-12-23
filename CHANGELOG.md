@@ -87,6 +87,11 @@ Breaking changes to outputs or schemas happen only in major versions.
 
 ### Fixed
 
+- `--fruit` with a value that is not one whole number no longer crashes or
+  guesses: `--fruit red=,` stopped with a Python traceback (exit 1), and
+  `--fruit red=10,20` silently used 10. Both are now input problems (exit 2),
+  and so is a trait given twice (`--fruit red=10 --fruit red=20` silently used
+  20). JSON queries were already checked and are unchanged.
 - Delta audit 3 d3-mi5: six formula pages said their example's ability is
   SYNTHETIC because no form in the shipped sample has it; the sample lists
   critical for unit 6 form 2, whose stats are not in it. The pages now say no

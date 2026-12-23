@@ -184,7 +184,14 @@ def _fruit(items: Sequence[str]) -> dict[str, int]:
         trait, sep, value = item.partition("=")
         if not sep:
             raise InputError(f"--fruit takes TRAIT=N, for example red=300; got {item!r}.")
-        fruit[trait.strip()] = _ints(value, f"--fruit {trait}")[0] if value.strip() else 0
+        trait = trait.strip()
+        if trait in fruit:
+            raise InputError(f"--fruit gives {trait!r} more than once; give each trait once.")
+        numbers = _ints(value, f"--fruit {trait}") if value.strip() else [0]
+        if len(numbers) != 1:
+            raise InputError(f"--fruit {trait} takes one whole number, for example "
+                             f"{trait}=300; got {value!r}.")
+        fruit[trait] = numbers[0]
     return fruit
 
 
