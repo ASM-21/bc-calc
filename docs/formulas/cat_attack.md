@@ -72,7 +72,7 @@ Read 2026-10-23 through Andrew's browser (docs/RECON.md section 9). Confirmed by
 - Golden cases using it: 0 (in-game observations).
 - Reference cases using it: 14 (another program agrees).
 - Wiki example cases using it: 5 (a wiki page's worked example agrees; not an in-game observation).
-- Regression cases using it: 99 (bc-calc's own earlier output; proves nothing about the game).
+- Regression cases using it: 100 (bc-calc's own earlier output; proves nothing about the game).
 - Unit tests: `tests/unit/test_cli.py`
 - Unit tests: `tests/unit/test_stats.py`
 - `tests/unit/test_registry.py` checks that the code uses this id.

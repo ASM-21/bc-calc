@@ -12,11 +12,13 @@ Sources, statuses and open questions are in `src/bc_calc/formulas.json` and docs
 | Talents | Not an input. | Moved to v1.1 (D9). Not read in Stage 1 (Q13). |
 | Orbs | Not an input. | Not v1 (spec section 4). |
 | Waves, mini-waves, surges, mini-surges, explosions | Any such ability on the cat raises. | Not v1 (spec section 4). |
-| Barriers, shields and other enemy defenses | Any enemy ability other than knockback, freeze or slow raises. | Not v1 (spec section 4). |
-| Colossus, Behemoth and Sage slayers, Zombie Killer and Metal Killer | Any such ability raises. | Not sourced yet. Witch Killer and EVA Angel Killer are modeled since D58 (x5 attack; 1/10 and 1/5 damage taken). |
+| Barriers, shields and other enemy defenses | Barrier, Aku shield, toxic, critical, strengthen, savage blow, waves, surges, explosions and any enemy ability bc-calc does not know raise. Enemy immunities, base destroyer, warp, burrow, revive, survive, kamikaze, weaken, curse and dodge are ignored with a note (D60). | Not v1 (spec section 4). |
+| Colossus, Behemoth and Sage slayers and Metal Killer | Raise against an enemy with that trait (Colossus, Behemoth, Sage, Metal); ignored with a note against any other enemy (D60). Metal Killer is ignored for damage taken. | Not sourced yet. Witch Killer and EVA Angel Killer are modeled since D58 (x5 attack; 1/10 and 1/5 damage taken). |
+| Status effects from either side (weaken, curse, dodge) | Ignored with a note: every number is for a hit that lands, from a cat and an enemy that are not weakened or cursed (D60). | They change later hits, or whether a hit lands, never the damage formula of the hit itself. |
+| Attacks only | Ignored with a note when the enemy has a trait the cat targets; raises otherwise, since the cat would not start an attack on it (D60). | BCU Entity.checkTouch. |
 | Witch Killer or EVA Angel Killer together with a trait ability on a shared trait, a critical hit or a Metal enemy, on the same hit | Raises `ReadingsDisagree`. | Battle Cats Ultimate applies each step in turn; battlecatsinfo applies the killer alone (Q26). No current form targets Witch or EVA Angel enemies with a trait ability, and no killer form has critical, so this affects no form in the 15.6.1 en data. |
 | Witch Killer and EVA Angel Killer combos | Not an input. | Combos are not v1. With a combo the wiki gives x25 attack. |
-| Savage blow, base destroyer, other abilities | Any ability name bc-calc does not know raises. | Not sourced for v1. |
+| Savage blow, strengthen, Metal (on the cat), other abilities | Any ability name bc-calc does not know raises. Zombie Killer, Soulstrike, Barrier Breaker, Shield Piercing, curse, weaken, dodge and base destroyer on the cat are ignored with a note (D60). | Not sourced for v1. |
 | Crown multipliers other than 100% | Enemy stats raise. | The two sources combine crowns and magnification differently (Q5). |
 | Alien and starred-alien enemies, and the Cat God bosses (star 2 to 4) | Their magnified stats raise. | Their treasure factor enters the two sources' rounding at different points (Q4, Q5). |
 | Attack interval without an animation length | DPS and attack interval raise unless the caller supplies the animation length or the interval. | No reachable data source has the attack animation length yet (Q3, D6 and D10). |

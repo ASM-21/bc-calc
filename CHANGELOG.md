@@ -9,6 +9,18 @@ Breaking changes to outputs or schemas happen only in major versions.
 
 ### Added
 
+- More abilities give a number instead of refusing (D60, extending D33). Zombie
+  Killer, Soulstrike, Barrier Breaker, Shield Piercing, curse, weaken, dodge
+  and base destroyer on the cat, and immunities, base destroyer, warp, burrow,
+  revive, survive, kamikaze, weaken, curse and dodge on the enemy, are ignored
+  with a note saying why. Colossus, Behemoth and Sage slayers and Metal Killer
+  are ignored against an enemy without their trait and still raise against one
+  with it. Attacks Only raises only when the enemy has none of the cat's target
+  traits. In the 15.6.1 en data, 1,834 of 2,155 forms now give a hit damage
+  against a traitless enemy (up from 1,328), and 606 of 788 enemies give a
+  number against a plain cat (up from 446). One regression case
+  changed: X0162 (a form with weaken) gives 3960 where it raised.
+
 - Witch Killer and EVA Angel Killer (D58, lifting D38). A cat with one does
   5 times damage to an enemy with the `witch` or `eva` trait and takes 1/10
   (Witch) or 1/5 (EVA Angel) of its damage, after the trait abilities and

@@ -248,3 +248,81 @@ def test_killer_with_a_critical_hit_raises():
         damage.burst(matchup(cat, WITCH))
     # Against an enemy the killer does not apply to, critical works as before.
     assert damage.burst(matchup(cat, EVA)).value == 70
+
+
+# D60: abilities that cannot change one hit's damage, and trait-only abilities.
+
+@pytest.mark.parametrize("name", ["zombie_killer", "soulstrike", "barrier_breaker",
+                                  "shield_pierce", "curse", "base_destroyer", "weaken", "dodge"])
+def test_cat_effects_are_ignored_with_their_own_note(name):
+    cat = synthetic_cat(abilities=(ability(name, 30),))
+    for result in (damage.hit_damage(matchup(cat)), damage.damage_taken(matchup(cat))):
+        assert any(n.startswith(f"{name} is ignored:") for n in result.notes)
+    assert damage.hit_damage(matchup(cat)).value == 70
+    assert damage.damage_taken(matchup(cat)).value == damage.damage_taken(matchup()).value
+
+
+@pytest.mark.parametrize(("name", "trait"), [("colossus_slayer", "colossus"),
+                                             ("behemoth_slayer", "behemoth"),
+                                             ("sage_slayer", "sage"),
+                                             ("metal_killer", "metal")])
+def test_trait_only_abilities_apply_only_to_their_trait(name, trait):
+    cat = synthetic_cat(abilities=(ability(name),))
+    result = damage.hit_damage(matchup(cat, RED_ENEMY))
+    assert result.value == 70
+    assert any(f"{name} not applied" in n and trait in n for n in result.notes)
+    with pytest.raises(UnsupportedMechanic, match=f"{name}.*{trait}"):
+        damage.hit_damage(matchup(cat, synthetic_enemy(traits=frozenset({trait}))))
+
+
+def test_slayers_raise_on_damage_taken_but_metal_killer_does_not():
+    behemoth = synthetic_enemy(traits=frozenset({"behemoth"}))
+    with pytest.raises(UnsupportedMechanic, match="behemoth_slayer"):
+        damage.damage_taken(matchup(synthetic_cat(abilities=(ability("behemoth_slayer"),)),
+                                    behemoth))
+    metal = synthetic_enemy(traits=frozenset({"metal"}))
+    result = damage.damage_taken(matchup(synthetic_cat(abilities=(ability("metal_killer"),)),
+                                         metal))
+    assert any("metal_killer is ignored" in n for n in result.notes)
+
+
+def test_trait_only_abilities_without_an_enemy_still_raise():
+    with pytest.raises(UnsupportedMechanic, match="sage_slayer"):
+        damage.check_cat_abilities(synthetic_cat(abilities=(ability("sage_slayer"),)))
+
+
+def test_attacks_only_needs_a_shared_trait():
+    cat = red_cat(ability("attacks_only"))
+    assert damage.hit_damage(matchup(cat, RED_ENEMY)).value == 70
+    black = synthetic_enemy(traits=frozenset({"black"}))
+    with pytest.raises(UnsupportedMechanic, match="would not start an attack"):
+        damage.hit_damage(matchup(cat, black))
+    taken = damage.damage_taken(matchup(cat, black))
+    assert any("attacks_only is ignored" in n for n in taken.notes)
+
+
+@pytest.mark.parametrize("name", ["freeze_immune", "wave_immune", "curse_immune",
+                                  "base_destroyer", "warp", "burrow", "revive", "survive",
+                                  "kamikaze", "weaken", "curse", "dodge"])
+def test_enemy_abilities_that_cannot_change_a_hit_are_noted(name):
+    m = matchup(enemy=synthetic_enemy(abilities=frozenset({name})))
+    result = damage.hit_damage(m)
+    assert result.value == 70
+    assert f"enemy {name} is ignored:" in " ".join(result.notes)
+
+
+@pytest.mark.parametrize("name", ["barrier", "aku_shield", "toxic", "critical", "strengthen",
+                                  "savage_blow", "wave", "surge", "counter_surge",
+                                  "death_surge"])
+def test_enemy_abilities_that_change_damage_still_raise(name):
+    with pytest.raises(UnsupportedMechanic, match=name):
+        damage.burst(matchup(enemy=synthetic_enemy(abilities=frozenset({name}))))
+    with pytest.raises(UnsupportedMechanic, match=name):
+        damage.damage_taken(matchup(enemy=synthetic_enemy(abilities=frozenset({name}))))
+
+
+@pytest.mark.parametrize("name", ["wave", "surge", "strengthen", "savage_blow", "explosion",
+                                  "mini_wave", "mini_surge", "metal", "counter_surge"])
+def test_cat_abilities_that_change_damage_still_raise(name):
+    with pytest.raises(UnsupportedMechanic, match=name):
+        damage.hit_damage(matchup(synthetic_cat(abilities=(ability(name, 50),))))

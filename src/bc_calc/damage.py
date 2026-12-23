@@ -21,9 +21,12 @@ from bc_calc.errors import InputError, ReadingsDisagree, UnsupportedMechanic
 from bc_calc.frames import FRAMES_PER_SECOND
 from bc_calc.labels import Basis
 from bc_calc.model import (
+    IGNORED_CAT_EFFECTS,
     IGNORED_CAT_ONLY,
+    IGNORED_ENEMY_ABILITIES,
     IGNORED_FOR_DAMAGE,
     MODELED_CAT_ABILITIES,
+    TRAIT_ONLY_CAT_ABILITIES,
     CatForm,
     Enemy,
     Matchup,
@@ -45,23 +48,62 @@ from bc_calc.traits import (
 CRITICAL_PCT = 200  # BCU AtkModelEntity.java lines 282-283: CRIT.mult set to 200
 
 
-def check_cat_abilities(cat: CatForm) -> list[str]:
-    """Raise for any ability bc-calc does not model; return notes for ignored ones."""
+DEALT = "dealt"  # a cat hitting the enemy
+TAKEN = "taken"  # the enemy hitting the cat
+
+
+def _unsupported(label: str, name: str, why: str = "") -> UnsupportedMechanic:
+    return UnsupportedMechanic(
+        f"{label} has the ability {name!r}, which bc-calc does not model"
+        f"{why} (docs/LIMITATIONS.md). bc-calc gives no number rather than one that leaves it out."
+    )
+
+
+def check_cat_abilities(cat: CatForm, enemy: Enemy | None = None,
+                        direction: str = DEALT) -> list[str]:
+    """Raise for any cat ability that could change this damage; return notes for ignored ones.
+
+    Some abilities matter only against an enemy with one trait (D60): without an
+    enemy they raise, as before.
+    """
     notes = []
     for ability in cat.abilities:
-        if ability.name in MODELED_CAT_ABILITIES:
+        name = ability.name
+        if name in MODELED_CAT_ABILITIES:
             continue
-        if ability.name in IGNORED_FOR_DAMAGE or ability.name in IGNORED_CAT_ONLY:
+        if name in IGNORED_FOR_DAMAGE or name in IGNORED_CAT_ONLY:
             notes.append(
-                f"{ability.name} is ignored: it does not enter the damage or attack-interval code "
+                f"{name} is ignored: it does not enter the damage or attack-interval code "
                 "bc-calc follows (BCU EEnemy.getDamage, EUnit.getDamage, Entity.critCalc, "
                 "DefaultData.getItv). It still changes how a real battle goes."
             )
             continue
-        raise UnsupportedMechanic(
-            f"{cat.label} has the ability {ability.name!r}, which bc-calc does not model "
-            "(docs/LIMITATIONS.md). bc-calc gives no number rather than one that leaves it out."
-        )
+        if name in IGNORED_CAT_EFFECTS:
+            notes.append(f"{name} is ignored: {IGNORED_CAT_EFFECTS[name]}.")
+            continue
+        if name in TRAIT_ONLY_CAT_ABILITIES and enemy is not None:
+            trait = TRAIT_ONLY_CAT_ABILITIES[name]
+            if trait not in enemy.traits:
+                notes.append(f"{name} not applied: {enemy.label} does not have the {trait} "
+                             "trait.")
+                continue
+            if name == "metal_killer" and direction == TAKEN:
+                notes.append("metal_killer is ignored: it only adds to the cat's own hits.")
+                continue
+            raise _unsupported(cat.label, name, f" against an enemy with the {trait} trait")
+        if name == "attacks_only" and enemy is not None:
+            if direction == TAKEN or shared_traits(cat, enemy):
+                notes.append("attacks_only is ignored: it only decides which enemies the cat "
+                             "starts an attack on, and this enemy is one of them"
+                             if direction == DEALT else
+                             "attacks_only is ignored: it does not change the enemy's hits.")
+                continue
+            raise UnsupportedMechanic(
+                f"{cat.label} only attacks enemies with a trait it targets, and {enemy.label} "
+                "has none of them, so it would not start an attack on this enemy (BCU "
+                "Entity.checkTouch, Entity.java lines 2760-2765). bc-calc gives no number."
+            )
+        raise _unsupported(cat.label, name)
     return notes
 
 
@@ -72,7 +114,7 @@ def check_enemy_abilities(enemy: Enemy) -> list[str]:
             f"{enemy.label}: its abilities are unknown to bc-calc. The dataset cannot say (no "
             "enemy_abilities table, or the enemy is past the cut of a sample; "
             "docs/DECISIONS.md D57), and some (barrier, shield, "
-            "dodge and others) would change the damage (docs/OPEN_QUESTIONS.md Q23). "
+            "toxic and others) would change the damage (docs/OPEN_QUESTIONS.md Q23). "
             "What to do: check the enemy on the wiki; if it has "
             "none of them, state that with --plain-enemy (CLI) or set enemy.abilities to []."
         )
@@ -83,6 +125,9 @@ def check_enemy_abilities(enemy: Enemy) -> list[str]:
                 f"enemy {name} is ignored: it does not change damage per hit in the code bc-calc "
                 "follows. It still changes how a real battle goes."
             )
+            continue
+        if name in IGNORED_ENEMY_ABILITIES:
+            notes.append(f"enemy {name} is ignored: {IGNORED_ENEMY_ABILITIES[name]}.")
             continue
         raise UnsupportedMechanic(
             f"{enemy.label} has the ability {name!r}, which bc-calc does not model "
@@ -154,7 +199,7 @@ def _hit_can_crit(cat: CatForm, hit_index: int) -> bool:
 def hit_damage(matchup: Matchup, hit_index: int = 0, critical: bool = False) -> Result:
     """Damage one cat hit does to the enemy."""
     cat, enemy = matchup.cat, matchup.enemy
-    notes = check_cat_abilities(cat) + check_enemy_abilities(enemy)
+    notes = check_cat_abilities(cat, enemy, DEALT) + check_enemy_abilities(enemy)
     if not 0 <= hit_index < len(cat.hits):
         raise InputError(
             f"hit_index {hit_index} does not exist; {cat.label} has {len(cat.hits)} hit(s), "
@@ -298,7 +343,7 @@ def dps(matchup: Matchup) -> Result:
 def damage_taken(matchup: Matchup, hit_index: int = 0) -> Result:
     """Damage one enemy hit does to the cat, after the cat's defensive abilities."""
     cat, enemy = matchup.cat, matchup.enemy
-    notes = check_cat_abilities(cat) + check_enemy_abilities(enemy)
+    notes = check_cat_abilities(cat, enemy, TAKEN) + check_enemy_abilities(enemy)
     hit = enemy_attack(enemy, matchup.magnification, hit_index)
     steps: list[Step] = list(hit.steps)
     ans = hit.value

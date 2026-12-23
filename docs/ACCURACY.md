@@ -34,13 +34,13 @@ Status and the number of test cases in each tier that use the formula. Formula p
 | Formula | Status | Golden | Reference | Wiki | Regression |
 |---|---|---|---|---|---|
 | [`frame_rate`](formulas/frame_rate.md) | `cross-checked*` | 0 | 0 | 0 | 0 |
-| [`level_total`](formulas/level_total.md) | `cross-checked*` | 0 | 25 | 21 | 179 |
-| [`level_multiplier`](formulas/level_multiplier.md) | `cross-checked*` | 0 | 25 | 21 | 179 |
-| [`rule_round_half_up`](formulas/rule_round_half_up.md) | `single-source` | 0 | 21 | 21 | 179 |
-| [`rule_truncate`](formulas/rule_truncate.md) | `cross-checked*` | 0 | 21 | 21 | 179 |
-| [`treasure_factor`](formulas/treasure_factor.md) | `cross-checked*` | 0 | 21 | 21 | 179 |
+| [`level_total`](formulas/level_total.md) | `cross-checked*` | 0 | 25 | 21 | 180 |
+| [`level_multiplier`](formulas/level_multiplier.md) | `cross-checked*` | 0 | 25 | 21 | 180 |
+| [`rule_round_half_up`](formulas/rule_round_half_up.md) | `single-source` | 0 | 21 | 21 | 180 |
+| [`rule_truncate`](formulas/rule_truncate.md) | `cross-checked*` | 0 | 21 | 21 | 180 |
+| [`treasure_factor`](formulas/treasure_factor.md) | `cross-checked*` | 0 | 21 | 21 | 180 |
 | [`cat_hp`](formulas/cat_hp.md) | `cross-checked*` | 0 | 7 | 16 | 80 |
-| [`cat_attack`](formulas/cat_attack.md) | `cross-checked*` | 0 | 14 | 5 | 99 |
+| [`cat_attack`](formulas/cat_attack.md) | `cross-checked*` | 0 | 14 | 5 | 100 |
 | [`enemy_magnification`](formulas/enemy_magnification.md) | `single-source` | 0 | 0 | 0 | 20 |
 | [`enemy_hp`](formulas/enemy_hp.md) | `single-source` | 0 | 0 | 0 | 20 |
 | [`enemy_attack`](formulas/enemy_attack.md) | `single-source` | 0 | 0 | 0 | 0 |
@@ -58,9 +58,9 @@ Status and the number of test cases in each tier that use the formula. Formula p
 | [`damage_multiplier_step`](formulas/damage_multiplier_step.md) | `single-source` | 0 | 0 | 0 | 6 |
 | [`critical_hit`](formulas/critical_hit.md) | `cross-checked*` | 0 | 0 | 0 | 0 |
 | [`metal_hit`](formulas/metal_hit.md) | `cross-checked*` | 0 | 0 | 0 | 0 |
-| [`hit_damage`](formulas/hit_damage.md) | `single-source` | 0 | 0 | 0 | 19 |
-| [`hit_timing`](formulas/hit_timing.md) | `single-source` | 0 | 12 | 13 | 19 |
-| [`burst_damage`](formulas/burst_damage.md) | `single-source` | 0 | 0 | 0 | 19 |
+| [`hit_damage`](formulas/hit_damage.md) | `single-source` | 0 | 0 | 0 | 20 |
+| [`hit_timing`](formulas/hit_timing.md) | `single-source` | 0 | 12 | 13 | 20 |
+| [`burst_damage`](formulas/burst_damage.md) | `single-source` | 0 | 0 | 0 | 20 |
 | [`expected_critical`](formulas/expected_critical.md) | `single-source` | 0 | 0 | 0 | 0 |
 | [`attack_interval_supplied`](formulas/attack_interval_supplied.md) | `single-source` | 0 | 0 | 0 | 0 |
 | [`backswing`](formulas/backswing.md) | `cross-checked*` | 0 | 12 | 13 | 0 |

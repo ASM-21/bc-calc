@@ -62,6 +62,6 @@ Read 2026-11-11 through Andrew's browser (docs/RECON.md section 12). The wiki st
 - Golden cases using it: 0 (in-game observations).
 - Reference cases using it: 25 (another program agrees).
 - Wiki example cases using it: 21 (a wiki page's worked example agrees; not an in-game observation).
-- Regression cases using it: 179 (bc-calc's own earlier output; proves nothing about the game).
+- Regression cases using it: 180 (bc-calc's own earlier output; proves nothing about the game).
 - Unit tests: `tests/unit/test_stats.py`
 - `tests/unit/test_registry.py` checks that the code uses this id.
